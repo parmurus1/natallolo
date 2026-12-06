@@ -43,6 +43,20 @@ musicaDaCarta: "Heaven"
 
 Pra colocar uma música nova: converte pra MP3 de 128 kbps (fica uns 4 MB) e adiciona na lista.
 
+### Áudio no fim da carta
+Grava um áudio (pode ser no próprio zap), converte pra MP3 e salva como `assets/audio/carta.mp3`. Ele aparece embaixo da carta como um áudio do zap, com a sua foto, a onda e o botão de 1x/1.5x/2x. A música do site pausa enquanto ele toca. Sem o arquivo, o áudio não aparece. O texto em cima fica em `audioCarta.rotulo`.
+
+Pra converter um áudio do zap (`.opus`) com ffmpeg:
+```bash
+ffmpeg -i audio.opus -af loudnorm=I=-16 -c:a libmp3lame -b:a 128k assets/audio/carta.mp3
+```
+
+### Mapa (linha 22 · lolô)
+`mapa` em `js/content.js`, dentro da faixa 03, depois do photobook. Cada estação tem `nome`, `quando`, `texto` e, se quiser, `foto`. `baldeacao: true` desenha o anel dourado (lugar que a gnt foi mais de uma vez). A linha vai se desenhando e o trem anda conforme ela desce a página.
+
+### Contagem pros 2 anos
+`contagem` em `js/content.js`. `alvo` é a data (22/11/2027). Quando chegar, mostra o texto de `chegou`.
+
 ### Lado B (planos de 2027)
 `ladoB` em `js/content.js`. Cada faixa é um plano. `dur` é opcional e `title: true` marca a faixa-título. Ela pode dar "pre-save" (coração) em cada uma.
 
@@ -65,14 +79,14 @@ Extras opcionais em `js/content.js`:
 ### Photocards, adesivos e awards
 - `photocards`: 18 cartas (o fichário tem duas páginas de 9). Cada uma tem `foto`, a frase da frente e o verso escrito à mão.
 - `stickers`: cada adesivo abre uma foto (`foto`) ou um vídeo (`video`) com um texto.
-- `awards`: cada prêmio aceita `foto` ou `video`.
+- `awards`: cada categoria é uma cerimônia com 3 indicados. `vence` diz qual ganha (0, 1 ou 2), `discurso` é o discurso de quem ganhou e `final: true` deixa a categoria com cara de prêmio principal. Indicado: `{ nome, foto: "arquivo.webp" }`, `{ nome, video: "nome" }`, `{ nome, img: "figurinha" }` ou `{ nome, nota: "texto" }`.
 - O botão "ver o making of", no final, toca o vídeo `momentos`.
 
 ### Trancar até o Natal
 Em `js/content.js`, muda `travarAteONatal: false` para `true`. Aí aparece uma contagem regressiva até 24/12 à meia-noite.
 
 ### Testar de novo do zero
-O site lembra a senha, os photocards, os adesivos e os vales (no navegador dela). Pra zerar, abre numa aba anônima.
+O site lembra a senha, os photocards, os adesivos, os vales, os prêmios abertos e os pre-saves (no navegador dela). Pra zerar, abre numa aba anônima.
 
 ## Aviso
 A senha só impede que alguém abra o site sem querer. Quem souber o endereço exato de uma foto consegue abrir ela.

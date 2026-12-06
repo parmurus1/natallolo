@@ -12,7 +12,7 @@ window.CONFIG = {
     ativa: true,
     // ignora espaço, acento e maiúscula: "Estrela melhor que Yoshi" também vale
     texto: "estrelamelhorqueyoshi",
-    dica: "dica: quem é melhor, a estrela ou o yoshi? escreve a frase inteira."
+    dica: "Dica: quem é melhor, a estrela ou o yoshi? Escreve a frase inteira"
   },
 
   // true = o site só abre dia 24/12 à meia-noite (mostra contagem regressiva)
@@ -42,9 +42,9 @@ window.ALBUM = {
     selo: "lacrado",
     tiragem: "edição única · 1 de 1",
     pedido: "digita a senha pra abrir o lacre",
-    erro1: "errou kkkkk tenta de novo",
-    erro2: "mor...",
-    erro3: "a dica tá aí embaixo, meu bem",
+    erro1: "Errou KKKKKK tenta de novo",
+    erro2: "Mor...",
+    erro3: "A dica tá aí embaixo meu bem",
     rasgar: "agora rasga o plástico",
     rasgarDica: "arrasta pro lado"
   },
@@ -69,11 +69,11 @@ window.ALBUM = {
   /* ---------------- 01 · oii, tudo bem?? ---------------- */
   t01: {
     antes: [
-      "tudo começou numa fila de cantina do senac.",
-      "você me viu, me achou bonito (óbvio) e eu... nem te vi.",
-      "aí suas amigas me acharam e falaram que eu era \"um menino a sua cara\". elas não erraram.",
-      "um dia, voltando do intervalo, você virou pra trás, me olhou, riu e virou pra frente de novo. eu fiquei tipo: ???",
-      "depois fui encher a garrafinha e do nada suas amigas tavam pedindo meu insta."
+      "Tudo começou numa fila de cantina do senac",
+      "Vc me viu e me achou bonito. Eu nem te vi",
+      "Aí suas amigas me acharam e falaram q eu era \"um menino a sua cara\"",
+      "Um dia voltando do intervalo vc virou pra trás, me olhou, riu e virou pra frente de novo. Eu fiquei tipo ???",
+      "Depois fui encher a garrafinha e do nada suas amigas tavam pedindo meu insta"
     ],
     chat1: {
       data: "13 de out. de 2025 · um dia depois do seu aniversário",
@@ -93,8 +93,8 @@ window.ALBUM = {
       ]
     },
     meio: [
-      "você chamou meu curso de bosta na primeira conversa. com todo o respeito, né.",
-      "aí a gente parou de conversar. MAS uma semana depois você me viu numa foto do grupo de rpg do senac e inventou a desculpa perfeita:"
+      "Vc chamou meu curso de bosta na primeira conversa KKKKKK com todo o respeito né",
+      "Aí a gnt parou de conversar. Uma semana depois vc me viu numa foto do grupo de rpg do senac e mandou isso:"
     ],
     chat2: {
       data: "24 de out. de 2025",
@@ -110,113 +110,132 @@ window.ALBUM = {
       ]
     },
     depois: [
-      "a \"dica de rpg\" virou uma call de 3 horas.",
-      "descobri que você lê dark romance. você descobriu que eu jogo lol. ninguém ali tinha moral pra julgar ninguém."
+      "A dica de rpg virou uma call de 3 horas",
+      "Eu descobri q vc lê dark romance e vc descobriu q eu jogo lol. Nenhum dos dois tinha moral pra julgar o outro KKKK"
     ]
   },
 
   /* ---------------- 02 · nada ver a gente... ---------------- */
   t02: {
-    feirinha: "no dia seguinte teve uma feirinha de artes na faculdade. a gente se encontrou de manhã e, quando deu a hora da aula, eu juntei toda a coragem do mundo e soltei:",
+    feirinha: "No dia seguinte teve uma feirinha de artes na faculdade. A gnt se encontrou de manhã e qnd deu a hora da aula eu juntei toda a coragem q eu tinha e falei:",
     frase: "nada ver a gente...",
     gesto: "*faz o gesto de beijo*",
-    selinho: "você entendeu. fomos de mão dada até a sua sala e rolou um selinho. tchau, BV. voltei pra sala flutuando.",
-    biblioteca: "no fim do dia você me levou até o segundo andar da biblioteca pra se despedir. outro selinho. pra mim aquilo foi mágico (e ainda é).",
+    selinho: "Vc entendeu. Fomos de mão dada até a sua sala e rolou um selinho, eu era BV até ali. Voltei pra minha sala flutuando",
+    biblioteca: "No fim do dia vc me levou até o segundo andar da biblioteca pra se despedir e rolou outro. Pra mim aquilo foi mágico e ainda é",
     miope: [
-      "aí, nos dias seguintes, você passava por mim no corredor e eu... nada. nem um oi.",
-      "você ficou brava, com razão. até descobrir que eu tenho 4 graus de miopia em cada olho."
+      "Aí nos dias seguintes vc passava por mim no corredor e eu nem dava oi",
+      "Vc ficou brava, com razão, até descobrir q eu tenho 4 graus de miopia em cada olho"
     ],
-    miopeFoco: "eu não tava te ignorando. eu literalmente não tava te vendo.",
-    sofa: "uma semana depois, primeiro date na sua casa. seus pais foram pra igreja, eu dei dois tapinhas na perna, você sentou e eu repeti a única fala que eu tinha: \"nada a ver a gente se beijar?\"",
-    citacao: "olha, vai ser bem estranho pra você no começo.",
-    citacaoDe: "você, com toda a razão",
-    beijo: "eu não entendi NADA. você jura que foi ruim. pra mim foi o melhor beijo da história. e eu evoluí rápido, tá?",
-    pedido: "no dia 22 de novembro de 2025 a gente decidiu que era namoro. uns dias depois eu pedi pra sua mãe e depois pra você: \"só pra oficializar, quer namorar comigo?\" spoiler: você disse sim."
+    miopeFoco: "Eu n tava te ignorando, eu literalmente n tava te vendo",
+    sofa: "Uma semana depois teve o primeiro date na sua casa. Seus pais foram pra igreja, eu dei dois tapinhas na perna, vc sentou e eu repeti a única fala q eu tinha: \"nada a ver a gente se beijar?\"",
+    citacao: "Olha, vai ser bem estranho pra você no começo",
+    citacaoDe: "você",
+    beijo: "Eu n entendi NADA. Vc jura q foi ruim, pra mim foi o melhor beijo da história. E eu evoluí rápido KKKKK",
+    pedido: "No dia 22 de novembro de 2025 a gnt decidiu q era namoro. Uns dias depois eu pedi pra sua mãe e depois pra você: \"só pra oficializar, quer namorar comigo?\" E vc disse sim"
   },
 
   /* ---------------- 03 · 22.11 (o ano) ---------------- */
   // midias: { foto: "arquivo.webp" } ou { video: "nome-sem-extensao" }
   meses: [
     { mes: "nov", ano: "2025", titulo: "o começo", icone: "coracao",
-      texto: "22/11. o dia que a gente conta. as fotos dessa época morreram junto com meu celular antigo, mas tá tudo salvo aqui na cabeça.",
+      texto: "22/11, o dia q a gnt conta. As fotos dessa época morreram junto com meu celular antigo, mas tá tudo guardado aqui na cabeça",
       midias: [] },
     { mes: "dez", ano: "2025", titulo: "natal separado", icone: "carta",
-      texto: "primeiro natal e primeiro ano novo, cada um na sua casa. teve troca de carta: a minha tinha 2 páginas (você sabe que eu escrevo muito).",
+      texto: "Primeiro natal e primeiro ano novo, cada um na sua casa. Teve troca de carta e a minha tinha 2 páginas, vc sabe q eu escrevo muito",
       midias: [] },
     { mes: "jan", ano: "2026", titulo: "rip celular", icone: "celular",
-      texto: "troquei de celular e perdi TODAS as fotos. primeira mensagem no zap novo: \"se puder mandar uma foto nossa aí pra eu botar de papel de parede\". e às 22:56 desse dia ficou salvo o primeiro \"te amo\".",
+      texto: "Troquei de celular e perdi TODAS as fotos. Primeira mensagem no zap novo: \"se puder mandar uma foto nossa aí pra eu botar de papel de parede\". E às 22:56 desse dia ficou salvo o primeiro te amo",
       midias: [] },
     { mes: "fev", ano: "2026", titulo: "casa do seu vô, parte 1", icone: "casa",
-      texto: "primeira viagem juntos. resultado: a gente imitando bicho e dançando na frente do espelho. ninguém pediu, mas tá aqui.",
+      texto: "Primeira viagem juntos. Resultado: a gnt imitando bicho e dançando na frente do espelho KKKKK",
       midias: [{ video: "imitando-bichos" }, { video: "danca-espelho" }] },
     { mes: "mar", ano: "2026", titulo: "a aliança", icone: "anel",
-      texto: "07/03. dei a aliança, \"a rainha do nada\" (porque você AMA o povo do ar) e um lego de lírios que a gente montou junto.",
+      texto: "07/03, dei a aliança, o livro \"a rainha do nada\" pq vc AMA o povo do ar, e um lego de lírios q a gnt montou junto",
       midias: [{ foto: "lego-flor.webp", leg: "eu e os lírios de lego, montados" }] },
     { mes: "abr", ano: "2026", titulo: "museu da imigração japonesa", icone: "museu",
-      texto: "nosso primeiro date de sair arrumadinho e passear. muito culto, muito chique. eu virei samurai e fiz amizade com uma capivara.",
+      texto: "Nosso primeiro date de sair arrumadinho pra passear. Eu virei samurai e fiz amizade com uma capivara",
       midias: [{ foto: "museu-japones.webp", leg: "samurai de verdade e samurai de mentira" }, { foto: "capivara.webp", leg: "eu e a capivara" }, { foto: "museu-tunel.webp", leg: "tour guiado por mim" }, { foto: "elevador.webp", leg: "selfie no elevador do museu" }] },
     { mes: "jun", ano: "2026", titulo: "festa junina e lírios", icone: "lirio",
-      texto: "festa junina na chácara da sua família, os dois de jaqueta de couro. no dia dos namorados te dei um buquê de lírios de limpador de cachimbo e você me deu um lego de f1. e ainda teve pinacoteca e jardim da luz.",
+      texto: "Festa junina na chácara da sua família, os dois de jaqueta de couro. No dia dos namorados te dei um buquê de lírios de limpador de cachimbo e vc me deu um lego de f1. E ainda teve pinacoteca e jardim da luz",
       midias: [{ foto: "junina-beijo.webp", leg: "jaqueta combinando sem combinar" }, { foto: "pinacoteca-quadro.webp", leg: "eu, muito culto" }, { foto: "parque-foto.webp", leg: "a fotógrafa trabalhando no jardim da luz" }, { video: "lego-f1", leg: "o lego de f1" }, { foto: "pinacoteca-1.webp", leg: "pinacoteca" }, { foto: "fotografa.webp", leg: "fotógrafa profissional" }] },
     { mes: "jul", ano: "2026", titulo: "resident evil", icone: "controle",
-      texto: "jogamos resident evil 3 juntos na sua casa. num apocalipse zumbi a gente sobrevive: você na frente, eu atrás gritando.",
+      texto: "Jogamos resident evil 3 juntos na sua casa. Se tiver apocalipse zumbi a gnt sobrevive, vc na frente e eu atrás gritando",
       midias: [{ video: "resident-evil", leg: "date: resident evil 3" }] },
     { mes: "set", ano: "2026", titulo: "nada de mais", icone: "balao",
-      texto: "não aconteceu nada de mais. só 4.965 mensagens no zap.",
+      texto: "N aconteceu nada de mais. Só 4.965 mensagens no zap KKKK",
       midias: [] },
     { mes: "out", ano: "2026", titulo: "dois aniversários e uma eleição", icone: "bolo",
-      texto: "07/10, meu niver. dia 10, casa do seu vô de novo, no fds do seu aniversário (12/10), com direito ao karaokê de milhões. na sexta antes da eleição, mil fotos bobas esperando o seu ônibus. no domingo, shopping morumbi: calça da bershka e a blusinha de bolinha. guarda essa blusinha.",
+      texto: "07/10 meu niver. Dia 10 fomos pra casa do seu vô de novo, no fds do seu aniversário (12/10), e teve o karaokê. Na sexta antes da eleição a gnt tirou mil fotos bobas esperando seu ônibus. E no domingo shopping morumbi: calça da bershka e a blusinha de bolinha",
       midias: [{ foto: "onibus-1.webp" }, { foto: "piscina-1.webp" }, { foto: "onibus-2.webp" }, { foto: "niver-story.webp", leg: "o story do seu niver" }, { foto: "piscina-2.webp" }, { video: "karaoke", leg: "o karaokê de milhões" }] },
     { mes: "nov", ano: "2026", titulo: "um ano", icone: "estrela",
-      texto: "22/11/2026: outback e passeio no morumbi, com foto do papai noel que a fotógrafa (você) REPROVOU. e a blusinha de bolinha apareceu na nossa foto favorita. dia 28 ainda teve o niver do seu vô, com chuva e com a minha mãe.",
+      texto: "22/11/2026, outback e passeio no morumbi, com foto do papai noel q a fotógrafa (você) REPROVOU. A blusinha de bolinha apareceu de novo na nossa foto favorita. E dia 28 ainda teve o niver do seu vô, com chuva e com a minha mãe",
       midias: [{ foto: "favorita.webp" }, { foto: "noel-1.webp", leg: "reprovada" }, { foto: "outback-1.webp" }, { foto: "bolinhas-1.webp" }, { foto: "chuva-1.webp" }, { foto: "festa-1.webp" }] },
     { mes: "dez", ano: "2026", titulo: "natal juntos", icone: "arvore",
-      texto: "o primeiro natal juntos. essa página a gente preenche no dia 25.",
+      texto: "Nosso primeiro natal juntos. Essa página a gnt preenche dia 25",
       midias: [] }
   ],
 
   // recado da última página do photobook
-  fimPhotobook: "o resto das páginas tá em branco. a gente preenche junto. (a tracklist do lado B tá lá no final.)",
+  fimPhotobook: "O resto das páginas tá em branco, a gnt preenche junto. A tracklist do lado B tá lá no final",
+
+  /* ---------------- mapa (linha lolô) ---------------- */
+  // cada estação é um lugar nosso. foto é opcional
+  mapa: {
+    linha: "linha 22",
+    nome: "lolô",
+    sentido: "sentido: 2027",
+    estacoes: [
+      { nome: "senac", quando: "out/2025", foto: "senac-1.webp", texto: "Onde tudo começou. Fila da cantina, vc virando pra trás e rindo da minha cara" },
+      { nome: "casa dela", quando: "nov/2025", foto: "camera-espelho.webp", texto: "Primeiro date. Depois ainda teve a trend, o corte de cabelo e mil fotos no espelho" },
+      { nome: "cinema", quando: "primeiro cinema", foto: "espelho-oculos.webp", texto: "O Drama, com a galera toda. Romântico n foi, mas foi o primeiro" },
+      { nome: "casa do seu vô", quando: "fev e out/2026", foto: "piscina-1.webp", texto: "A gente imitando bicho, piscina e o karaokê de milhões", baldeacao: true },
+      { nome: "museu da imigração japonesa", quando: "abr/2026", foto: "museu-japones.webp", texto: "Primeiro date arrumadinho. Virei samurai e fiz amizade com uma capivara" },
+      { nome: "chácara", quando: "jun/2026", foto: "junina-beijo.webp", texto: "Festa junina, os dois de jaqueta de couro" },
+      { nome: "pinacoteca e jardim da luz", quando: "jun/2026", foto: "pinacoteca-quadro.webp", texto: "Eu fingindo q entendo de arte e vc tirando foto de tudo" },
+      { nome: "terminal santo amaro", quando: "todo dia", texto: "Nosso ponto de encontro. A palavra terminal apareceu 44 vezes no zap", baldeacao: true },
+      { nome: "shopping morumbi", quando: "out e nov/2026", foto: "outback-1.webp", texto: "Blusinha de bolinha, outback de um ano e o papai noel q vc reprovou" }
+    ]
+  },
 
   /* ---------------- 04 · photocards ---------------- */
   photocards: [
-    { foto: "favorita.webp", verso: "a nossa favorita. 22.11.26", raro: true },
-    { foto: "onibus-1.webp", verso: "esperando seu ônibus, sexta antes da eleição" },
-    { foto: "junina-beijo.webp", verso: "festa junina. jaqueta combinando sem combinar" },
-    { foto: "noel-1.webp", verso: "a foto que a fotógrafa reprovou" },
-    { foto: "quarto-1.webp", verso: "a gente é muito bonito né" },
-    { foto: "dormindo-1.webp", verso: "eu dormindo na biblioteca. foto tirada sem autorização" },
-    { foto: "piscina-1.webp", verso: "casa do seu vô, out/26" },
-    { foto: "senac-1.webp", verso: "senac, dia gelado" },
-    { foto: "manhattan-2.webp", verso: "você de capuz, eu de grude" },
-    { foto: "chuva-1.webp", verso: "niver do seu vô, chovendo" },
-    { foto: "bolinhas-3.webp", verso: "a blusinha de bolinha, de novo" },
-    { foto: "stones-1.webp", verso: "eu de rolling stones, você linda" },
-    { foto: "jaquetas.webp", verso: "festa junina. jaqueta de couro, os dois. dupla perigosa" },
-    { foto: "espelho-oculos.webp", verso: "dia do primeiro cinema. óculos escuros e zero vergonha" },
-    { foto: "camera-espelho.webp", verso: "na sua casa, dia do corte de cabelo. a fotógrafa e o modelo exclusivo dela" },
-    { foto: "elevador.webp", verso: "elevador do museu japonês. foto no espelho: obrigatória" },
-    { foto: "selfie-predio.webp", verso: "senac. eu deitado no seu colo, zero vergonha" },
-    { foto: "onibus-4.webp", verso: "mais uma foto boba esperando seu ônibus" }
+    { foto: "favorita.webp", verso: "A nossa favorita, 22.11.26", raro: true },
+    { foto: "onibus-1.webp", verso: "Esperando seu ônibus, sexta antes da eleição" },
+    { foto: "junina-beijo.webp", verso: "Festa junina, jaqueta combinando sem combinar" },
+    { foto: "noel-1.webp", verso: "A foto q a fotógrafa reprovou" },
+    { foto: "quarto-1.webp", verso: "A gnt é muito bonito né" },
+    { foto: "dormindo-1.webp", verso: "Eu dormindo na biblioteca, tirada sem autorização" },
+    { foto: "piscina-1.webp", verso: "Casa do seu vô, out/26" },
+    { foto: "senac-1.webp", verso: "Senac, dia gelado" },
+    { foto: "manhattan-2.webp", verso: "Vc de capuz e eu grudado" },
+    { foto: "chuva-1.webp", verso: "Niver do seu vô, chovendo" },
+    { foto: "bolinhas-3.webp", verso: "A blusinha de bolinha de novo" },
+    { foto: "stones-1.webp", verso: "Eu de rolling stones e vc linda" },
+    { foto: "jaquetas.webp", verso: "Festa junina, os dois de jaqueta de couro" },
+    { foto: "espelho-oculos.webp", verso: "Dia do primeiro cinema, de óculos escuros no espelho" },
+    { foto: "camera-espelho.webp", verso: "Na sua casa, no dia q eu fui cortar o cabelo" },
+    { foto: "elevador.webp", verso: "Elevador do museu da imigração japonesa" },
+    { foto: "selfie-predio.webp", verso: "Senac, eu deitado no seu colo" },
+    { foto: "onibus-4.webp", verso: "Mais uma foto boba esperando seu ônibus" }
   ],
 
   /* ---------------- 05 · 17.357 (números do zap) ---------------- */
   numeros: [
     // vis: o desenho de cada story · rotulo: o nome no índice (aparece no pc)
-    { rotulo: "o zap", vis: "zap", grande: "", texto: "desde que eu troquei de celular (e perdi tudo), o zap guardou umas coisas.", intro: true,
+    { rotulo: "o zap", vis: "zap", grande: "", texto: "Desde q eu troquei de celular e perdi tudo, o zap guardou umas coisas", intro: true,
       bolhas: [["ela", "Oii, tudo bem??"], ["eu", "Opa, tudo sim"], ["eu", "E contigo?"]] },
-    { rotulo: "mensagens", vis: "pontos", grande: "17.357", conta: 17357, texto: "mensagens. e olha que as mensagens temporárias comeram meio ano.", legenda: "cada bolinha = 100 mensagens" },
-    { rotulo: "quem fala mais", grande: "11.925", conta: 11925, texto: "minhas. 5.432 suas. sim, o grude sou eu. culpado.", barra: [11925, 5432] },
-    { rotulo: "amor / mor", vis: "nuvem", palavras: ["amor", "mor"], grande: "604", conta: 604, texto: "vezes \"amor\" ou \"mor\". 560 minhas, 44 suas. eu contei cada uma das suas, tá." },
-    { rotulo: "te amo", vis: "bolha", bolha: "te amo", hora: "22:56", dia: "3 de janeiro de 2026", grande: "85", conta: 85, texto: "\"te amo\" escritos. o primeiro que sobreviveu foi esse aí. os falados não dá pra contar." },
-    { rotulo: "kkkk", vis: "kkk", grande: "381", conta: 381, texto: "mensagens com kkkk. a maior risada teve 59 k's:", extra: "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk" },
-    { rotulo: "palavra do ano", vis: "letreiro", palavra: "mano", grande: "mano", texto: "a palavra mais dita do namoro: 394 vezes. muito romântico. a sua é \"oxi\": você mandou 41, eu só 24." },
-    { rotulo: "horário nobre", vis: "relogio", hora: 22, grande: "22h", texto: "nosso horário nobre: 2.307 mensagens. e 785 entre meia-noite e 5 da manhã, quando a gente devia tá dormindo." },
-    { rotulo: "o dia recorde", vis: "calendario", dia: "03", mes: "dez", grande: "681", conta: 681, texto: "mensagens num dia só: 03/12, o dia que a gente mais falou. assunto? não faço ideia." },
-    { rotulo: "figurinhas", vis: "figurinhas", grande: "5.241", conta: 5241, texto: "fotos, áudios e figurinhas. 90% figurinha bizarra." },
-    { rotulo: "sptrans", vis: "bolhas", bolhas: [["eu", "cheguei", "106"], ["eu", "ônibus", "94"], ["eu", "trem", "70"]], grande: "106", conta: 106, texto: "\"cheguei\", 94 \"ônibus\" e 70 \"trem\". um namoro patrocinado pela sptrans." },
-    { rotulo: "desculpa", vis: "bolhas", bolhas: [["eu", "desculpa"], ["eu", "desculpaaa"], ["ela", "desculpa"], ["eu", "desculpa mor"]], grande: "108", conta: 108, texto: "\"desculpa\". 96 são meus. míope, mas educado." },
-    { rotulo: "fim", vis: "fim", grande: "∞", texto: "nenhum número explica esse ano. mas foi legal contar.", fim: true }
+    { rotulo: "mensagens", vis: "pontos", grande: "17.357", conta: 17357, texto: "mensagens. E olha q as temporárias comeram meio ano", legenda: "cada bolinha = 100 mensagens" },
+    { rotulo: "quem fala mais", grande: "11.925", conta: 11925, texto: "minhas e 5.432 suas. O grude sou eu msm KKKK", barra: [11925, 5432] },
+    { rotulo: "amor / mor", vis: "nuvem", palavras: ["amor", "mor"], grande: "604", conta: 604, texto: "vezes \"amor\" ou \"mor\". 560 minhas e 44 suas" },
+    { rotulo: "te amo", vis: "bolha", bolha: "te amo", hora: "22:56", dia: "3 de janeiro de 2026", grande: "85", conta: 85, texto: "\"te amo\" escritos. O primeiro q sobreviveu foi esse aí, os falados n dá pra contar" },
+    { rotulo: "kkkk", vis: "kkk", grande: "381", conta: 381, texto: "mensagens com kkkk. A maior risada teve 59 k's:", extra: "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk" },
+    { rotulo: "palavra do ano", vis: "letreiro", palavra: "mano", grande: "mano", texto: "A palavra q mais apareceu no namoro, 394 vezes. A sua é \"oxi\": vc mandou 41 e eu só 24" },
+    { rotulo: "horário nobre", vis: "relogio", hora: 22, grande: "22h", texto: "Nosso horário nobre, 2.307 mensagens. E 785 entre meia-noite e 5 da manhã, qnd a gnt devia tá dormindo" },
+    { rotulo: "o dia recorde", vis: "calendario", dia: "03", mes: "dez", grande: "681", conta: 681, texto: "mensagens num dia só. 03/12 foi o dia q a gnt mais conversou e eu n faço ideia do assunto KKKK" },
+    { rotulo: "figurinhas", vis: "figurinhas", grande: "5.241", conta: 5241, texto: "fotos, áudios e figurinhas. Uns 90% figurinha bizarra" },
+    { rotulo: "sptrans", vis: "bolhas", bolhas: [["eu", "cheguei", "106"], ["eu", "ônibus", "94"], ["eu", "trem", "70"]], grande: "106", conta: 106, texto: "\"cheguei\", 94 \"ônibus\" e 70 \"trem\". Namoro patrocinado pela sptrans" },
+    { rotulo: "desculpa", vis: "bolhas", bolhas: [["eu", "desculpa"], ["eu", "desculpaaa"], ["ela", "desculpa"], ["eu", "desculpa mor"]], grande: "108", conta: 108, texto: "\"desculpa\". 96 são meus KKKKK" },
+    { rotulo: "fim", vis: "fim", grande: "∞", texto: "Nenhum número explica esse ano, mas foi legal contar", fim: true }
   ],
 
 
@@ -265,75 +284,90 @@ window.ALBUM = {
   /* ---------------- 07 · deco stickers (advento) ---------------- */
   // tipo: texto · figurinha · video · foto
   stickers: [
-    { tipo: "texto", titulo: "a primeira mensagem", texto: "13/10/2025, um dia depois do seu niver. você abriu com \"Oii, tudo bem??\". com DOIS pontos de interrogação." },
-    { tipo: "figurinha", img: "crianca", texto: "eu quando você fala que nosso primeiro beijo foi ruim" },
-    { tipo: "texto", titulo: "ai meu deus", texto: "\"ai meu deus, acerola, goiaba, morango, abacaxi, laranja...\" impossível falar isso sem fazer a voz." },
-    { tipo: "texto", titulo: "co-me-ço é to-do dia", texto: "palavras da malévola, a maior filósofa da internet. a gente repete com a entonação certinha, sílaba por sílaba." },
-    { tipo: "video", video: "lonely-day", texto: "um fone pra cada um. lonely day." },
-    { tipo: "figurinha", img: "cachorro-touca", texto: "você indo dormir (e babar no travesseiro)" },
-    { tipo: "video", video: "caretas", texto: "33 segundos de careta e você continua linda. como assim?" },
-    { tipo: "texto", titulo: "coisas que te deixam feliz", texto: "nutella, cookie, brownie, pipoca, chicken duplo do bk, hambúrguer do outback, comida japonesa e eu. (nessa ordem? nem quero saber)" },
-    { tipo: "texto", titulo: "um minuto de silêncio", texto: "pelo kumon." },
-    { tipo: "figurinha", img: "dedos-nos-olhos", texto: "eu tentando te achar no corredor do senac" },
-    { tipo: "texto", titulo: "fato científico", texto: "dependendo do sapato, eu sou um pouco menor que você. DEPENDENDO do sapato." },
-    { tipo: "texto", titulo: "debate encerrado", texto: "a senha desse site diz que a estrela é melhor que o yoshi. assinado sob pressão. o yoshi tá sabendo." },
-    { tipo: "figurinha", img: "melody", texto: "eu indo te buscar com a cestinha cheia de saudade" },
-    { tipo: "video", video: "lingua", texto: "quem provoca quem? (dessa vez fui eu)" },
-    { tipo: "video", video: "jogando", texto: "gameplay oficial da lolô no overcooked 2. narração: eu." },
-    { tipo: "foto", foto: "lego-flor.webp", texto: "já foram de lego e de limpador de cachimbo. um dia vai ser um buquê de verdade, gigante." },
-    { tipo: "foto", foto: "noel-1.webp", texto: "a foto que a fotógrafa reprovou. eu acho ótima." },
-    { tipo: "texto", titulo: "primeiro cinema", texto: "o drama, com pedro, madu, rafaela, gustavo, beatriz e o arthur. romântico? zero. inesquecível? muito." },
-    { tipo: "video", video: "karaoke", texto: "o karaokê de milhões, na casa do seu vô, semana do seu niver. setlist: skyfall, slipknot, in the end, numb, bring me to life e join me in death. ninguém saiu ileso." },
-    { tipo: "video", video: "sem-voce", texto: "avião sem asa, piu-piu sem frajola... sou eu assim sem você." },
-    { tipo: "texto", titulo: "no é no", texto: "\"no é no, no é no.\" veio de um meme e virou lei aqui dentro." },
-    { tipo: "texto", titulo: "a rainha do nada", texto: "veio junto com a aliança. mas você é rainha de tudo, né." },
-    { tipo: "texto", titulo: "homenagem", texto: "ao murilo de 2025, que falou \"nada ver a gente...\" e fez o gesto de beijo. deu certo, campeão." },
-    { tipo: "texto", titulo: "feliz natal", texto: "o último sticker é a carta. ela tá lá no final, na faixa 13.", irPara: "t13" }
+    { tipo: "texto", titulo: "a primeira mensagem", texto: "13/10/2025, um dia depois do seu niver. Vc abriu com \"Oii, tudo bem??\" com dois pontos de interrogação" },
+    { tipo: "figurinha", img: "crianca", texto: "Eu qnd vc fala q nosso primeiro beijo foi ruim" },
+    { tipo: "texto", titulo: "ai meu deus", texto: "\"Ai meu deus, acerola, goiaba, morango, abacaxi, laranja...\" Impossível falar sem fazer a voz" },
+    { tipo: "texto", titulo: "co-me-ço é to-do dia", texto: "Palavras da malévola. A gnt repete sílaba por sílaba igualzinho" },
+    { tipo: "video", video: "lonely-day", texto: "Um fone pra cada um, lonely day" },
+    { tipo: "figurinha", img: "cachorro-touca", texto: "Vc indo dormir e babar no travesseiro" },
+    { tipo: "video", video: "caretas", texto: "33 segundos de careta e vc continua linda" },
+    { tipo: "texto", titulo: "coisas que te deixam feliz", texto: "Nutella, cookie, brownie, pipoca, chicken duplo do bk, hambúrguer do outback, comida japonesa e eu. Espero q n seja nessa ordem KKKK" },
+    { tipo: "texto", titulo: "um minuto de silêncio", texto: "Pelo kumon" },
+    { tipo: "figurinha", img: "dedos-nos-olhos", texto: "Eu tentando te achar no corredor do senac" },
+    { tipo: "texto", titulo: "fato científico", texto: "Dependendo do sapato eu sou um pouco menor q vc. DEPENDENDO do sapato" },
+    { tipo: "texto", titulo: "debate encerrado", texto: "A senha desse site diz q a estrela é melhor q o yoshi. Assinado sob pressão" },
+    { tipo: "figurinha", img: "melody", texto: "Eu indo te buscar com a cestinha cheia de saudade" },
+    { tipo: "video", video: "lingua", texto: "Quem provoca quem? Dessa vez fui eu" },
+    { tipo: "video", video: "jogando", texto: "Vc jogando overcooked 2. A gnt é muito pro nisso" },
+    { tipo: "foto", foto: "lego-flor.webp", texto: "Já foram de lego e de limpador de cachimbo, um dia vai ser um buquê de verdade" },
+    { tipo: "foto", foto: "noel-1.webp", texto: "A foto q a fotógrafa reprovou. Eu acho ótima" },
+    { tipo: "texto", titulo: "primeiro cinema", texto: "O Drama, com Pedro, Madu, Rafaela, Gustavo, Beatriz e Arthur. N foi romântico mas foi nosso primeiro cinema" },
+    { tipo: "video", video: "karaoke", texto: "Karaokê na casa do seu vô, na semana do seu niver. Teve skyfall, slipknot, in the end, numb, bring me to life e join me in death" },
+    { tipo: "video", video: "sem-voce", texto: "Avião sem asa, piu-piu sem frajola... sou eu assim sem você" },
+    { tipo: "texto", titulo: "no é no", texto: "\"No é no, no é no\". Veio de um meme e a gnt n parou mais de falar" },
+    { tipo: "texto", titulo: "a rainha do nada", texto: "Veio junto com a aliança. Mas vc é rainha de tudo né" },
+    { tipo: "texto", titulo: "homenagem", texto: "Pro murilo de 2025, q falou \"nada ver a gente...\" e fez o gesto de beijo. Deu certo" },
+    { tipo: "texto", titulo: "feliz natal", texto: "O último sticker é a carta, ela tá lá no final", irPara: "t13" }
   ],
 
   /* ---------------- 08 · teste de fã ---------------- */
   quiz: [
-    { p: "onde a gente se conheceu?", o: ["no senac", "num show do slipknot", "no kumon", "na fila do bk"], c: 0, r: "senac, numa fila de cantina." },
-    { p: "qual foi a desculpa pra puxar papo de novo?", o: ["pedir cola", "dicas de rpg", "perguntar de lol", "pedir carona"], c: 1, r: "\"dicas de ordem paranormal\". super suspeito." },
-    { p: "quanto tempo durou nossa primeira call?", o: ["15 min", "umas 3 horas", "1 hora", "caiu na hora"], c: 1, r: "umas 3 horas." },
-    { p: "por que eu passava por você e não falava nada?", o: ["timidez", "tava bravo", "4 graus de miopia", "fone de ouvido"], c: 2, r: "eu literalmente não enxergava." },
-    { p: "qual livro veio junto com a aliança?", o: ["o príncipe cruel", "a rainha do nada", "o rei perverso", "as vantagens de ser invisível"], c: 1, r: "a rainha do nada." },
-    { p: "onde foi nosso primeiro date?", o: ["pinacoteca", "outback", "museu da imigração japonesa", "shopping morumbi"], c: 2, r: "museu da imigração japonesa, em abril." },
-    { p: "o buquê do dia dos namorados era de quê?", o: ["papel crepom", "limpador de cachimbo", "lego", "chocolate"], c: 1, r: "limpador de cachimbo. o de lego foi o da aliança." },
-    { p: "qual palavra mais apareceu no nosso zap?", o: ["amor", "mano", "kkkk", "oxi"], c: 1, r: "\"mano\", 394 vezes. romântico." },
-    { p: "qual lego você me deu?", o: ["fórmula 1", "star wars", "lírios", "harry potter"], c: 0, r: "fórmula 1." },
-    { p: "complete: \"co-me-ço é...\"", o: ["to-do dia", "a-ma-nhã", "de-pois", "na se-gun-da"], c: 0, r: "\"CO-ME-ÇO É TO-DO DIA.\" palavras da malévola." },
-    { p: "onde a gente comemorou um ano?", o: ["outback", "bk", "japonês", "pizzaria"], c: 0, r: "outback." }
+    { p: "onde a gente se conheceu?", o: ["no senac", "num show do slipknot", "no kumon", "na fila do bk"], c: 0, r: "Senac, numa fila de cantina" },
+    { p: "qual foi a desculpa pra puxar papo de novo?", o: ["pedir cola", "dicas de rpg", "perguntar de lol", "pedir carona"], c: 1, r: "Dicas de ordem paranormal KKKK super suspeito" },
+    { p: "quanto tempo durou nossa primeira call?", o: ["15 min", "umas 3 horas", "1 hora", "caiu na hora"], c: 1, r: "Umas 3 horas" },
+    { p: "por que eu passava por você e não falava nada?", o: ["timidez", "tava bravo", "4 graus de miopia", "fone de ouvido"], c: 2, r: "Eu literalmente n enxergava" },
+    { p: "qual livro veio junto com a aliança?", o: ["o príncipe cruel", "a rainha do nada", "o rei perverso", "as vantagens de ser invisível"], c: 1, r: "A rainha do nada" },
+    { p: "onde foi nosso primeiro date de sair arrumadinho?", o: ["pinacoteca", "outback", "museu da imigração japonesa", "shopping morumbi"], c: 2, r: "Museu da imigração japonesa, em abril" },
+    { p: "o buquê do dia dos namorados era de quê?", o: ["papel crepom", "limpador de cachimbo", "lego", "chocolate"], c: 1, r: "Limpador de cachimbo. O de lego veio junto com a aliança" },
+    { p: "qual palavra mais apareceu no nosso zap?", o: ["amor", "mano", "kkkk", "oxi"], c: 1, r: "Mano, 394 vezes" },
+    { p: "qual lego você me deu?", o: ["fórmula 1", "star wars", "lírios", "harry potter"], c: 0, r: "Fórmula 1" },
+    { p: "complete: \"co-me-ço é...\"", o: ["to-do dia", "a-ma-nhã", "de-pois", "na se-gun-da"], c: 0, r: "CO-ME-ÇO É TO-DO DIA" },
+    { p: "onde a gente comemorou um ano?", o: ["outback", "bk", "japonês", "pizzaria"], c: 0, r: "Outback" }
   ],
 
   /* ---------------- 09 · lolô awards 2026 ---------------- */
+  // cada categoria tem 3 indicados. vence: qual ganha (0, 1 ou 2)
+  // indicado: { nome, foto: "arquivo.webp" } ou { nome, video: "nome" } ou { nome, img: "figurinha" } ou só { nome }
   awards: [
-    { cat: "figurinha do ano", ganha: "a criança banguela", img: "crianca", obs: "unanimidade do júri (eu)" },
-    { cat: "foto mais reprovada", ganha: "papai noel do morumbi", foto: "noel-1.webp", obs: "reprovada pela fotógrafa oficial" },
-    { cat: "palavra do ano", ganha: "mano", obs: "394 vezes. vergonha" },
-    { cat: "maior risada", ganha: "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk", obs: "59 k's. recorde mundial" },
-    { cat: "revelação do ano", ganha: "o murilo aprendendo a beijar", obs: "evolução histórica" },
-    { cat: "música do ano", ganha: "lonely day", video: "lonely-day", obs: "um fone pra cada um" },
-    { cat: "date do ano", ganha: "outback de um ano", foto: "outback-1.webp", obs: "aniversário de namoro, 22.11" },
-    { cat: "show do ano", ganha: "o karaokê de milhões", video: "karaoke", obs: "skyfall, slipknot e linkin park. ingressos esgotados" },
-    { cat: "coreografia do ano", ganha: "a trend da cozinha", video: "trend", obs: "gravada no dia do corte de cabelo. ensaiamos zero vezes" },
-    { cat: "melhor date cultural", ganha: "pinacoteca", foto: "pinacoteca-quadro.webp", obs: "eu fingindo que entendo de arte" },
-    { cat: "dupla do apocalipse", ganha: "resident evil 3", video: "resident-evil", obs: "você atirando, eu gritando" },
-    { cat: "bordão do ano", ganha: "no é no, no é no", obs: "fonte: um meme. frequência: diária" },
-    { cat: "presente do ano", ganha: "o lego de f1", foto: "lego-f1.webp", obs: "montado com todo o respeito" },
-    { cat: "melhor pessoa do mundo", ganha: "você, lolô", foto: "favorita.webp", obs: "não teve nem concorrência", final: true }
+    { cat: "figurinha do ano", vence: 0,
+      indicados: [{ nome: "a criança banguela", img: "crianca" }, { nome: "a my melody com cestinha", img: "melody" }, { nome: "o cachorro de touca", img: "cachorro-touca" }],
+      discurso: "Queria agradecer o Murilo q me mandou em literalmente toda conversa" },
+    { cat: "palavra do ano", vence: 0,
+      indicados: [{ nome: "mano", nota: "394 vezes" }, { nome: "oxi", nota: "65 vezes" }, { nome: "kkkk", nota: "381 mensagens" }],
+      discurso: "Mano" },
+    { cat: "bordão do ano", vence: 0,
+      indicados: [{ nome: "no é no, no é no" }, { nome: "co-me-ço é to-do dia" }, { nome: "ai meu deus, acerola, goiaba..." }],
+      discurso: "No é no" },
+    { cat: "foto mais reprovada", vence: 0,
+      indicados: [{ nome: "papai noel do morumbi", foto: "noel-1.webp" }, { nome: "óculos no espelho", foto: "espelho-oculos.webp" }, { nome: "selfie no elevador", foto: "elevador.webp" }],
+      discurso: "Eu achei ótima, a fotógrafa q n gostou" },
+    { cat: "show do ano", vence: 0,
+      indicados: [{ nome: "o karaokê de milhões", video: "karaoke" }, { nome: "a trend na sua casa", video: "trend" }, { nome: "a gente imitando bicho", video: "imitando-bichos" }],
+      discurso: "Skyfall, slipknot, in the end, numb, bring me to life e join me in death. Obrigado casa do vô" },
+    { cat: "date do ano", vence: 0,
+      indicados: [{ nome: "outback de um ano", foto: "outback-1.webp" }, { nome: "museu japonês", foto: "museu-japones.webp" }, { nome: "pinacoteca", foto: "pinacoteca-quadro.webp" }],
+      discurso: "22/11, hambúrguer do outback e um ano com vc" },
+    { cat: "jogo do ano", vence: 0,
+      indicados: [{ nome: "ordem paranormal", nota: "a sessão de rpg" }, { nome: "resident evil 3", video: "resident-evil" }, { nome: "overcooked 2", video: "jogando" }],
+      discurso: "Se n fosse a dica de rpg vcs nem tinham conversado de novo" },
+    { cat: "presente do ano", vence: 0,
+      indicados: [{ nome: "o lego de f1", video: "lego-f1" }, { nome: "os lírios de lego", foto: "lego-flor.webp" }, { nome: "a rainha do nada", nota: "o livro" }],
+      discurso: "Montado peça por peça" },
+    { cat: "melhor pessoa do mundo", vence: 0, final: true,
+      indicados: [{ nome: "você", foto: "favorita.webp" }, { nome: "você", foto: "bolinhas-1.webp" }, { nome: "você", foto: "quarto-1.webp" }],
+      discurso: "Te amo linda maravilhosa mulher perfeita incrível" }
   ],
 
   /* ---------------- 10 · lucky draw (vales) ---------------- */
   vales: [
-    { t: "um abraço de 10 minutos", d: "sem soltar. nem pra pegar o celular." },
-    { t: "um brownie com nutella", d: "feito ou comprado por mim. entregue em mãos." },
-    { t: "maratona de dorama", d: "você escolhe, eu assisto sem reclamar (vou tentar)." },
-    { t: "um chicken duplo do bk", d: "com batata. na hora que você quiser." },
-    { t: "ganhar uma discussão", d: "válido uma vez. usa com sabedoria." },
-    { t: "um ensaio de fotos", d: "eu viro modelo, você dirige, e eu faço TODAS as poses." },
-    { t: "um date no outback", d: "porque um ano só não basta." },
-    { t: "cafuné até dormir", d: "babar no travesseiro está liberado." }
+    { t: "um abraço de 10 minutos", d: "Sem soltar, nem pra pegar o celular" },
+    { t: "um brownie com nutella", d: "Feito por mim (se der certo) ou comprado, entregue em mãos" },
+    { t: "maratona de dorama", d: "Vc escolhe e eu assisto sem reclamar" },
+    { t: "um chicken duplo do bk", d: "Com batata, na hora q vc quiser" },
+    { t: "ganhar uma discussão", d: "Vale uma vez, usa com sabedoria" },
+    { t: "um ensaio de fotos", d: "Eu viro modelo e faço TODAS as poses q vc pedir" },
+    { t: "um date no outback", d: "Pq um ano só n basta" },
+    { t: "cafuné até dormir", d: "Pode babar no travesseiro" }
   ],
 
   /* ---------------- 12 · no repeat (playlist) ---------------- */
@@ -352,16 +386,16 @@ window.ALBUM = {
 
   /* ---------------- 13 · thanks to (carta) ---------------- */
   carta: [
-    "lolô,",
-    "mano. faz um ano e pouco que uma menina virou pra trás no corredor do senac, riu da minha cara e virou pra frente de novo. eu não fazia ideia, mas ali começou a melhor coisa que já me aconteceu.",
-    "(e sim, depois eu passei por você mil vezes sem te ver. 4 graus em cada olho. já fui perdoado, mas fica registrado: eu não tava te ignorando, eu tava cego.)",
-    "esse ano teve de tudo. \"dica de rpg\" que virou 3 horas de call. um selinho antes da aula que me deixou bobo o dia inteiro. um primeiro beijo que você jura que foi ruim (pra mim foi ótimo, obrigado). aliança, livro da holly black, lírio de lego e de limpador de cachimbo. museu, pinacoteca, resident evil, overcooked, duas viagens pro seu vô (uma delas com o karaokê de milhões). outback de um ano e uma foto com o papai noel que você reprovou.",
-    "nem tudo foi fácil, e a gente nem sempre acertou de primeira. mas a gente sempre escolheu ficar, e eu tenho muito orgulho da gente por isso.",
-    "eu amo seu sorriso, seu cabelo em todas as versões, seu humor, o jeito que você dança, a língua mexendo pra me provocar e até você babando no travesseiro. amo o jeito que você me ama.",
-    "ano passado cada um passou o natal na sua casa. esse é o primeiro que a gente passa junto, e eu quero que seja o primeiro de muitos. não sei o que 2027 vai trazer, mas quero descobrir do seu lado. de mão dada, igual naquele dia da feirinha, indo até a sua sala.",
-    "feliz natal, meu bem. te amo. oficialmente 85 vezes no zap e infinitas fora dele."
+    "Lolô,",
+    "Mano, faz um ano e pouco q uma menina virou pra trás no corredor do senac, riu da minha cara e virou pra frente de novo. Eu n fazia ideia, mas ali começou a melhor coisa q já me aconteceu",
+    "E sim, depois eu passei por vc mil vezes sem te ver. 4 graus em cada olho. Já fui perdoado, mas fica registrado: eu n tava te ignorando, eu tava cego KKKKK",
+    "Esse ano teve de tudo. Dica de rpg q virou 3 horas de call, um selinho antes da aula q me deixou bobo o dia inteiro e um primeiro beijo q vc jura q foi ruim (pra mim foi ótimo). Teve aliança, livro da holly black, lírio de lego e de limpador de cachimbo. Museu, pinacoteca, resident evil, overcooked, duas viagens pra casa do seu vô com direito a karaokê, outback de um ano e uma foto com o papai noel q vc reprovou",
+    "Nem tudo foi fácil e a gnt nem sempre acertou de primeira, mas a gnt sempre escolheu ficar e eu tenho muito orgulho da gnt por isso",
+    "Eu amo seu sorriso, seu cabelo em todas as versões, seu humor, o jeito q vc dança, vc mexendo a língua pra me provocar e até vc babando no travesseiro. Amo o jeito q vc me ama",
+    "Ano passado cada um passou o natal na sua casa. Esse é o primeiro q a gnt passa junto e eu quero q seja o primeiro de muitos. N sei oq 2027 vai trazer mas quero descobrir do seu lado, de mão dada igual naquele dia da feirinha indo até a sua sala",
+    "Feliz natal meu bem, te amo muito. 85 vezes no zap e infinitas fora dele"
   ],
-  assinatura: "seu mor (e nerd, e às vezes viado kkkkk)\nmurilo",
+  assinatura: "Seu mor (e nerd, e às vezes viado kkkkk)\nMurilo",
 
   /* ---------------- lado B (planos de 2027) ---------------- */
   // dur é opcional. title: true marca a faixa-título
@@ -380,23 +414,35 @@ window.ALBUM = {
       { t: "uns 10.000 beijos", dur: "10.000x" },
       { t: "uns 50.000 abraços", dur: "50.000x" }
     ],
-    dica: "dá pre-save nas faixas que você quer",
-    completo: "pre-save em tudo. agora é só esperar 2027."
+    dica: "Dá pre-save nas faixas q vc quer",
+    completo: "Pre-save em tudo, agora é só esperar 2027"
+  },
+
+  /* ---------------- áudio no fim da carta ---------------- */
+  // grava um áudio (pode ser no próprio zap), salva como mp3 em assets/audio/carta.mp3
+  // sem o arquivo, o áudio não aparece
+  audioCarta: { arquivo: "assets/audio/carta.mp3", rotulo: "p.s. ouve esse áudio" },
+
+  /* ---------------- contagem (no final) ---------------- */
+  contagem: {
+    alvo: "2027-11-22T00:00:00-03:00",
+    antes: "faltam",
+    depois: "pros nossos 2 anos",
+    chegou: "hoje faz 2 anos"
   },
 
   /* ---------------- créditos ---------------- */
   creditos: [
     ["produção executiva", "murilo"],
-    ["direção de fotografia", "eloiza (reprovou o papai noel)"],
-    ["roteiro", "a vida"],
+    ["direção de fotografia", "eloiza (q reprovou o papai noel)"],
+    ["roteiro", "a gente"],
     ["cupidas oficiais", "as amigas dela"],
     ["figurinhas", "a criança banguela, as princesas dançando, a my melody com cestinha, o cachorro de touca e a mulher com os dedos no olho"],
     ["patrocínio", "sptrans, outback e bk (chicken duplo)"],
     ["agradecimento especial", "estrela e yoshi (a estrela é melhor, segundo a senha)"],
     ["trilha sonora", "kelly clarkson, strawberry guy e bryan adams"],
     ["consultoria motivacional", "malévola (co-me-ço é to-do dia)"],
-    ["revisão", "um míope de 4 graus"],
-    ["aviso", "nenhum míope foi ferido na produção deste álbum"]
+    ["revisão", "um míope de 4 graus"]
   ],
   copyright: "© 2026 mor entertainment · todos os direitos reservados pra você"
 };
