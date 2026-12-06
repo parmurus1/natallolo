@@ -37,8 +37,8 @@ One orchestrated moment: the unboxing (plastic flies off, box spins 360°, five 
 
 ## Components
 
-Gate (`.lacre`), 3D box (`.caixa` with front, both sides, top, back with a mini tracklist), CD (`.cd`), phone chat (`.tel`), photobook page (`.pagina` with scattered polaroids or a drawn line icon), photocard (`.pc`, flip plus pointer-following holo) and binder (`.slot`), stories (`.stories`, tap and hold), karaoke line (`.linha`), sticker sheet (`.adesivo`), quiz card, award envelope, scratch card (canvas), snow globe (canvas physics), playlist rows with lazy Spotify embeds, ruled letter (`.carta`), bottom sheets (`.folha`, `.gaveta`), lightbox (`.visor`), sticker pop (`.fig-pop`).
+Gate (`.lacre`), 3D box (`.caixa` with front, both sides, top, back with a mini tracklist), CD (`.cd`), phone chat (`.tel`), photobook page (`.pagina`: polaroids in an adaptive grid set by `data-n` 2–6, each tilted by `--r` and cropped with object-fit cover, or a dashed empty slot with a drawn line icon; from 900px it opens as a two-page spread with a spine, text on the left, photos on the right), photocard (`.pc`, flip plus pointer-following holo) and binder (`.slot`), stories (`.stories`, tap and hold), karaoke line (`.linha`), sticker sheet (`.adesivo`), quiz card, award envelope, scratch card (canvas), snow globe (canvas physics), playlist rows with lazy Spotify embeds, ruled letter (`.carta`), bottom sheets (`.folha`, `.gaveta`), lightbox (`.visor`), sticker pop (`.fig-pop`).
 
 ## Craft floor notes
 
-Themed `::selection`, scrollbar, caret and focus rings per field. Grain overlay at 5.5%. Touch targets ≥ 44px. All copy in `js/content.js`. No emoji as icons; month icons are authored 64×64 line SVGs drawn on scroll.
+Themed `::selection`, scrollbar, caret and focus rings per field. Grain overlay at 5.5%. Touch targets ≥ 44px. Every image and video sits inside its block at 360–1920px wide (checked with an overflow audit after clearing GSAP from-states). Closing a sheet and jumping to a track reopens scrolling first, then scrolls. All copy in `js/content.js`. No emoji as icons; month icons are authored 64×64 line SVGs drawn on scroll.

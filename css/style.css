@@ -158,12 +158,12 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 .palco {
   position: relative;
   perspective: 1400px;
-  width: min(68vw, 21rem);
+  width: min(68vw, 25rem, calc((100svh - 19rem) / 1.28));
   margin-top: max(4.5rem, 8svh);
   z-index: 2;
 }
 .caixa {
-  --w: min(68vw, 21rem);
+  --w: min(68vw, 25rem, calc((100svh - 19rem) / 1.28));
   --h: calc(var(--w) * 1.28);
   --d: calc(var(--w) * .13);
   position: relative;
@@ -650,47 +650,104 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 .pagina {
   position: relative;
   flex: none;
-  width: min(84vw, 34rem);
-  height: min(76svh, 44rem);
-  padding: clamp(1.2rem, 4vw, 2rem);
+  width: min(86vw, 27rem);
+  height: min(80svh, 46rem);
+  padding: clamp(1.1rem, 4vw, 1.8rem);
   border-radius: 6px;
   background: var(--gelo);
   color: var(--tinta);
   box-shadow: var(--sombra-alta);
   display: grid;
-  grid-template-rows: auto auto auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
   overflow: hidden;
 }
 .pagina::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 18px; background: linear-gradient(90deg, rgba(0,0,0,.12), transparent); pointer-events: none; }
 .pagina__mes { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-.pagina__mes b { font-weight: 900; font-stretch: 125%; font-size: clamp(3.2rem, 15vw, 5.6rem); line-height: .8; letter-spacing: -.05em; color: var(--cereja); }
-.pagina__mes span { font-weight: 800; font-stretch: 112%; font-variant-numeric: tabular-nums; color: var(--tinta-2); }
-.pagina__titulo { margin: .9rem 0 .5rem; font-weight: 800; font-stretch: 110%; font-size: clamp(1.25rem, 4.6vw, 1.7rem); line-height: 1.05; letter-spacing: -.02em; }
-.pagina__texto { font-size: .98rem; line-height: 1.45; max-width: 34ch; color: #23263a; }
-.pagina__fotos { position: relative; min-height: 0; margin-top: 1rem; }
-.pagina__foto {
-  position: absolute;
-  left: calc(var(--l) * 1%); top: calc(var(--t) * 1%); height: calc(var(--h) * 1%);
-  aspect-ratio: .74;
-  rotate: var(--r);
-  border: 0; background: var(--branco);
-  padding: .35rem .35rem 1.6rem;
-  border-radius: 3px;
-  box-shadow: var(--sombra);
-  cursor: zoom-in;
+.pagina__mes b { font-weight: 900; font-stretch: 125%; font-size: clamp(2.8rem, 13vw, 5.2rem); line-height: .8; letter-spacing: -.05em; color: var(--cereja); }
+.pagina__mes span { white-space: nowrap; font-weight: 800; font-stretch: 112%; font-variant-numeric: tabular-nums; color: var(--tinta-2); }
+.pagina__titulo { margin: .8rem 0 .4rem; font-weight: 800; font-stretch: 110%; font-size: clamp(1.2rem, 4.4vw, 1.65rem); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+.pagina__texto { font-size: clamp(.86rem, 3.5vw, .98rem); line-height: 1.42; color: #23263a; }
+
+/* fotos: grade que se adapta à quantidade, nunca sai da página */
+.pagina__fotos {
+  --c: 1; --l: 1;
+  min-height: 0;
+  margin-top: 1rem;
+  padding: .35rem;
+  display: grid;
+  gap: .55rem;
+  grid-template-columns: repeat(var(--c), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--l), minmax(0, 1fr));
 }
-.pagina__foto img { width: 100%; height: 100%; object-fit: cover; border-radius: 1px; }
-.pagina__foto .leg { position: absolute; left: .5rem; right: .5rem; bottom: .15rem; font-family: var(--mao); font-size: 1.05rem; line-height: 1.1; text-align: left; color: var(--tinta-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pagina__foto .play { position: absolute; inset: .35rem .35rem 1.6rem; display: grid; place-items: center; }
-.pagina__foto .play span { width: 3.2rem; height: 3.2rem; border-radius: 50%; background: rgba(0,0,0,.55); display: grid; place-items: center; }
-.pagina__foto .play svg { width: 1.2rem; fill: #fff; margin-left: 3px; }
-.pagina__icone { position: absolute; right: clamp(1.2rem, 4vw, 2rem); bottom: calc(clamp(1.2rem, 4vw, 2rem) + 2rem); width: clamp(5rem, 22vw, 8rem); stroke: var(--cereja); fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
-.pagina__vazio { position: absolute; left: clamp(1.2rem, 4vw, 2rem); bottom: calc(clamp(1.2rem, 4vw, 2rem) + 2rem); font-family: var(--mao); font-size: 1.35rem; line-height: 1.05; color: var(--tinta-2); max-width: 14ch; }
-.pagina__rodape { display: flex; justify-content: space-between; align-items: end; font-size: .78rem; font-weight: 600; color: var(--tinta-2); font-variant-numeric: tabular-nums; padding-top: .8rem; }
+.pagina__fotos[data-n="2"] { --c: 2; }
+.pagina__fotos[data-n="3"] { --c: 2; --l: 2; }
+.pagina__fotos[data-n="3"] > :first-child { grid-row: span 2; }
+.pagina__fotos[data-n="4"] { --c: 2; --l: 2; }
+.pagina__fotos[data-n="5"] { --c: 3; --l: 2; }
+.pagina__fotos[data-n="5"] > :first-child { grid-row: span 2; }
+.pagina__fotos[data-n="6"] { --c: 3; --l: 2; }
+.pagina__foto {
+  position: relative;
+  min-width: 0; min-height: 0;
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  padding: .3rem .3rem 0;
+  border: 0;
+  border-radius: 3px;
+  background: var(--branco);
+  box-shadow: 0 1px 2px rgba(10,0,4,.16), 0 10px 22px -12px rgba(10,0,4,.5);
+  rotate: var(--r, 0deg);
+  scale: .965;
+  cursor: zoom-in;
+  transition: scale .35s var(--sai), rotate .35s var(--sai);
+}
+.pagina__foto:hover { scale: 1; rotate: 0deg; }
+.pagina__img { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 1px; background: var(--gelo-2); }
+.pagina__img img { width: 100%; height: 100%; object-fit: cover; }
+.pagina__foto .leg { flex: none; padding: .15rem .1rem .2rem; font-family: var(--mao); font-size: 1.05rem; line-height: 1.05; text-align: left; color: var(--tinta-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pagina__foto:not(:has(.leg)) { padding-bottom: .9rem; }
+.pagina__foto .play { position: absolute; inset: 0; display: grid; place-items: center; }
+.pagina__foto .play span { width: 2.8rem; height: 2.8rem; border-radius: 50%; background: rgba(0,0,0,.55); display: grid; place-items: center; }
+.pagina__foto .play svg { width: 1.05rem; fill: #fff; margin-left: 3px; }
+.pagina__vaga {
+  min-height: 0;
+  display: grid; place-content: center; justify-items: center; gap: .8rem;
+  padding: 1rem;
+  border: 2px dashed rgba(163, 0, 26, .28);
+  border-radius: 4px;
+  text-align: center;
+}
+.pagina__icone { width: clamp(4.5rem, 30%, 7.5rem); stroke: var(--cereja); fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.pagina__vazio { font-family: var(--mao); font-size: 1.35rem; line-height: 1.05; color: var(--tinta-2); max-width: 18ch; }
+.pagina__rodape { display: flex; justify-content: space-between; align-items: end; font-size: .78rem; font-weight: 600; color: var(--tinta-2); font-variant-numeric: tabular-nums; padding-top: .7rem; }
 .pagina--capa { background: var(--branco); }
 .pagina--fim { background: var(--cobalto); color: var(--branco); }
 .pagina--fim .pagina__mes b, .pagina--fim .pagina__texto, .pagina--fim .pagina__mes span, .pagina--fim .pagina__rodape, .pagina--fim .pagina__vazio { color: var(--branco); }
 .pagina--fim .pagina__icone { stroke: var(--branco); }
+.pagina--fim .pagina__vaga { border-color: rgba(255,255,255,.4); }
+
+/* no pc: página dupla, texto à esquerda e fotos à direita */
+@media (min-width: 900px) {
+  .pagina {
+    width: min(78vw, 60rem);
+    height: min(76svh, 38rem);
+    grid-template-columns: minmax(14rem, 19rem) minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    column-gap: 2.6rem;
+  }
+  .pagina::before {
+    content: ""; position: absolute; top: 0; bottom: 0;
+    left: calc(clamp(1.1rem, 4vw, 1.8rem) + 19rem + 1.3rem); width: 26px; margin-left: -13px;
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,.08) 45%, rgba(255,255,255,.5) 55%, transparent);
+    pointer-events: none;
+  }
+  .pagina > :not(.pagina__fotos) { grid-column: 1; }
+  .pagina__texto { align-self: start; }
+  .pagina__fotos { grid-column: 2; grid-row: 1 / -1; margin-top: 0; padding: .6rem; gap: .8rem; }
+  .pagina__fotos[data-n="2"] { --c: 2; }
+  .pagina__fotos[data-n="4"] { --c: 2; }
+}
 
 /* ==========================================================================
    04 · PHOTOCARDS
@@ -787,7 +844,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   background: rgba(255,255,255,.1);
   border: 1px solid rgba(255,255,255,.22);
 }
-@media (min-width: 900px) { .binder { grid-template-columns: repeat(6, 1fr); width: min(100%, 52rem); } }
+@media (min-width: 900px) { .binder { grid-template-columns: repeat(8, 1fr); width: min(100%, 60rem); } }
 .slot {
   position: relative;
   aspect-ratio: 55 / 85;
@@ -1012,6 +1069,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 .award__vencedor .cat { font-size: .82rem; font-weight: 700; font-stretch: 110%; color: var(--ouro); }
 .award__vencedor .nome { font-weight: 900; font-stretch: 115%; font-size: clamp(1.5rem, 6vw, 2.2rem); line-height: .98; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .award__vencedor .obs { font-family: var(--mao); font-size: 1.45rem; line-height: 1; color: rgba(255,255,255,.85); }
+.award__vencedor .nome--longo { font-size: 1rem; line-height: 1.1; letter-spacing: 0; word-break: break-all; font-stretch: 100%; }
 .award--final .award__vencedor .nome { font-size: clamp(2.2rem, 10vw, 4rem); }
 
 /* ==========================================================================
@@ -1147,13 +1205,14 @@ a.playlist__linha { text-decoration: none; color: inherit; }
 .carta .w { opacity: .12; }
 .carta p.assina { text-align: right; white-space: pre-line; color: var(--cereja); }
 .carta__foto {
-  position: absolute; right: -.6rem; top: -3.4rem;
-  margin: 0;
-  width: clamp(5.5rem, 22vw, 8rem);
+  float: right;
+  position: relative;
+  margin: .2rem 0 1rem 1rem;
+  width: clamp(6.5rem, 30vw, 10rem);
   padding: .3rem .3rem 1.4rem;
   background: var(--branco);
   box-shadow: var(--sombra);
-  transform: rotate(6deg);
+  rotate: 4deg;
 }
 .carta__foto img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
 .carta__foto::before { content: ""; position: absolute; top: -.6rem; left: 50%; width: 4rem; height: 1.2rem; transform: translateX(-50%) rotate(-4deg); background: rgba(255, 143, 200, .7); }

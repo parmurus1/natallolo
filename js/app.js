@@ -142,7 +142,7 @@
     const foco = el.querySelector(".folha__fechar, .visor__fechar, a, button");
     if (foco) foco.focus({ preventScroll: true });
   }
-  function fecharDlg(el) {
+  function fecharDlg(el, semFoco) {
     const i = pilha.findIndex(p => p.el === el);
     if (i < 0) return;
     const { origem } = pilha.splice(i, 1)[0];
@@ -150,9 +150,9 @@
     const fundo = el.querySelector(".folha__fundo, .gaveta__fundo");
     const fim = () => {
       el.hidden = true;
-      el.dispatchEvent(new CustomEvent("fechou"));
       if (!pilha.length) { document.documentElement.style.overflow = ""; if (lenis) lenis.start(); }
-      if (origem && origem.focus) origem.focus({ preventScroll: true });
+      el.dispatchEvent(new CustomEvent("fechou"));
+      if (!semFoco && origem && origem.focus) origem.focus({ preventScroll: true });
     };
     if (painel) {
       gsap.to(fundo, { autoAlpha: 0, duration: .25 });
@@ -227,9 +227,11 @@
     const alvo = document.getElementById(a.getAttribute("href").slice(1));
     if (!alvo) return;
     e.preventDefault();
-    const g = $("#gaveta");
-    if (!g.hidden) fecharDlg(g);
-    rolarPara(alvo);
+    if (pilha.length) {
+      const abertos = pilha.map(p => p.el);
+      let falta = abertos.length;
+      abertos.forEach(el => { el.addEventListener("fechou", () => { if (!--falta) rolarPara(alvo); }, { once: true }); fecharDlg(el, true); });
+    } else rolarPara(alvo);
   });
 
   /* ==========================================================================
@@ -418,7 +420,7 @@
       .to("#capa-info", { autoAlpha: 1, duration: .6 }, 1.7)
       .from("#capa-info > *", { y: 24, stagger: .12, duration: .7 }, 1.7)
       .add(liberar, 1.8)
-      .add(() => { voando.innerHTML = ""; }, 3.8);
+      .add(() => { voando.innerHTML = ""; $("#plastico").hidden = true; }, 3.8);
   }
 
   function liberar() {
@@ -447,6 +449,8 @@
   function tracklist() {
     $("#faixas").innerHTML = A.faixas.map(faixaLi).join("");
     $("#faixas-gaveta").innerHTML = A.faixas.map(faixaLi).join("");
+    $("#tracklist-ficha").innerHTML = `${esc(A.catalogo)} · made with love in são paulo<br>${A.faixas.length} faixas · ${A.photocards.length} photocards · 1 lucky draw`;
+    $("#pc-intro").textContent = `${A.photocards.length} photocards aleatórios. puxa um, vira ele, coleciona todos. tem um raro.`;
     barras($("#codigo-barras"), A.catalogo);
     barras($("#codigo-barras-2"), A.catalogo + "fim");
   }
@@ -481,45 +485,41 @@
   }
 
   /* 03 · photobook */
-  const LAYOUT = {
-    1: [[14, 0, 100, -3]],
-    2: [[0, 6, 90, -5], [42, 0, 90, 4]],
-    3: [[0, 8, 76, -6], [31, 0, 76, 3], [60, 12, 76, 7]]
-  };
-  const GRADE = [[0, 0, -6], [33, 6, 3], [64, 0, 7], [5, 42, 5], [37, 46, -4], [67, 40, -8]];
-  function polaroid(m, j, n, mes) {
-    const [l, t, h, r] = n <= 3 ? LAYOUT[n][j] : [GRADE[j % 6][0], GRADE[j % 6][1], 56, GRADE[j % 6][2]];
+  const GIROS = [-2.5, 2, -1.5, 3, -3, 1.5];
+  function polaroid(m, j, mes) {
     const src = m.video ? VID + m.video + ".webp" : IMG + m.foto;
-    return `<button type="button" class="pagina__foto" data-mes="${mes}" data-j="${j}" style="--l:${l};--t:${t};--h:${h};--r:${r}deg" aria-label="${m.video ? "Ver vídeo" : "Ver foto"}${m.leg ? ": " + esc(m.leg) : ""}">` +
-      `<img src="${src}" alt="" loading="lazy">${m.video ? `<span class="play"><span>${SVG_PLAY}</span></span>` : ""}` +
-      `<span class="leg">${esc(m.leg || "")}</span></button>`;
+    return `<button type="button" class="pagina__foto" data-mes="${mes}" data-j="${j}" style="--r:${GIROS[((j + mes) % 6 + 6) % 6]}deg" aria-label="${m.video ? "Ver vídeo" : "Ver foto"}${m.leg ? ": " + esc(m.leg) : ""}">` +
+      `<span class="pagina__img"><img src="${src}" alt="" loading="lazy">${m.video ? `<span class="play"><span>${SVG_PLAY}</span></span>` : ""}</span>` +
+      (m.leg ? `<span class="leg">${esc(m.leg)}</span>` : "") + `</button>`;
   }
+  const vaga = (ic, txt) => `<div class="pagina__vaga">${icone(ic, "pagina__icone")}<p class="pagina__vazio">${esc(txt)}</p></div>`;
   function photobook() {
     const M = A.meses;
     const vazio = (m, i) => m.vazio || (i < 3 ? "as fotos morreram junto com meu celular antigo. rip." : m.mes === "dez" ? "a foto de natal entra aqui." : "essa foto tá no seu celular. me manda que eu coloco aqui.");
     const total = M.length + 2;
     const rod = n => `<div class="pagina__rodape"><span>p. ${pad(n)}/${pad(total)}</span><span>${esc(A.catalogo)}</span></div>`;
+    const capa = A.capaPhotobook || "jaquetas.webp";
     let html =
       `<article class="pagina pagina--capa"><div class="pagina__mes"><b>ano<br>um</b><span>25 → 26</span></div>` +
       `<h3 class="pagina__titulo">photobook oficial</h3><p class="pagina__texto">14 meses, 1 celular perdido no caminho e muita foto boba esperando ônibus. vai descendo que as páginas passam sozinhas.</p>` +
-      `<div class="pagina__fotos"></div>${icone("estrela", "pagina__icone")}${rod(1)}</article>`;
+      `<div class="pagina__fotos" data-n="1">${polaroid({ foto: capa }, 0, -1)}</div>${rod(1)}</article>`;
     html += M.map((m, i) => {
-      const md = m.midias || [];
+      const md = (m.midias || []).slice(0, 6);
       return `<article class="pagina"><div class="pagina__mes"><b>${esc(m.mes)}</b><span>${esc(m.ano)}</span></div>` +
         `<h3 class="pagina__titulo">${esc(m.titulo)}</h3><p class="pagina__texto">${esc(m.texto)}</p>` +
-        `<div class="pagina__fotos">${md.map((x, j) => polaroid(x, j, md.length, i)).join("")}</div>` +
-        (md.length ? "" : `<p class="pagina__vazio">${esc(vazio(m, i))}</p>${icone(m.icone, "pagina__icone")}`) +
+        `<div class="pagina__fotos" data-n="${md.length || 1}">${md.length ? md.map((x, j) => polaroid(x, j, i)).join("") : vaga(m.icone, vazio(m, i))}</div>` +
         rod(i + 2) + `</article>`;
     }).join("");
     html += `<article class="pagina pagina--fim"><div class="pagina__mes"><b>2027</b><span>lado B</span></div>` +
-      `<h3 class="pagina__titulo">continua...</h3><p class="pagina__texto">o resto das páginas tá em branco. a gente preenche junto.</p>` +
-      `<div class="pagina__fotos"></div>${icone("coracao", "pagina__icone")}${rod(total)}</article>`;
+      `<h3 class="pagina__titulo">continua...</h3><p class="pagina__texto">${esc(A.fimPhotobook || "o resto das páginas tá em branco. a gente preenche junto.")}</p>` +
+      `<div class="pagina__fotos" data-n="1">${vaga("coracao", "foto de 2027")}</div>${rod(total)}</article>`;
     const trilho = $("#photobook-trilho");
     trilho.innerHTML = html;
     trilho.addEventListener("click", e => {
       const b = e.target.closest(".pagina__foto");
       if (!b) return;
-      visor.abrir(M[+b.dataset.mes].midias, +b.dataset.j, b);
+      const mes = +b.dataset.mes;
+      visor.abrir(mes < 0 ? [{ foto: capa }] : M[mes].midias, +b.dataset.j, b);
     });
   }
 
@@ -560,7 +560,8 @@
       const pc = $(".pc", ativo);
       atual = { i, puxado, pc };
       gsap.to(baralho, { autoAlpha: 0, scale: .85, duration: .3 });
-      gsap.fromTo(pc, { y: 90, scale: .45, rotationY: puxado ? -540 : 0, autoAlpha: 0 }, { y: 0, scale: 1, rotationY: 0, autoAlpha: 1, duration: puxado ? 1.3 : .6, ease: "expo.out" });
+      let pronto = false;
+      gsap.fromTo(pc, { y: 90, scale: .45, rotationY: puxado ? -540 : 0, autoAlpha: 0 }, { y: 0, scale: 1, rotationY: 0, autoAlpha: 1, duration: puxado ? 1.3 : .6, ease: "expo.out", onComplete: () => { pronto = true; } });
       gsap.from(".pc__guardar", { y: 16, autoAlpha: 0, duration: .4, delay: .6 });
       dica.textContent = c.raro && puxado ? "VOCÊ TIROU O RARO. toca nele pra virar" : "toca no card pra virar";
       if (c.raro && puxado) setTimeout(() => confete(...centro(pc), 80), 700);
@@ -571,10 +572,11 @@
       pc.addEventListener("pointermove", e => {
         const r = pc.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
         holo(x, y);
+        if (!pronto) return;
         rx((.5 - y) * 22);
         ry((x - .5) * 22);
       });
-      pc.addEventListener("pointerleave", () => { rx(0); ry(0); });
+      pc.addEventListener("pointerleave", () => { if (pronto) { rx(0); ry(0); } });
       if (!reduz) {
         const o = { x: .2, y: .1 };
         gsap.to(o, { x: .85, y: .9, duration: 2.6, yoyo: true, repeat: -1, ease: "sine.inOut", onUpdate: () => { if (!pc.matches(":hover")) holo(o.x, o.y); } });
@@ -719,7 +721,6 @@
       corpo += `<p>${esc(s.texto)}</p>`;
       if (s.irPara) corpo += `<a class="botao botao--cereja" href="#${s.irPara}">ir pra carta</a>`;
       folha.abrir(`adesivo ${pad(i + 1)} de ${S.length}`, corpo, b);
-      if (s.irPara) $("#folha-corpo a").addEventListener("click", () => fecharDlg(folha.el));
     }
     el.addEventListener("click", e => {
       const b = e.target.closest(".adesivo");
@@ -788,7 +789,7 @@
       if (a.foto) bg = `<div class="bg"><img src="${IMG + a.foto}" alt="" loading="lazy"></div>`;
       if (a.video) bg = `<div class="bg"><video muted loop playsinline preload="none" poster="${VID + a.video}.webp" src="${VID + a.video}.mp4"></video></div>`;
       return `<article class="award${a.final ? " award--final" : ""}">` +
-        `<div class="award__vencedor">${bg}${a.img ? `<img class="fig" src="${FIG + a.img}.webp" alt="">` : ""}<p class="cat">${esc(a.cat)}</p><p class="nome">${esc(a.ganha)}</p><p class="obs">${esc(a.obs)}</p></div>` +
+        `<div class="award__vencedor">${bg}${a.img ? `<img class="fig" src="${FIG + a.img}.webp" alt="">` : ""}<p class="cat">${esc(a.cat)}</p><p class="nome${a.ganha.length > 24 && !a.ganha.includes(" ") ? " nome--longo" : ""}">${esc(a.ganha)}</p><p class="obs">${esc(a.obs)}</p></div>` +
         `<button type="button" class="award__envelope" data-i="${i}" aria-label="Abrir envelope: ${esc(a.cat)}"><span class="award__cat">${esc(a.cat)}</span><span class="award__selo" aria-hidden="true">L&amp;M</span>` +
         `<span class="award__abrir">abrir envelope <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></article>`;
     }).join("");
@@ -1049,6 +1050,7 @@
     $("#creditos").innerHTML = A.creditos.map(([a, b]) => `<div class="revela"><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
     $("#copyright").textContent = A.copyright;
     $("#replay").addEventListener("click", () => rolarPara(0, () => girar()));
+    $("#making-of").addEventListener("click", e => visor.abrir([{ video: "momentos" }], 0, e.currentTarget));
     $("#miope").addEventListener("click", () => {
       figPop("dedos-nos-olhos", "revisão feita assim, sem óculos");
       if (!reduz) gsap.fromTo("#album", { filter: "blur(0px)" }, { filter: "blur(7px)", duration: .7, yoyo: true, repeat: 1, repeatDelay: 1.1, ease: "sine.inOut", onComplete: () => gsap.set("#album", { clearProps: "filter" }) });
@@ -1214,7 +1216,7 @@
     });
     $$(".pagina", trilho).forEach(pg => {
       const fotos = $$(".pagina__foto", pg);
-      if (fotos.length) gsap.from(fotos, { y: -70, autoAlpha: 0, rotation: () => rand(-24, 24), stagger: .09, duration: .8, ease: "back.out(1.5)", scrollTrigger: { trigger: pg, containerAnimation: mover, start: "left 82%", toggleActions: "play none none reverse" } });
+      if (fotos.length) gsap.from(fotos, { y: -50, autoAlpha: 0, rotation: () => rand(-14, 14), stagger: .08, duration: .8, ease: "back.out(1.5)", scrollTrigger: { trigger: pg, containerAnimation: mover, start: "left 82%", toggleActions: "play none none reverse" } });
       const ic = $(".pagina__icone", pg);
       if (ic) {
         const tracos = $$("path, circle, rect", ic);

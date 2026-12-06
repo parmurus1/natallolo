@@ -43,6 +43,17 @@ midias: [{ foto: "natal-1.webp", leg: "nosso primeiro natal" }]
 ```
 Vídeo: `{ video: "nome-sem-extensao" }` (precisa do `.mp4` e do `.webp` em `assets/video/`).
 Mês sem foto mostra o ícone desenhado e um recadinho. Pra trocar o recado, adiciona `vazio: "seu texto"` no mês.
+Cada página mostra até 6 fotos/vídeos e o layout se ajusta sozinho à quantidade.
+
+Extras opcionais em `js/content.js`:
+- `capaPhotobook: "arquivo.webp"`: foto da capa do photobook (padrão: `jaquetas.webp`).
+- `fimPhotobook: "texto"`: recado da última página (a do lado B de 2027).
+
+### Photocards, adesivos e awards
+- `photocards`: 16 cartas. Cada uma tem `foto`, a frase da frente e o verso escrito à mão.
+- `stickers`: cada adesivo abre uma foto (`foto`) ou um vídeo (`video`) com um texto.
+- `awards`: cada prêmio aceita `foto` ou `video`.
+- O botão "ver o making of", no final, toca o vídeo `momentos`.
 
 ### Trancar até o Natal
 Em `js/content.js`, muda `travarAteONatal: false` para `true`. Aí aparece uma contagem regressiva até 24/12 à meia-noite.
