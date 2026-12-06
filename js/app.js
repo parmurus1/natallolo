@@ -95,30 +95,52 @@
      MÚSICA (só se tiver mp3)
      ========================================================================== */
   const musica = (() => {
-    const btn = $("#player-som"), cfg = C.musica || {};
-    if (!cfg.arquivo) {
-      btn.hidden = true;
+    const btn = $("#player-som"), prox = $("#player-prox"), rotulo = $("#player-rotulo");
+    const lista = (Array.isArray(C.musica) ? C.musica : [C.musica]).filter(m => m && m.arquivo);
+    const ouvintes = [];
+    if (!lista.length) {
+      btn.hidden = true; prox.hidden = true;
       const nada = () => {};
-      return { tocar: nada, segurar: nada, soltar: nada };
+      return { tem: false, lista, tocar: nada, segurar: nada, soltar: nada, ir: nada, atual: () => -1, tocando: () => false, ouvir: nada };
     }
-    const audio = new Audio(cfg.arquivo);
-    audio.loop = true;
+    if (lista.length < 2) prox.hidden = true;
+    const audio = new Audio();
     audio.preload = "auto";
-    let quer = false, presa = 0;
-    const nome = [cfg.titulo, cfg.artista].filter(Boolean).join(" · ");
-    if (nome) btn.title = nome;
+    let k = 0, quer = false, presa = 0, troca = null;
+    const nomeDe = m => [m.titulo, m.artista].filter(Boolean).join(" · ");
+    const carrega = n => { k = (n + lista.length) % lista.length; audio.src = lista[k].arquivo; audio.loop = lista.length === 1; };
+    carrega(0);
+    const avisa = () => ouvintes.forEach(f => f(k, !audio.paused));
     const pinta = () => {
-      const on = !audio.paused;
+      const on = !audio.paused, nome = nomeDe(lista[k]);
       btn.setAttribute("aria-pressed", String(on));
       btn.setAttribute("aria-label", (on ? "Pausar " : "Tocar ") + (nome || "música"));
+      btn.title = nome;
+      document.documentElement.classList.toggle("com-som", on);
+      if (rotulo) rotulo.textContent = on && nome ? nome.toLowerCase() : "tocando agora";
+      avisa();
     };
     audio.addEventListener("play", pinta);
     audio.addEventListener("pause", pinta);
-    const tocar = () => { quer = true; if (presa) return; audio.volume = 0; audio.play().then(() => gsap.to(audio, { volume: .7, duration: 1.2 })).catch(() => {}); };
-    const pausar = () => gsap.to(audio, { volume: 0, duration: .35, onComplete: () => audio.pause() });
+    audio.addEventListener("ended", () => { carrega(k + 1); if (quer && !presa) sobe(); pinta(); });
+    const sobe = () => { audio.volume = 0; audio.play().then(() => gsap.to(audio, { volume: .7, duration: 1.2, overwrite: true })).catch(() => {}); };
+    const tocar = () => { quer = true; if (!presa) sobe(); };
+    const pausar = () => gsap.to(audio, { volume: 0, duration: .35, overwrite: true, onComplete: () => audio.pause() });
+    /* troca de faixa com fade */
+    const ir = (n, tocarDepois = true) => {
+      if (troca) troca.kill();
+      const vai = () => { carrega(n); pinta(); if (tocarDepois) tocar(); };
+      if (audio.paused) { vai(); return; }
+      troca = gsap.to(audio, { volume: 0, duration: .6, overwrite: true, onComplete: () => { audio.pause(); vai(); } });
+    };
     btn.addEventListener("click", () => { if (audio.paused) tocar(); else { quer = false; pausar(); } });
+    prox.addEventListener("click", () => ir(k + 1));
     return {
-      tocar,
+      tem: true, lista, tocar, ir,
+      atual: () => k,
+      tocando: () => !audio.paused,
+      quer: () => quer,
+      ouvir: f => ouvintes.push(f),
       segurar() { presa++; if (!audio.paused) pausar(); },
       soltar() { presa = Math.max(0, presa - 1); if (!presa && quer && audio.paused) tocar(); }
     };
@@ -528,7 +550,10 @@
     const P = A.photocards, n = P.length, raroI = P.findIndex(c => c.raro);
     let tenho = guarda.get("pcs", []).filter(i => i < n);
     const binder = $("#binder"), conta = $("#binder-conta"), baralho = $("#baralho"), ativo = $("#pc-ativo"), dica = $("#gacha-dica");
-    binder.innerHTML = P.map((c, i) => `<button type="button" class="slot${c.raro ? " raro" : ""}" data-i="${i}"></button>`).join("");
+    const slotHtml = (c, i) => `<button type="button" class="slot${c.raro ? " raro" : ""}" data-i="${i}"></button>`;
+    let paginas = "";
+    for (let p = 0; p < n; p += 9) paginas += `<div class="binder__pagina">${P.slice(p, p + 9).map((c, j) => slotHtml(c, p + j)).join("")}</div>`;
+    binder.innerHTML = paginas;
     const pinta = () => {
       $$(".slot", binder).forEach(s => {
         const i = +s.dataset.i, tem = tenho.includes(i);
@@ -623,39 +648,166 @@
     });
   }
 
-  /* 05 · stories */
+  /* 05 · stories (retrospectiva do zap) */
   let storiesVisivel = null;
+  const SVG_CHECK = '<svg class="checks" viewBox="0 0 18 11" aria-hidden="true"><path d="M1 6l3 3 6-8M7 8l1 1 6-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const FIGS = ["crianca", "princesas", "melody", "cachorro-touca", "dedos-nos-olhos"];
+  function semente(n) { let x = n * 9301 + 49297; return () => (x = (x * 9301 + 49297) % 233280) / 233280; }
+  function stDeco(s, i) {
+    const bolha = (quem, txt, extra = "") => `<p class="zb zb--${quem}"><span>${esc(txt)}</span>${extra}</p>`;
+    switch (s.vis) {
+      case "zap":
+        return `<div class="st__deco st__deco--chat">${s.bolhas.map(([q, t]) => bolha(q, t, `<small>${q === "eu" ? "18:4" + (t.length % 10) + SVG_CHECK : "18:41"}</small>`)).join("")}</div>`;
+      case "pontos": {
+        const n = Math.round(s.conta / 100);
+        return `<div class="st__deco st__deco--pontos"><div class="pontos">${"<i></i>".repeat(n)}</div><p class="st__legenda">${esc(s.legenda || "")}</p></div>`;
+      }
+      case "nuvem": {
+        const r = semente(i + 3);
+        let h = "";
+        for (let k = 0; k < 20; k++) {
+          const w = s.palavras[k % s.palavras.length];
+          h += `<span style="left:${(r() * 80 - 4).toFixed(1)}%;top:${(15 + r() * 42).toFixed(1)}%;font-size:${(5 + r() * 9).toFixed(1)}cqw;rotate:${((r() - .5) * 30).toFixed(0)}deg;opacity:${(.12 + r() * .28).toFixed(2)}">${esc(w)}</span>`;
+        }
+        return `<div class="st__deco st__deco--nuvem" aria-hidden="true">${h}</div>`;
+      }
+      case "bolha":
+        return `<div class="st__deco st__deco--chat st__deco--centro"><p class="zb__dia">${esc(s.dia)}</p>${bolha("eu", s.bolha, `<small>${esc(s.hora)}${SVG_CHECK}</small>`)}</div>`;
+      case "kkk":
+        return `<div class="st__deco st__deco--chat st__deco--centro"><p class="zb zb--ela zb--kkk"><span class="digitando"><i></i><i></i><i></i></span><span class="kkk" data-txt="${esc(s.extra)}"></span></p></div>`;
+      case "letreiro": {
+        const linha = (`${s.palavra} `).repeat(8);
+        return `<div class="st__deco st__deco--letreiro" aria-hidden="true">${[0, 1, 2, 3, 4].map(k => `<p data-dir="${k % 2 ? 1 : -1}"><span>${esc(linha)}</span><span>${esc(linha)}</span></p>`).join("")}</div>`;
+      }
+      case "relogio": {
+        let marcas = "";
+        for (let k = 0; k < 12; k++) marcas += `<line x1="50" y1="${k % 3 ? 9 : 7}" x2="50" y2="${k % 3 ? 13 : 16}" transform="rotate(${k * 30} 50 50)"/>`;
+        return `<div class="st__deco st__deco--centro"><svg class="relogio" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/>${marcas}<line class="relogio__h" x1="50" y1="50" x2="50" y2="27"/><line class="relogio__m" x1="50" y1="50" x2="50" y2="17"/><circle class="relogio__eixo" cx="50" cy="50" r="3.2"/></svg></div>`;
+      }
+      case "calendario":
+        return `<div class="st__deco st__deco--centro"><div class="calend" aria-hidden="true">` +
+          `<div class="calend__folha"><b>${esc(s.mes)}</b><span>${esc(s.dia)}</span></div>` +
+          `<div class="calend__folha calend__folha--antes"><b>${esc(s.mes)}</b><span>${pad(+s.dia - 1)}</span></div>` +
+          `<span class="calend__argolas"></span></div></div>`;
+      case "figurinhas": {
+        const pos = [[4, 14, -14], [60, 11, 10], [31, 27, -4], [-2, 44, 8], [64, 41, -10]];
+        return `<div class="st__deco st__deco--figs" aria-hidden="true">${FIGS.map((f, k) => `<img src="assets/stickers/${f}.webp" alt="" style="left:${pos[k][0]}%;top:${pos[k][1]}%;--r:${pos[k][2]}deg">`).join("")}</div>`;
+      }
+      case "bolhas":
+        return `<div class="st__deco st__deco--chat">${s.bolhas.map(([q, t, n]) => bolha(q, t, n ? `<b class="zb__n">×${esc(n)}</b>` : `<small>${q === "eu" ? SVG_CHECK : ""}</small>`)).join("")}</div>`;
+      default:
+        return "";
+    }
+  }
+  function stAnima(s, palco) {
+    if (reduz) {
+      const k = $(".kkk", palco); if (k) { k.textContent = k.dataset.txt; $(".digitando", palco).remove(); }
+      $$(".relogio__h", palco).forEach(h => h.setAttribute("transform", `rotate(${s.hora * 30} 50 50)`));
+      return;
+    }
+    const d = $(".st__deco", palco);
+    if (!d) return;
+    switch (s.vis) {
+      case "zap": case "bolhas":
+        gsap.from($$(".zb", d), { y: 26, scale: .8, autoAlpha: 0, transformOrigin: "50% 100%", stagger: .38, duration: .55, ease: "back.out(1.8)", delay: .15 });
+        gsap.to($$(".checks", d), { color: "#53bdeb", stagger: .38, delay: 1.2, duration: .2 });
+        break;
+      case "pontos":
+        gsap.from($$(".pontos i", d), { scale: 0, duration: .35, ease: "back.out(3)", stagger: { amount: 1.4, from: "start" }, delay: .2 });
+        break;
+      case "nuvem":
+        $$("span", d).forEach((w, k) => gsap.fromTo(w, { y: 30, autoAlpha: 0 }, { y: -8, autoAlpha: 1, duration: 2.6 + (k % 5) * .4, delay: k * .05, ease: "sine.out" }));
+        break;
+      case "bolha":
+        gsap.timeline()
+          .from($(".zb__dia", d), { y: -10, autoAlpha: 0, duration: .4 })
+          .from($(".zb", d), { scale: .3, autoAlpha: 0, transformOrigin: "90% 100%", duration: .7, ease: "back.out(2.2)" }, .2)
+          .to($(".checks", d), { color: "#53bdeb", duration: .25 }, 1.4)
+          .fromTo($(".zb span", d), { scale: 1 }, { scale: 1.08, yoyo: true, repeat: 1, duration: .25, ease: "power2.out" }, 1.4);
+        break;
+      case "kkk": {
+        const k = $(".kkk", d), dig = $(".digitando", d), txt = k.dataset.txt, o = { n: 0 };
+        gsap.timeline()
+          .from(dig.children, { y: -4, yoyo: true, repeat: 3, stagger: .12, duration: .22, ease: "sine.inOut" })
+          .add(() => dig.remove())
+          .to(o, { n: txt.length, duration: 1.6, ease: "none", onUpdate: () => { k.textContent = txt.slice(0, Math.round(o.n)); } });
+        break;
+      }
+      case "letreiro":
+        $$("p", d).forEach((p, k) => {
+          const dir = +p.dataset.dir;
+          gsap.fromTo(p, { xPercent: dir < 0 ? 0 : -50 }, { xPercent: dir < 0 ? -50 : 0, duration: 16 + k * 3, ease: "none", repeat: -1 });
+        });
+        gsap.from($$("p", d), { autoAlpha: 0, stagger: .1, duration: .8 });
+        break;
+      case "relogio": {
+        const H = s.hora;
+        gsap.fromTo($(".relogio__h", d), { rotation: 0, svgOrigin: "50 50" }, { rotation: H * 30, svgOrigin: "50 50", duration: 2, ease: "power3.inOut" });
+        gsap.fromTo($(".relogio__m", d), { rotation: 0, svgOrigin: "50 50" }, { rotation: H * 360, svgOrigin: "50 50", duration: 2, ease: "power3.inOut" });
+        gsap.from($(".relogio", d), { scale: .6, rotation: -30, autoAlpha: 0, duration: .8, ease: "back.out(1.8)" });
+        break;
+      }
+      case "calendario":
+        gsap.timeline({ delay: .5 })
+          .to($(".calend__folha--antes", d), { rotationX: 75, y: -30, rotation: -12, x: -40, autoAlpha: 0, transformOrigin: "50% 0%", duration: .9, ease: "power2.in" })
+          .from($(".calend__folha:not(.calend__folha--antes) span", d), { scale: .6, duration: .5, ease: "back.out(3)" }, "-=.2");
+        break;
+      case "figurinhas":
+        $$("img", d).forEach((im, k) => {
+          gsap.from(im, { scale: 0, rotation: (k % 2 ? 40 : -40), duration: .7, delay: .15 + k * .14, ease: "back.out(2)" });
+          gsap.to(im, { y: -8, rotation: `+=${k % 2 ? 4 : -4}`, duration: 1.8 + k * .2, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 1 + k * .14 });
+        });
+        break;
+    }
+  }
   function stories() {
-    const S = A.numeros, box = $("#stories"), barrasEl = $("#stories-barras"), palco = $("#stories-palco");
+    const S = A.numeros, box = $("#stories"), barrasEl = $("#stories-barras"), palco = $("#stories-palco"), indice = $("#zap-indice"), posEl = $("#stories-pos");
     barrasEl.innerHTML = S.map(() => "<span><i></i></span>").join("");
     const bars = $$("i", barrasEl);
+    indice.innerHTML = S.map((s, k) => `<li><button type="button" data-i="${k}"><span>${pad(k + 1)}</span>${esc(s.rotulo || s.grande || "")}</button></li>`).join("");
+    const itens = $$("button", indice);
     let i = 0, prog = null, visivel = false;
 
     function render() {
       const s = S[i];
-      box.dataset.cor = s.fim ? 0 : i % 6;
-      palco.className = "stories__palco" + (s.intro ? " st--intro" : "");
+      gsap.killTweensOf($$("*", palco));
+      box.parentElement.dataset.cor = s.fim ? 0 : i % 6;
+      box.dataset.vis = s.vis || "";
+      posEl.textContent = `${i + 1}/${S.length}`;
+      palco.className = "stories__palco" + (s.intro ? " st--intro" : "") + (s.fim ? " st--fim" : "") + (s.vis ? " st--" + s.vis : "");
       let barraHtml = "";
       if (s.barra) {
         const m = Math.max(...s.barra);
-        barraHtml = `<div class="st__barra"><div><b>eu</b><span data-w="${s.barra[0] / m * 100}"></span></div><div><b>ela</b><span data-w="${s.barra[1] / m * 100}"></span></div></div>`;
+        barraHtml = `<div class="st__barra"><div><b>eu</b><span data-w="${s.barra[0] / m * 100}"><em>${num.format(s.barra[0])}</em></span></div><div><b>ela</b><span data-w="${s.barra[1] / m * 100}"><em>${num.format(s.barra[1])}</em></span></div></div>`;
       }
-      palco.innerHTML =
-        (s.grande ? `<p class="st__grande">${esc(s.conta ? "0" : s.grande)}</p>` : "") +
+      palco.innerHTML = stDeco(s, i) +
+        `<div class="st__conteudo">` +
+        (s.grande ? `<p class="st__grande" style="--len:${Math.max(3, s.grande.length)}">${esc(s.conta ? "0" : s.grande)}</p>` : "") +
         `<p class="st__texto">${esc(s.texto)}</p>` + barraHtml +
-        (s.extra ? `<p class="st__extra">${esc(s.extra)}</p>` : "") +
+        (s.extra && s.vis !== "kkk" ? `<p class="st__extra">${esc(s.extra)}</p>` : "") +
         (s.intro ? '<p class="st__toque">toca pra passar →</p>' : "") +
-        (s.fim ? '<p class="st__toque">toca pra ver de novo</p>' : "");
+        (s.fim ? '<p class="st__toque">toca pra ver de novo</p>' : "") + `</div>`;
+      itens.forEach((b, k) => { b.classList.toggle("atual", k === i); b.classList.toggle("visto", k < i); if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
       bars.forEach((b, k) => { gsap.killTweensOf(b); gsap.set(b, { width: k < i ? "100%" : "0%" }); });
-      gsap.from(palco.children, { y: 34, autoAlpha: 0, stagger: .09, duration: .6, ease: "power3.out" });
+      if (!reduz) gsap.from($$(".st__conteudo > *", palco), { y: 34, autoAlpha: 0, stagger: .09, duration: .6, ease: "power3.out", delay: s.vis && !/nuvem|letreiro|figurinhas/.test(s.vis) ? .25 : 0 });
+      stAnima(s, palco);
       const g = $(".st__grande", palco);
-      if (s.conta && g) {
-        const o = { v: 0 };
-        gsap.to(o, { v: s.conta, duration: 1.5, ease: "power3.out", onUpdate: () => { g.textContent = num.format(Math.round(o.v)); } });
+      if (g) {
+        /* encaixa o número na largura do card */
+        const antes = g.textContent;
+        g.textContent = s.conta ? num.format(s.conta) : s.grande;
+        g.style.fontSize = "";
+        const larg = g.parentElement.clientWidth, fs = parseFloat(getComputedStyle(g).fontSize);
+        if (g.scrollWidth > larg) g.style.fontSize = Math.floor(fs * larg / g.scrollWidth * .97) + "px";
+        g.textContent = antes;
       }
-      $$(".st__barra span", palco).forEach(sp => gsap.to(sp, { width: sp.dataset.w + "%", duration: 1.2, delay: .3, ease: "power3.out" }));
+      if (s.conta && g) {
+        if (reduz) g.textContent = num.format(s.conta);
+        else { const o = { v: 0 }; gsap.to(o, { v: s.conta, duration: 1.5, delay: .2, ease: "power3.out", onUpdate: () => { g.textContent = num.format(Math.round(o.v)); } }); }
+      }
+      $$(".st__barra span", palco).forEach(sp => gsap.to(sp, { width: sp.dataset.w + "%", duration: 1.2, delay: .35, ease: "power3.out" }));
       if (prog) prog.kill();
-      prog = gsap.fromTo(bars[i], { width: "0%" }, { width: "100%", duration: s.intro ? 4.5 : 6.5, ease: "none", onComplete: () => proximo(true) });
+      prog = gsap.fromTo(bars[i], { width: "0%" }, { width: "100%", duration: s.intro ? 5 : 7.5, ease: "none", onComplete: () => proximo(true) });
       if (!visivel) prog.pause();
     }
     function proximo(auto) {
@@ -663,6 +815,7 @@
       else if (!auto) { i = 0; render(); }
     }
     function anterior() { i = Math.max(0, i - 1); render(); }
+    const ir = k => { i = k; render(); };
 
     let segurouEm = 0, segurou = false;
     [$("#stories-voltar"), $("#stories-avancar")].forEach((b, lado) => {
@@ -675,6 +828,11 @@
       };
       ["pointerup", "pointercancel", "pointerleave"].forEach(ev => b.addEventListener(ev, solta));
       b.addEventListener("click", () => { if (segurou) { segurou = false; return; } if (lado) proximo(false); else anterior(); });
+    });
+    indice.addEventListener("click", e => { const b = e.target.closest("button"); if (b) ir(+b.dataset.i); });
+    box.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") { e.preventDefault(); proximo(false); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); anterior(); }
     });
     render();
     storiesVisivel = v => { visivel = v; if (prog) v ? prog.resume() : prog.pause(); };
@@ -1011,13 +1169,30 @@
   function playlist() {
     const L = A.playlist, el = $("#playlist");
     const meio = m => `<span><span class="playlist__nome">${esc(m.nome)}${m.nota ? `<span class="playlist__nota">${esc(m.nota)}</span>` : ""}</span><span class="playlist__artista">${esc(m.artista)}</span></span>`;
-    el.innerHTML = L.map((m, i) => m.spotify
+    const local = m => musica.tem ? musica.lista.findIndex(x => x.titulo && x.titulo.toLowerCase() === m.nome.toLowerCase()) : -1;
+    el.innerHTML = L.map((m, i) => local(m) >= 0
+      ? `<li><button type="button" class="playlist__linha playlist__linha--aqui" data-mp3="${local(m)}" aria-pressed="false">${meio(m)}<span class="playlist__icone"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>${SVG_PLAY}</span></button></li>`
+      : m.spotify
       ? `<li><button type="button" class="playlist__linha" data-i="${i}" aria-expanded="false">${meio(m)}<span class="playlist__icone">${SVG_PLAY}</span></button><div class="playlist__embed" hidden></div></li>`
       : `<li><a class="playlist__linha" href="https://open.spotify.com/search/${encodeURIComponent(m.nome + " " + m.artista)}" target="_blank" rel="noopener">${meio(m)}<span class="playlist__icone">${SVG_SETA}</span></a></li>`
     ).join("");
     const giro = gsap.to("#cd-playlist", { rotation: "+=360", duration: 3, repeat: -1, ease: "none", paused: true });
     let abertos = 0;
+    const aqui = $$(".playlist__linha--aqui", el);
+    musica.ouvir((k, on) => aqui.forEach(b => {
+      const esta = on && +b.dataset.mp3 === k;
+      b.setAttribute("aria-pressed", String(esta));
+      b.classList.toggle("tocando", esta);
+    }));
     el.addEventListener("click", e => {
+      const l = e.target.closest(".playlist__linha--aqui");
+      if (l) {
+        const n = +l.dataset.mp3;
+        if (musica.atual() === n && musica.tocando()) $("#player-som").click();
+        else if (musica.atual() === n) musica.tocar();
+        else musica.ir(n);
+        return;
+      }
       const b = e.target.closest("button.playlist__linha");
       if (!b) return;
       const emb = b.nextElementSibling, m = L[+b.dataset.i], abrir = emb.hidden;
@@ -1043,6 +1218,44 @@
       `<figure class="carta__foto"><img src="${IMG}bolinhas-4.webp" alt="Lolô com a blusinha de bolinha" loading="lazy"></figure>` +
       A.carta.map(p => `<p>${palavras(p)}</p>`).join("") +
       `<p class="assina">${A.assinatura.split("\n").map(palavras).join("<br>")}</p>`;
+  }
+
+  /* lado B · planos de 2027 */
+  function ladoB() {
+    const L = A.ladoB, el = $("#ladob");
+    if (!L || !L.faixas || !L.faixas.length) { el.hidden = true; return; }
+    const n = L.faixas.length;
+    let salvos = guarda.get("presave", []).filter(i => i < n);
+    const SVG_CORACAO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>';
+    el.innerHTML =
+      `<div class="ladob__capa" aria-hidden="true"><div class="cd ladob__cd" id="cd-ladob"><span class="cd__miolo"></span></div><span class="ladob__selo">coming<br>soon</span></div>` +
+      `<p class="ladob__chamada">${esc(L.chamada)}</p>` +
+      `<h2 class="ladob__titulo" id="ladob-h"><span>${esc(A.nome)}</span>${esc(L.titulo)}</h2>` +
+      `<p class="ladob__lanca">${esc(L.lancamento)}</p>` +
+      `<ol class="ladob__faixas">${L.faixas.map((f, i) =>
+        `<li class="revela"><span class="ladob__n">${pad(i + 1)}</span>` +
+        `<span class="ladob__nome">${esc(f.t)}${f.title ? '<span class="faixas__title">title</span>' : ""}</span>` +
+        `<span class="ladob__dur">${esc(f.dur || "em breve")}</span>` +
+        `<button type="button" class="ladob__save" data-i="${i}" aria-pressed="false" aria-label="Pre-save: ${esc(f.t)}">${SVG_CORACAO}</button></li>`).join("")}</ol>` +
+      `<p class="ladob__conta" id="ladob-conta" aria-live="polite"></p>`;
+    const conta = $("#ladob-conta");
+    const pinta = () => {
+      $$(".ladob__save", el).forEach(b => b.setAttribute("aria-pressed", String(salvos.includes(+b.dataset.i))));
+      conta.textContent = salvos.length === n ? L.completo : `${L.dica} (${salvos.length}/${n})`;
+    };
+    pinta();
+    el.addEventListener("click", e => {
+      const b = e.target.closest(".ladob__save");
+      if (!b) return;
+      const i = +b.dataset.i, tinha = salvos.includes(i);
+      salvos = tinha ? salvos.filter(x => x !== i) : [...salvos, i];
+      guarda.set("presave", salvos);
+      pinta();
+      if (!tinha && !reduz) {
+        gsap.fromTo($("svg", b), { scale: .4 }, { scale: 1, duration: .5, ease: "back.out(3)" });
+        if (salvos.length === n) confete(...centro(conta), 80);
+      }
+    });
   }
 
   /* outro */
@@ -1139,6 +1352,10 @@
     ScrollTrigger.create({ trigger: "#stories", start: "top 75%", end: "bottom 25%", onToggle: s => storiesVisivel && storiesVisivel(s.isActive) });
     ScrollTrigger.create({ trigger: "#globo-bola", start: "top 90%", end: "bottom 10%", onToggle: s => globoVisivel && globoVisivel(s.isActive) });
     ScrollTrigger.create({ trigger: ".outro__fim", start: "top 60%", onEnter: () => fogos.comecar() });
+    if (!reduz && $("#cd-ladob")) {
+      const giroB = gsap.to("#cd-ladob", { rotation: "+=360", duration: 7, repeat: -1, ease: "none", paused: true });
+      ScrollTrigger.create({ trigger: "#ladob", start: "top bottom", end: "bottom top", onToggle: s => s.isActive ? giroB.play() : giroB.pause() });
+    }
 
     if (reduz) {
       $$(".carta .w").forEach(w => { w.style.opacity = 1; });
@@ -1295,6 +1512,12 @@
     ScrollTrigger.create({ trigger: "#outro", start: "top 55%", end: "max", onEnter: () => setFaixa("fim do lado A"), onLeaveBack: () => setFaixa(`13 · ${A.faixas[12].titulo}`) });
     ScrollTrigger.create({ start: 0, end: "max", onUpdate: s => { barra.style.width = s.progress * 100 + "%"; } });
     gsap.to("#player-disco", { rotation: 1800, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: .6 } });
+    /* chegou na carta com o som ligado: entra a música da carta */
+    const daCarta = musica.lista.findIndex(m => C.musicaDaCarta && m.titulo && m.titulo.toLowerCase() === C.musicaDaCarta.toLowerCase());
+    if (daCarta >= 0) ScrollTrigger.create({
+      trigger: "#t13", start: "top 60%", once: false,
+      onEnter: () => { if (musica.quer() && musica.atual() !== daCarta) musica.ir(daCarta); }
+    });
     $("#player-faixas").addEventListener("click", e => {
       const g = $("#gaveta");
       e.currentTarget.setAttribute("aria-expanded", "true");
@@ -1323,6 +1546,7 @@
   globo();
   playlist();
   carta();
+  ladoB();
   outro();
   neve();
   lacre();

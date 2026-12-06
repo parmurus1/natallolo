@@ -161,11 +161,19 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     <!-- ============ 05 · 17.357 ============ -->
     <section class="faixa faixa--preto" id="t05" aria-labelledby="t05-h">
       <h2 class="faixa__titulo" id="t05-h"><span class="faixa__n">05</span><span class="faixa__nome">17.357</span><span class="faixa__feat">feat. o whatsapp</span></h2>
-      <div class="stories" id="stories">
-        <div class="stories__barras" id="stories-barras"></div>
-        <div class="stories__palco" id="stories-palco" aria-live="polite"></div>
-        <button type="button" class="stories__voltar" id="stories-voltar" aria-label="Anterior"></button>
-        <button type="button" class="stories__avancar" id="stories-avancar" aria-label="Próximo"></button>
+      <div class="zap">
+        <aside class="zap__lado">
+          <p class="zap__titulo">o ano em mensagens</p>
+          <p class="zap__sub">toca nas laterais do story pra passar, segura pra pausar. ou escolhe aqui:</p>
+          <ol class="zap__indice" id="zap-indice"></ol>
+        </aside>
+        <div class="stories" id="stories">
+          <div class="stories__barras" id="stories-barras"></div>
+          <div class="stories__topo" aria-hidden="true"><span class="stories__avatar"></span><b>lolô &amp; mor</b><span>zap wrapped</span><span class="stories__pos" id="stories-pos"></span></div>
+          <div class="stories__palco" id="stories-palco" aria-live="polite"></div>
+          <button type="button" class="stories__voltar" id="stories-voltar" aria-label="Anterior"></button>
+          <button type="button" class="stories__avancar" id="stories-avancar" aria-label="Próximo"></button>
+        </div>
       </div>
     </section>
 
@@ -250,6 +258,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         <h2 class="outro__titulo">feliz natal, lolô</h2>
         <p class="outro__sub">fim do lado A. o lado B sai em 2027.</p>
       </div>
+      <section class="ladob" id="ladob" aria-labelledby="ladob-h"></section>
       <dl class="creditos" id="creditos"></dl>
       <div class="outro__rodape">
         <svg class="codigo-barras codigo-barras--claro" id="codigo-barras-2" viewBox="0 0 200 50" aria-hidden="true"></svg>
@@ -268,12 +277,15 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     <button type="button" class="player__info" id="player-faixas" aria-expanded="false" aria-controls="gaveta">
       <span class="player__disco" id="player-disco" aria-hidden="true"></span>
       <span class="player__texto">
-        <span class="player__rotulo">tocando agora</span>
+        <span class="player__rotulo" id="player-rotulo">tocando agora</span>
         <span class="player__faixa" id="player-faixa">LOLÔ &amp; MOR</span>
       </span>
     </button>
     <button type="button" class="player__botao" id="player-som" aria-pressed="false" aria-label="Tocar música">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pausa" d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
+    </button>
+    <button type="button" class="player__botao player__botao--prox" id="player-prox" aria-label="Próxima música">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v12l8.5-6zM16 6h2.4v12H16z"/></svg>
     </button>
     <span class="player__progresso" aria-hidden="true"><i id="player-barra"></i></span>
   </nav>

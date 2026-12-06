@@ -27,13 +27,27 @@ Todo push na `main` atualiza o site sozinho (em Settings → Git, a Production B
 | Visual | `css/style.css` |
 | Animações e interações | `js/app.js` |
 
-### Música de fundo (MP3)
-1. Cria a pasta `assets/audio/` e coloca o arquivo lá, ex.: `assets/audio/musica.mp3`.
-2. Em `js/content.js`, preenche:
-   ```js
-   musica: { arquivo: "assets/audio/musica.mp3", titulo: "nome da música", artista: "quem canta" }
-   ```
-A música começa quando ela rasga o plástico e dá pra pausar no player de baixo. Ela pausa sozinha quando toca um vídeo ou o Spotify. Sem arquivo, o botão de som nem aparece.
+### Músicas (MP3)
+Ficam em `assets/audio/` e são listadas em `musica`, no `CONFIG` de `js/content.js`:
+```js
+musica: [
+  { arquivo: "assets/audio/breakaway.mp3", titulo: "Breakaway", artista: "Kelly Clarkson" },
+  ...
+],
+musicaDaCarta: "Heaven"
+```
+- Começam quando ela rasga o plástico e tocam em sequência. O player de baixo tem pausar e próxima.
+- Quando ela chega na carta com o som ligado, troca pra `musicaDaCarta`.
+- Na playlist (faixa 12), as músicas com o mesmo nome de uma dessas tocam direto no site.
+- Pausam sozinhas quando toca um vídeo ou o Spotify.
+
+Pra colocar uma música nova: converte pra MP3 de 128 kbps (fica uns 4 MB) e adiciona na lista.
+
+### Lado B (planos de 2027)
+`ladoB` em `js/content.js`. Cada faixa é um plano. `dur` é opcional e `title: true` marca a faixa-título. Ela pode dar "pre-save" (coração) em cada uma.
+
+### Retrospectiva do zap (faixa 05)
+`numeros` em `js/content.js`. Cada story tem um `vis` que escolhe o desenho: `zap`, `pontos`, `nuvem`, `bolha`, `kkk`, `letreiro`, `relogio`, `calendario`, `figurinhas`, `bolhas` ou `fim`. Sem `vis`, fica só número e texto. `rotulo` é o nome no índice do lado (no PC).
 
 ### Fotos que faltam
 Cada mês do photobook (`meses`) tem uma lista `midias`. Pra colocar foto, salva em `assets/img/` e adiciona:
@@ -49,7 +63,7 @@ Extras opcionais em `js/content.js`:
 - `fimPhotobook: "texto"`: recado da última página (a do lado B de 2027).
 
 ### Photocards, adesivos e awards
-- `photocards`: 16 cartas. Cada uma tem `foto`, a frase da frente e o verso escrito à mão.
+- `photocards`: 18 cartas (o fichário tem duas páginas de 9). Cada uma tem `foto`, a frase da frente e o verso escrito à mão.
 - `stickers`: cada adesivo abre uma foto (`foto`) ou um vídeo (`video`) com um texto.
 - `awards`: cada prêmio aceita `foto` ou `video`.
 - O botão "ver o making of", no final, toca o vídeo `momentos`.

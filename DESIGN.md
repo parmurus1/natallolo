@@ -29,7 +29,7 @@ Each track owns one field color (`.faixa--noite|gelo|cereja|cobalto|preto|palco|
 
 ## Grammar
 
-Real album furniture carries the structure: track numbers in circles, durations, a "title" badge, catalog number `LM-2211`, generated barcodes, a "tocando agora" mini player, "thanks to" and credits. No eyebrows above headings.
+Real album furniture carries the structure: track numbers in circles, durations, a "title" badge, catalog number `LM-2211`, generated barcodes, a "tocando agora" mini player (shows the current song name in pink while music plays, with a skip button), "thanks to" and credits. No eyebrows above headings.
 
 ## Motion
 
@@ -37,7 +37,7 @@ One orchestrated moment: the unboxing (plastic flies off, box spins 360°, five 
 
 ## Components
 
-Gate (`.lacre`), 3D box (`.caixa` with front, both sides, top, back with a mini tracklist), CD (`.cd`), phone chat (`.tel`), photobook page (`.pagina`: polaroids in an adaptive grid set by `data-n` 2–6, each tilted by `--r` and cropped with object-fit cover, or a dashed empty slot with a drawn line icon; from 900px it opens as a two-page spread with a spine, text on the left, photos on the right), photocard (`.pc`, flip plus pointer-following holo) and binder (`.slot`), stories (`.stories`, tap and hold), karaoke line (`.linha`), sticker sheet (`.adesivo`), quiz card, award envelope, scratch card (canvas), snow globe (canvas physics), playlist rows with lazy Spotify embeds, ruled letter (`.carta`), bottom sheets (`.folha`, `.gaveta`), lightbox (`.visor`), sticker pop (`.fig-pop`).
+Gate (`.lacre`), 3D box (`.caixa` with front, both sides, top, back with a mini tracklist), CD (`.cd`), phone chat (`.tel`), photobook page (`.pagina`: polaroids in an adaptive grid set by `data-n` 2–6, each tilted by `--r` and cropped with object-fit cover, or a dashed empty slot with a drawn line icon; from 900px it opens as a two-page spread with a spine, text on the left, photos on the right), photocard (`.pc`, flip plus pointer-following holo) and binder (two 9-pocket pages, `.binder__pagina`, with a ringed spine), stories (`.stories` inside `.zap`: a 9:16 container-query card with an Instagram-style header and one drawing per slide (`vis`): WhatsApp bubbles with read ticks, a dot grid where each dot is 100 messages, a word cloud, a typing indicator, outlined marquee rows, a clock that spins to 22h, a tear-off calendar, flying stickers. The big number is fitted to the card width by JS. On desktop an index sits beside it and the active item takes the slide color. Tap and hold.), karaoke line (`.linha`), sticker sheet (`.adesivo`), quiz card, award envelope, scratch card (canvas), snow globe (canvas physics), playlist rows with lazy Spotify embeds, ruled letter (`.carta`), lado B teaser (`.ladob`: next album on a night card, spinning cobalt CD, "coming soon" seal, 2027 plans as a tracklist with pre-save hearts), bottom sheets (`.folha`, `.gaveta`), lightbox (`.visor`), sticker pop (`.fig-pop`).
 
 ## Craft floor notes
 
