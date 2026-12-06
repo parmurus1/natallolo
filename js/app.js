@@ -1,848 +1,1336 @@
-/* Lolô & Mor · lógica do site */
-(function () {
+/* ==========================================================================
+   LOLÔ & MOR · the 1st anniversary album · ver. natal
+   GSAP + ScrollTrigger + Draggable + SplitText + Lenis
+   ========================================================================== */
+(() => {
   "use strict";
 
-  const C = window.CONTEUDO;
-  const CFG = window.CONFIG;
+  const C = window.CONFIG, A = window.ALBUM;
   const $ = (s, r = document) => r.querySelector(s);
-  const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const IMG = "assets/img/";
-  const VID = "assets/video/";
-  const FIG = "assets/stickers/";
-
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const IMG = "assets/img/", VID = "assets/video/", FIG = "assets/stickers/";
+  const num = new Intl.NumberFormat("pt-BR");
+  const pad = n => String(n).padStart(2, "0");
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const guarda = {
     get(k, d) { try { const v = localStorage.getItem("lolo:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem("lolo:" + k, JSON.stringify(v)); } catch (e) {} }
+    set(k, v) { try { localStorage.setItem("lolo:" + k, JSON.stringify(v)); } catch (e) { /* modo anônimo */ } }
   };
 
-  function el(tag, attrs, ...filhos) {
-    const n = document.createElement(tag);
-    if (attrs) for (const k in attrs) {
-      if (k === "class") n.className = attrs[k];
-      else if (k === "text") n.textContent = attrs[k];
-      else if (k === "html") n.innerHTML = attrs[k];
-      else if (k.startsWith("on")) n.addEventListener(k.slice(2), attrs[k]);
-      else if (attrs[k] !== false && attrs[k] != null) n.setAttribute(k, attrs[k]);
+  gsap.registerPlugin(ScrollTrigger, Draggable, SplitText);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  /* ---------------- ícones desenhados (64x64, traço) ---------------- */
+  const ICONES = {
+    coracao: '<path d="M32 54S8 40 8 23a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 17-24 31-24 31Z"/>',
+    carta: '<rect x="8" y="16" width="48" height="34" rx="3"/><path d="m8 19 24 18 24-18"/><path d="M32 47s-6-3.5-6-7a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 3.5-6 7-6 7Z"/>',
+    celular: '<rect x="19" y="6" width="26" height="52" rx="5"/><path d="M28 12h8"/><path d="m27 22 6 7-5 4 7 9"/>',
+    casa: '<path d="M10 30 32 12l22 18"/><path d="M16 26v28h32V26"/><path d="M27 54V40h10v14"/>',
+    anel: '<circle cx="32" cy="42" r="15"/><path d="M24 18l4-6h8l4 6-8 8Z"/><path d="M24 18h16"/>',
+    museu: '<path d="M8 14c8 3 40 3 48 0"/><path d="M12 22h40"/><path d="M18 15v41M46 15v41"/><path d="M32 16v6"/>',
+    onda: '<path d="M6 24c5-5 9-5 13 0s8 5 13 0 8-5 13 0 8 5 13 0"/><path d="M6 36c5-5 9-5 13 0s8 5 13 0 8-5 13 0 8 5 13 0"/><path d="M6 48c5-5 9-5 13 0s8 5 13 0 8-5 13 0 8 5 13 0"/>',
+    lirio: '<path d="M32 58V30"/><path d="M32 30c-4-10-2-18 0-22 2 4 4 12 0 22Z"/><path d="M32 30C24 26 16 26 10 30c6 4 14 6 22 0Z"/><path d="M32 30c8-4 16-4 22 0-6 4-14 6-22 0Z"/><path d="M32 46c-6-2-10 0-12 4M32 50c6-4 10-2 12 0"/>',
+    controle: '<path d="M18 22h28a10 10 0 0 1 9.6 7.2l3.6 13A6 6 0 0 1 49 47l-6-7H21l-6 7a6 6 0 0 1-10.2-4.8l3.6-13A10 10 0 0 1 18 22Z"/><path d="M20 30v8M16 34h8"/><circle cx="42" cy="32" r="1.5"/><circle cx="47" cy="36" r="1.5"/>',
+    foguete: '<path d="M32 6c9 7 12 18 10 32H22C20 24 23 13 32 6Z"/><circle cx="32" cy="22" r="4"/><path d="M22 34l-8 8v6l9-4M42 34l8 8v6l-9-4"/><path d="M27 44c0 6 2 10 5 14 3-4 5-8 5-14"/>',
+    balao: '<path d="M12 12h40a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H28L16 54V44h-4a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4Z"/><path d="M20 24h24M20 32h16"/>',
+    bolo: '<path d="M10 56h44"/><rect x="14" y="36" width="36" height="20" rx="2"/><path d="M14 44c4 3 8 3 12 0s8-3 12 0 8 3 12 0"/><path d="M24 36v-8M32 36v-8M40 36v-8"/><path d="M24 22c-2-2 0-5 0-6 0 1 2 4 0 6ZM32 22c-2-2 0-5 0-6 0 1 2 4 0 6ZM40 22c-2-2 0-5 0-6 0 1 2 4 0 6Z"/>',
+    estrela: '<path d="m32 6 7.6 16.4L58 24.8 44.6 37.4 48 56 32 47 16 56l3.4-18.6L6 24.8l18.4-2.4Z"/>',
+    arvore: '<path d="M32 6 18 26h7L14 42h9L10 54h44L41 42h9L39 26h7Z"/><path d="M32 54v6"/>'
+  };
+  const icone = (nome, cls) => `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${ICONES[nome] || ICONES.estrela}</svg>`;
+  const SVG_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const SVG_SETA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /* ---------------- código de barras ---------------- */
+  function barras(svg, semente) {
+    let h = 2166136261;
+    for (const c of semente) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+    let x = 2, out = '<rect x="0" y="0" width="2" height="50"/>';
+    while (x < 194) {
+      h = (Math.imul(h, 1103515245) + 12345) >>> 0;
+      const w = 1 + ((h >>> 16) % 3);
+      if ((h >>> 9) & 1) out += `<rect x="${x}" y="0" width="${w}" height="42"/>`;
+      x += w + 1;
     }
-    filhos.flat().forEach(f => f != null && n.append(f));
-    return n;
+    out += '<rect x="198" y="0" width="2" height="50"/>';
+    svg.innerHTML = out;
   }
 
-  // aleatório com semente, pra as rotações das fotos serem sempre iguais
-  function aleatorio(semente) {
-    let s = semente >>> 0;
-    return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  /* ---------------- confete ---------------- */
+  function confete(x, y, n = 36) {
+    if (reduz) return;
+    const cores = ["#a3001a", "#1f3ae0", "#ff8fc8", "#8ff0c8", "#f0c75e", "#ffffff"];
+    for (let k = 0; k < n; k++) {
+      const d = document.createElement("i");
+      d.className = "confete";
+      d.style.background = cores[k % cores.length];
+      document.body.appendChild(d);
+      const ang = rand(-Math.PI * .92, -Math.PI * .08), v = rand(110, 320);
+      gsap.set(d, { x, y, rotation: rand(0, 360), scale: rand(.6, 1.2) });
+      gsap.timeline({ onComplete: () => d.remove() })
+        .to(d, { x: x + Math.cos(ang) * v, y: y + Math.sin(ang) * v, rotation: "+=" + rand(180, 540), duration: .6, ease: "power2.out" })
+        .to(d, { y: "+=" + rand(320, 620), x: "+=" + rand(-70, 70), rotation: "+=" + rand(180, 540), autoAlpha: 0, duration: rand(1.2, 2), ease: "power1.in" });
+    }
+  }
+  const centro = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+
+  /* ---------------- figurinha surpresa ---------------- */
+  let figTl = null;
+  function figPop(nome, txt) {
+    const pop = $("#fig-pop");
+    $("#fig-pop-img").src = FIG + nome + ".webp";
+    $("#fig-pop-txt").textContent = txt;
+    pop.hidden = false;
+    if (figTl) figTl.kill();
+    figTl = gsap.timeline({ onComplete: () => { pop.hidden = true; } })
+      .fromTo(pop, { xPercent: -50, y: 70, scale: .4, rotation: -14, autoAlpha: 0 }, { y: 0, scale: 1, rotation: -3, autoAlpha: 1, duration: .6, ease: "back.out(2)" })
+      .to(pop, { y: 50, autoAlpha: 0, scale: .85, duration: .35, ease: "power2.in" }, "+=2.6");
   }
 
-  function quandoVisivel(alvo, fn, opcoes) {
-    const io = new IntersectionObserver((entradas) => {
-      entradas.forEach(e => { if (e.isIntersecting) { fn(e.target); io.unobserve(e.target); } });
-    }, opcoes || { threshold: 0.35 });
-    io.observe(alvo);
-  }
-
-  /* =========================================================
-     NEVE
-     ========================================================= */
-  const neve = (function () {
-    const cv = $("#neve"), cx = cv.getContext("2d");
-    let W, H, flocos = [], rodando = true, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    function tamanho() {
-      W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
-      cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
-      const n = reduzido ? 25 : Math.round(Math.min(150, innerWidth / 6));
-      flocos = Array.from({ length: n }, () => novo(true));
+  /* ==========================================================================
+     MÚSICA (só se tiver mp3)
+     ========================================================================== */
+  const musica = (() => {
+    const btn = $("#player-som"), cfg = C.musica || {};
+    if (!cfg.arquivo) {
+      btn.hidden = true;
+      const nada = () => {};
+      return { tocar: nada, segurar: nada, soltar: nada };
     }
-    function novo(qualquerAltura) {
-      const r = (Math.random() ** 2) * 2.6 + 0.6;
-      return { x: Math.random() * W, y: qualquerAltura ? Math.random() * H : -10, r: r * dpr, v: (0.25 + r * 0.22) * dpr, f: Math.random() * 6.28, a: 0.35 + Math.random() * 0.55 };
-    }
-    let ult = performance.now();
-    function quadro(t) {
-      const dt = Math.min(50, t - ult) / 16.67; ult = t;
-      cx.clearRect(0, 0, W, H);
-      for (const p of flocos) {
-        p.f += 0.012 * dt;
-        p.y += p.v * dt * (reduzido ? 0.4 : 1);
-        p.x += Math.sin(p.f) * 0.35 * dpr * dt;
-        if (p.y > H + 10) Object.assign(p, novo(false));
-        cx.globalAlpha = p.a;
-        cx.fillStyle = "#fff";
-        cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
-      }
-      if (rodando) requestAnimationFrame(quadro);
-    }
-    addEventListener("resize", () => { dpr = Math.min(window.devicePixelRatio || 1, 2); tamanho(); });
-    document.addEventListener("visibilitychange", () => {
-      rodando = !document.hidden;
-      if (rodando) { ult = performance.now(); requestAnimationFrame(quadro); }
-    });
-    tamanho(); requestAnimationFrame(quadro);
+    const audio = new Audio(cfg.arquivo);
+    audio.loop = true;
+    audio.preload = "auto";
+    let quer = false, presa = 0;
+    const nome = [cfg.titulo, cfg.artista].filter(Boolean).join(" · ");
+    if (nome) btn.title = nome;
+    const pinta = () => {
+      const on = !audio.paused;
+      btn.setAttribute("aria-pressed", String(on));
+      btn.setAttribute("aria-label", (on ? "Pausar " : "Tocar ") + (nome || "música"));
+    };
+    audio.addEventListener("play", pinta);
+    audio.addEventListener("pause", pinta);
+    const tocar = () => { quer = true; if (presa) return; audio.volume = 0; audio.play().then(() => gsap.to(audio, { volume: .7, duration: 1.2 })).catch(() => {}); };
+    const pausar = () => gsap.to(audio, { volume: 0, duration: .35, onComplete: () => audio.pause() });
+    btn.addEventListener("click", () => { if (audio.paused) tocar(); else { quer = false; pausar(); } });
+    return {
+      tocar,
+      segurar() { presa++; if (!audio.paused) pausar(); },
+      soltar() { presa = Math.max(0, presa - 1); if (!presa && quer && audio.paused) tocar(); }
+    };
   })();
 
-  /* =========================================================
-     FIGURINHA SURPRESA
-     ========================================================= */
-  let figTimer;
-  function figurinha(nome, texto) {
-    const box = $("#figurinha-pop");
-    $("#figurinha-img").src = FIG + nome + ".webp";
-    $("#figurinha-txt").textContent = texto;
-    box.hidden = true; void box.offsetWidth; box.hidden = false;
-    clearTimeout(figTimer);
-    figTimer = setTimeout(() => (box.hidden = true), 3700);
+  /* ==========================================================================
+     DIÁLOGOS (gaveta, folha, visor)
+     ========================================================================== */
+  let lenis = null;
+  const pilha = [];
+  function abrirDlg(el, origem) {
+    el.hidden = false;
+    pilha.push({ el, origem });
+    if (lenis) lenis.stop();
+    document.documentElement.style.overflow = "hidden";
+    const painel = el.querySelector(".folha__painel, .gaveta__painel");
+    const fundo = el.querySelector(".folha__fundo, .gaveta__fundo");
+    if (painel) gsap.fromTo(painel, { yPercent: 100 }, { yPercent: 0, duration: .55, ease: "expo.out" });
+    if (fundo) gsap.fromTo(fundo, { autoAlpha: 0 }, { autoAlpha: 1, duration: .3 });
+    if (!painel) gsap.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: .25 });
+    const foco = el.querySelector(".folha__fechar, .visor__fechar, a, button");
+    if (foco) foco.focus({ preventScroll: true });
   }
+  function fecharDlg(el) {
+    const i = pilha.findIndex(p => p.el === el);
+    if (i < 0) return;
+    const { origem } = pilha.splice(i, 1)[0];
+    const painel = el.querySelector(".folha__painel, .gaveta__painel");
+    const fundo = el.querySelector(".folha__fundo, .gaveta__fundo");
+    const fim = () => {
+      el.hidden = true;
+      el.dispatchEvent(new CustomEvent("fechou"));
+      if (!pilha.length) { document.documentElement.style.overflow = ""; if (lenis) lenis.start(); }
+      if (origem && origem.focus) origem.focus({ preventScroll: true });
+    };
+    if (painel) {
+      gsap.to(fundo, { autoAlpha: 0, duration: .25 });
+      gsap.to(painel, { yPercent: 100, duration: .35, ease: "power2.in", onComplete: fim });
+    } else gsap.to(el, { autoAlpha: 0, duration: .2, onComplete: fim });
+  }
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && pilha.length) fecharDlg(pilha[pilha.length - 1].el);
+  });
+  $$("#gaveta [data-fechar], #folha [data-fechar]").forEach(b => b.addEventListener("click", () => fecharDlg(b.closest(".gaveta, .folha"))));
 
-  /* =========================================================
-     SENHA → (espera) → PRESENTE → SITE
-     ========================================================= */
-  const normaliza = s => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
-  let erros = 0;
+  /* folha */
+  const folha = {
+    el: $("#folha"),
+    abrir(num, html, origem) {
+      $("#folha-num").textContent = num;
+      $("#folha-corpo").innerHTML = html;
+      const v = $("#folha-corpo video");
+      if (v) { v.addEventListener("play", () => musica.segurar(), { once: true }); this.video = true; } else this.video = false;
+      abrirDlg(this.el, origem);
+    }
+  };
+  folha.el.addEventListener("fechou", () => {
+    const v = $("#folha-corpo video");
+    if (v) { v.pause(); if (!v.paused || v.currentTime > 0) musica.soltar(); }
+    $("#folha-corpo").innerHTML = "";
+  });
 
-  function iniciar() {
-    if (CFG.senha.ativa && !guarda.get("entrou", false)) {
-      $("#portao").hidden = false;
-      setTimeout(() => $("#senha").focus({ preventScroll: true }), 400);
-    } else {
-      $("#portao").hidden = true;
-      depoisDaSenha();
+  /* visor */
+  const visor = (() => {
+    const el = $("#visor"), midia = $("#visor-midia");
+    let lista = [], i = 0, segurou = false;
+    function render() {
+      const m = lista[i];
+      midia.innerHTML = m.video
+        ? `<video src="${VID + m.video}.mp4" poster="${VID + m.video}.webp" controls playsinline autoplay></video>`
+        : `<img src="${IMG + m.foto}" alt="${esc(m.leg || "Foto nossa")}">`;
+      $("#visor-ant").hidden = $("#visor-prox").hidden = lista.length < 2;
+      if (m.video && !segurou) { musica.segurar(); segurou = true; }
+      if (!m.video && segurou) { musica.soltar(); segurou = false; }
+      gsap.fromTo(midia.firstElementChild, { scale: .94, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .4, ease: "power3.out" });
+    }
+    const vai = d => { i = (i + d + lista.length) % lista.length; render(); };
+    $("#visor-fechar").addEventListener("click", () => fecharDlg(el));
+    $("#visor-ant").addEventListener("click", () => vai(-1));
+    $("#visor-prox").addEventListener("click", () => vai(1));
+    el.addEventListener("click", e => { if (e.target === midia) fecharDlg(el); });
+    el.addEventListener("fechou", () => { midia.innerHTML = ""; if (segurou) { musica.soltar(); segurou = false; } });
+    document.addEventListener("keydown", e => {
+      if (el.hidden) return;
+      if (e.key === "ArrowRight") vai(1);
+      if (e.key === "ArrowLeft") vai(-1);
+    });
+    let x0 = null;
+    midia.addEventListener("pointerdown", e => { x0 = e.clientX; });
+    midia.addEventListener("pointerup", e => { if (x0 !== null && Math.abs(e.clientX - x0) > 50 && lista.length > 1) vai(e.clientX < x0 ? 1 : -1); x0 = null; });
+    return { abrir(l, k, origem) { lista = l; i = k; abrirDlg(el, origem); render(); } };
+  })();
+
+  /* rolar até */
+  function rolarPara(alvo, depois) {
+    if (lenis) lenis.scrollTo(alvo, { duration: 1.8, easing: t => 1 - Math.pow(1 - t, 4), onComplete: depois });
+    else {
+      const y = typeof alvo === "number" ? alvo : alvo.getBoundingClientRect().top + scrollY;
+      scrollTo({ top: y, behavior: reduz ? "auto" : "smooth" });
+      if (depois) setTimeout(depois, 900);
     }
   }
-
-  $("#form-senha").addEventListener("submit", (e) => {
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const alvo = document.getElementById(a.getAttribute("href").slice(1));
+    if (!alvo) return;
     e.preventDefault();
-    const ok = normaliza($("#senha").value) === normaliza(CFG.senha.texto);
-    if (ok) {
-      guarda.set("entrou", true);
-      sair($("#portao"), depoisDaSenha);
+    const g = $("#gaveta");
+    if (!g.hidden) fecharDlg(g);
+    rolarPara(alvo);
+  });
+
+  /* ==========================================================================
+     CAPA: caixa 3D, tempo, lacre
+     ========================================================================== */
+  const caixa = $("#caixa");
+  let tiltLivre = false, balanco = null;
+
+  function montarCaixa() {
+    const lado = $(".caixa__lado");
+    const esq = lado.cloneNode(true);
+    esq.classList.add("caixa__lado--esq");
+    lado.after(esq);
+    $(".caixa__verso").innerHTML =
+      `<div class="verso"><b>${esc(A.nome)}</b><span>${esc(A.titulo)} · ${esc(A.versao)}</span>` +
+      `<ol>${A.faixas.map(f => `<li>${esc(f.titulo)}</li>`).join("")}</ol>` +
+      `<svg class="codigo-barras" viewBox="0 0 200 50" aria-hidden="true"></svg><small>${esc(A.catalogo)} · edição única · 1 de 1</small></div>`;
+    barras($(".caixa__verso svg"), A.catalogo + "verso");
+    $("#etiqueta-conteudo").textContent = A.contem;
+    gsap.set(caixa, { rotationX: -10, rotationY: -24 });
+  }
+
+  function iniciarTilt() {
+    const rx = gsap.quickTo(caixa, "rotationX", { duration: .9, ease: "power3" });
+    const ry = gsap.quickTo(caixa, "rotationY", { duration: .9, ease: "power3" });
+    tiltLivre = true;
+    if (mouse) {
+      addEventListener("pointermove", e => {
+        if (!tiltLivre || e.pointerType !== "mouse" || scrollY > innerHeight) return;
+        ry(-24 + (e.clientX / innerWidth - .5) * 34);
+        rx(-10 - (e.clientY / innerHeight - .5) * 18);
+      });
     } else {
-      erros++;
-      const cartao = $(".portao__cartao");
-      cartao.classList.remove("treme"); void cartao.offsetWidth; cartao.classList.add("treme");
-      $("#senha-erro").textContent = erros < 3 ? "Não é essa. Tenta de novo." : "Ainda não. A dica tá ali embaixo.";
-      if (erros === 2) figurinha("crianca", "Senha errada, meu bem");
-    }
-  });
-  $("#dica").addEventListener("click", () => {
-    const d = $("#dica-texto"); d.textContent = CFG.senha.dica; d.hidden = false;
-  });
-
-  function sair(tela, depois) {
-    tela.classList.add("saindo");
-    setTimeout(() => { tela.hidden = true; tela.classList.remove("saindo"); depois && depois(); }, reduzido ? 50 : 800);
-  }
-
-  function depoisDaSenha() {
-    const natal = new Date(CFG.natal);
-    if (CFG.travarAteONatal && Date.now() < natal) {
-      const t = $("#espera"); t.hidden = false;
-      const atualiza = () => {
-        const ms = natal - Date.now();
-        if (ms <= 0) { location.reload(); return; }
-        const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
-        $("#espera-tempo").textContent = `${d} dias, ${h}h ${String(m).padStart(2, "0")}min ${String(s).padStart(2, "0")}s`;
-      };
-      atualiza(); setInterval(atualiza, 1000);
-      return;
-    }
-    $("#presente").hidden = false;
-  }
-
-  $("#caixa").addEventListener("click", function () {
-    if (this.classList.contains("aberta")) return;
-    this.classList.add("aberta");
-    window.Musica.tocar();
-    $("#som").setAttribute("aria-pressed", "true");
-    $("#som").setAttribute("aria-label", "Desligar música");
-    const f = $("#faiscas");
-    const r = this.getBoundingClientRect();
-    const cx = r.left + r.width / 2, cy = r.top + r.height * 0.35;
-    f.append(el("span", { class: "clarao", style: `left:${cx}px;top:${cy}px` }));
-    if (!reduzido) for (let i = 0; i < 46; i++) {
-      const ang = Math.random() * Math.PI * 2, dist = 80 + Math.random() * 260;
-      f.append(el("span", {
-        class: "faisca",
-        style: `left:${cx}px;top:${cy}px;--dx:${Math.cos(ang) * dist}px;--dy:${Math.sin(ang) * dist - 60}px;animation-delay:${Math.random() * 0.25}s;background:${["#ead49a", "#fff", "#e0344d", "#f2c14e"][i % 4]}`
-      }));
-    }
-    setTimeout(() => {
-      sair($("#presente"), null);
-      abrirSite();
-    }, reduzido ? 100 : 1500);
-  });
-
-  function abrirSite() {
-    document.body.classList.remove("is-locked");
-    $("#site").hidden = false;
-    $("#controles").hidden = false;
-    window.scrollTo(0, 0);
-    montarVaral();
-  }
-
-  /* =========================================================
-     HERO: varal de luzes + contador
-     ========================================================= */
-  function lampadaSVG(x, y, cls, ang) {
-    return `<g class="lamp ${cls}" transform="translate(${x} ${y}) rotate(${ang})" style="--d:${(Math.random() * 3).toFixed(2)}s;--t:${(2.4 + Math.random() * 2).toFixed(2)}s">
-      <rect x="-3.2" y="0" width="6.4" height="6" rx="1" fill="#8a6a2a"/>
-      <path class="lamp__vidro" d="M0 5 C 7 9, 8 19, 0 26 C -8 19, -7 9, 0 5 Z"/>
-    </g>`;
-  }
-
-  function montarVaral() {
-    const box = $("#varal-topo");
-    const W = Math.max(320, innerWidth), H = 90;
-    const ondas = W < 700 ? 2 : 3;
-    const seg = W / ondas;
-    let d = `M -10 8`;
-    for (let i = 0; i < ondas; i++) d += ` Q ${seg * i + seg / 2} 60 ${seg * (i + 1) + (i === ondas - 1 ? 10 : 0)} 8`;
-    let lamps = "";
-    const porOnda = W < 700 ? 5 : 6;
-    let n = 0;
-    for (let i = 0; i < ondas; i++) {
-      for (let k = 1; k <= porOnda; k++) {
-        const t = k / (porOnda + 1);
-        const x0 = seg * i, x1 = seg * (i + 1), xc = x0 + seg / 2;
-        const x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * xc + t * t * x1;
-        const y = (1 - t) ** 2 * 8 + 2 * (1 - t) * t * 60 + t * t * 8;
-        const ang = (t - 0.5) * -40;
-        lamps += lampadaSVG(x, y, "lamp--" + ((n++ % 4) + 1) + " acesa", ang);
+      balancar();
+      if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== "function") {
+        addEventListener("deviceorientation", e => {
+          if (!tiltLivre || e.gamma == null) return;
+          if (balanco) { balanco.kill(); balanco = null; }
+          ry(-24 + clamp(e.gamma, -35, 35) * .7);
+          rx(-10 + clamp(e.beta - 50, -30, 30) * .35);
+        });
       }
     }
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin slice"><path d="${d}" fill="none" stroke="#1a3a2b" stroke-width="2"/>${lamps}</svg>`;
+    if (!reduz) gsap.to(caixa, { y: -12, duration: 2.6, yoyo: true, repeat: -1, ease: "sine.inOut" });
   }
-  let larguraVaral = innerWidth;
-  addEventListener("resize", () => { if (!$("#site").hidden && Math.abs(innerWidth - larguraVaral) > 40) { larguraVaral = innerWidth; montarVaral(); } });
-
-  const inicio = new Date(CFG.inicio);
-  const primeira = new Date(CFG.primeiraMensagem);
-  const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
-  function contador() {
-    const agora = new Date();
-    let anos = agora.getFullYear() - inicio.getFullYear();
-    let aniv = new Date(inicio); aniv.setFullYear(inicio.getFullYear() + anos);
-    if (aniv > agora) { anos--; aniv = new Date(inicio); aniv.setFullYear(inicio.getFullYear() + anos); }
-    let ms = agora - aniv;
-    const dias = Math.floor(ms / 864e5); ms -= dias * 864e5;
-    const h = Math.floor(ms / 36e5); ms -= h * 36e5;
-    const m = Math.floor(ms / 6e4); ms -= m * 6e4;
-    const s = Math.floor(ms / 1e3);
-    const partes = [];
-    if (anos > 0) partes.push(`<b>${plural(anos, "ano", "anos")}</b>`);
-    partes.push(`<b>${plural(dias, "dia", "dias")}</b>`, `<b>${plural(h, "hora", "horas")}</b>`, `<b>${plural(m, "minuto", "minutos")}</b>`);
-    $("#contador").innerHTML = `Juntos há ${partes.join(", ")} e <b>${plural(s, "segundo", "segundos")}</b>.`;
-    const totalNam = Math.floor((agora - inicio) / 864e5);
-    const totalMsg = Math.floor((agora - primeira) / 864e5);
-    $("#contador-sub").textContent = `São ${totalNam} dias de namoro e ${totalMsg} desde o primeiro "Oii, tudo bem??".`;
+  function balancar() {
+    if (reduz || mouse) return;
+    balanco = gsap.to(caixa, { rotationY: -8, duration: 3.4, yoyo: true, repeat: -1, ease: "sine.inOut" });
   }
-  contador(); setInterval(contador, 1000);
-
-  // easter eggs do hero
-  let toquesTitulo = 0, tTitulo;
-  $("#titulo-easter").addEventListener("click", () => {
-    toquesTitulo++; clearTimeout(tTitulo); tTitulo = setTimeout(() => (toquesTitulo = 0), 1500);
-    if (toquesTitulo === 5) { toquesTitulo = 0; figurinha("princesas", "Nós dois no karaokê"); }
-  });
-  let toquesCont = 0, tCont;
-  $("#contador").addEventListener("click", () => {
-    toquesCont++; clearTimeout(tCont); tCont = setTimeout(() => (toquesCont = 0), 1500);
-    if (toquesCont === 4) { toquesCont = 0; figurinha("cachorro-touca", "Eu esperando dar dia 22 de novo"); }
-  });
-
-  /* =========================================================
-     POLAROIDES + VISOR
-     ========================================================= */
-  function polaroide(m, grupo, i, rnd, opts = {}) {
-    const r = ((rnd() - 0.5) * 6).toFixed(2);
-    const ehVideo = !!m.video;
-    const src = ehVideo ? VID + m.video + ".webp" : IMG + m.foto;
-    const b = el("button", {
-      type: "button",
-      class: "polaroide" + (m.destaque ? " polaroide--destaque" : ""),
-      style: `--r:${r}deg`,
-      "aria-label": (ehVideo ? "Ver vídeo" : "Ver foto") + (m.legenda ? ": " + m.legenda : ""),
-      onclick: () => abrirVisor(grupo, i)
-    },
-      opts.fita ? el("span", { class: "fita-adesiva", "aria-hidden": "true" }) : null,
-      el("span", { class: "polaroide__img" },
-        el("img", { src, alt: "", loading: "lazy", decoding: "async" }),
-        ehVideo ? el("span", { class: "polaroide__play", "aria-hidden": "true" }, el("span")) : null
-      ),
-      el("span", { class: "polaroide__leg", text: m.legenda || "" })
-    );
-    return b;
+  function girar(depois) {
+    tiltLivre = false;
+    if (balanco) { balanco.kill(); balanco = null; }
+    return gsap.to(caixa, {
+      rotationY: "+=360", rotationX: -10, duration: 1.5, ease: "power3.inOut",
+      onComplete: () => { gsap.set(caixa, { rotationY: "-=360" }); tiltLivre = true; balancar(); if (depois) depois(); }
+    });
   }
 
-  let visorGrupo = [], visorIdx = 0, musicaAntes = false;
-  function abrirVisor(grupo, i) {
-    visorGrupo = grupo; visorIdx = i;
-    $("#visor").hidden = false;
-    document.body.style.overflow = "hidden";
-    mostrarVisor();
-    $("#visor-fechar").focus();
+  function tempo() {
+    const el = $("#tempo"), ini = new Date(C.inicio);
+    const tick = () => {
+      const agora = new Date();
+      let anos = agora.getFullYear() - ini.getFullYear();
+      const marco = new Date(ini);
+      marco.setFullYear(ini.getFullYear() + anos);
+      if (marco > agora) { anos--; marco.setFullYear(marco.getFullYear() - 1); }
+      let s = Math.floor((agora - marco) / 1000);
+      const d = Math.floor(s / 86400); s %= 86400;
+      el.textContent = `${anos} ano${anos === 1 ? "" : "s"}, ${d} dia${d === 1 ? "" : "s"} e ${pad(Math.floor(s / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`;
+    };
+    tick();
+    setInterval(tick, 1000);
   }
-  function mostrarVisor() {
-    const m = visorGrupo[visorIdx];
-    const box = $("#visor-midia");
-    box.innerHTML = "";
-    if (m.video) {
-      musicaAntes = musicaAntes || window.Musica.tocando;
-      if (window.Musica.tocando) window.Musica.parar();
-      box.append(el("video", { src: VID + m.video + ".mp4", poster: VID + m.video + ".webp", controls: "", autoplay: "", playsinline: "", loop: "" }));
-    } else {
-      box.append(el("img", { src: IMG + m.foto, alt: m.legenda || "Foto nossa" }));
+
+  function lacre() {
+    const L = A.lacre, form = $("#form-senha"), input = $("#senha"), erro = $("#senha-erro"), linha = $(".lacre__linha");
+    $("#senha-rotulo").textContent = L.pedido;
+    $("#rasgar-texto").textContent = L.rasgar;
+    $(".rasgar__texto").textContent = L.rasgarDica;
+    const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    let erros = 0;
+
+    const dicaBtn = $("#dica");
+    dicaBtn.addEventListener("click", () => mostrarDica());
+    function mostrarDica() {
+      if ($(".lacre__dica-texto")) return;
+      const p = document.createElement("p");
+      p.className = "lacre__dica-texto";
+      p.textContent = C.senha.dica;
+      dicaBtn.after(p);
+      dicaBtn.hidden = true;
+      gsap.from(p, { y: 8, autoAlpha: 0, duration: .4 });
     }
-    $("#visor-legenda").textContent = m.legenda || "";
-    const varios = visorGrupo.length > 1;
-    $("#visor-ant").hidden = !varios; $("#visor-prox").hidden = !varios;
-  }
-  function moverVisor(d) { visorIdx = (visorIdx + d + visorGrupo.length) % visorGrupo.length; mostrarVisor(); }
-  function fecharVisor() {
-    $("#visor").hidden = true;
-    $("#visor-midia").innerHTML = "";
-    document.body.style.overflow = "";
-    if (musicaAntes) { window.Musica.tocar(); musicaAntes = false; }
-  }
-  $("#visor-fechar").addEventListener("click", fecharVisor);
-  $("#visor-ant").addEventListener("click", () => moverVisor(-1));
-  $("#visor-prox").addEventListener("click", () => moverVisor(1));
-  $("#visor").addEventListener("click", (e) => { if (e.target.id === "visor" || e.target.classList.contains("visor__midia")) fecharVisor(); });
-  let toqueX = null;
-  $("#visor").addEventListener("touchstart", e => { toqueX = e.touches[0].clientX; }, { passive: true });
-  $("#visor").addEventListener("touchend", e => {
-    if (toqueX == null) return;
-    const dx = e.changedTouches[0].clientX - toqueX; toqueX = null;
-    if (Math.abs(dx) > 50 && visorGrupo.length > 1) moverVisor(dx < 0 ? 1 : -1);
-  });
-  document.addEventListener("keydown", (e) => {
-    if (!$("#visor").hidden) {
-      if (e.key === "Escape") fecharVisor();
-      if (e.key === "ArrowRight") moverVisor(1);
-      if (e.key === "ArrowLeft") moverVisor(-1);
-    } else if (!$("#modal").hidden && e.key === "Escape") fecharModal();
-  });
 
-  /* =========================================================
-     CAPÍTULO 1: HISTÓRIA
-     ========================================================= */
-  function cenas(lista) {
-    return lista.map(c => el("div", { class: "cena" }, el("h3", { text: c.titulo }), el("p", { text: c.texto })));
-  }
-  function chat(dados) {
-    const lista = el("div", { class: "chat__lista" });
-    const digitando = el("div", { class: "digitando", "aria-hidden": "true" }, el("i"), el("i"), el("i"));
-    const bolhas = dados.msgs.map(([quem, txt]) => el("div", { class: "bolha bolha--" + quem, text: txt }));
-    bolhas.forEach(b => lista.append(b));
-    lista.append(digitando);
-    const box = el("div", { class: "chat", role: "img", "aria-label": "Conversa no Instagram em " + dados.data },
-      el("div", { class: "chat__topo" }, el("span", { class: "chat__avatar" }), el("span", { class: "chat__nome", html: "Eloiza<small>lolobdias</small>" })),
-      el("p", { class: "chat__data", text: dados.data }),
-      lista
-    );
-    quandoVisivel(box, () => {
-      if (reduzido) { bolhas.forEach(b => b.classList.add("ok")); return; }
-      let i = 0;
-      const prox = () => {
-        if (i >= bolhas.length) { digitando.classList.remove("ok"); return; }
-        const b = bolhas[i];
-        const ehEla = b.classList.contains("bolha--ela");
-        if (ehEla) { lista.insertBefore(digitando, b); digitando.classList.add("ok"); }
-        setTimeout(() => {
-          digitando.classList.remove("ok");
-          b.classList.add("ok"); i++;
-          setTimeout(prox, 350);
-        }, ehEla ? 900 : 550);
-      };
-      prox();
-    }, { threshold: 0.4 });
-    return box;
-  }
-  const hist = $("#historia");
-  hist.append(...cenas(C.comeco), chat(C.chat1), ...cenas(C.meio), chat(C.chat2));
-  if (C.chat2.depois) hist.append(el("p", { class: "chat__depois", text: C.chat2.depois }));
-  hist.append(...cenas(C.fim));
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      if (norm(input.value) === norm(C.senha.texto)) {
+        guarda.set("aberto", true);
+        input.blur();
+        erro.textContent = "";
+        gsap.to("#palco", { scale: 1.05, duration: .16, yoyo: true, repeat: 1 });
+        gsap.to(form, { autoAlpha: 0, y: -10, duration: .3, onComplete: () => { form.hidden = true; rasgar(); } });
+        return;
+      }
+      erros++;
+      erro.textContent = erros === 1 ? L.erro1 : erros === 2 ? L.erro2 : L.erro3;
+      gsap.fromTo(linha, { x: -12 }, { x: 0, duration: .7, ease: "elastic.out(1, .25)" });
+      gsap.fromTo("#palco", { rotation: -3 }, { rotation: 0, duration: .7, ease: "elastic.out(1, .25)" });
+      if (erros >= 3) mostrarDica();
+      input.select();
+    });
 
-  /* =========================================================
-     CAPÍTULO 2: LINHA DO TEMPO
-     ========================================================= */
-  const linha = $("#linha");
-  const rndLinha = aleatorio(22112025);
-  C.meses.forEach((m, k) => {
-    const li = el("li", { class: "mes" + (m.midias.length ? "" : " mes--vazio") });
-    const lamp = `<svg class="mes__lamp" viewBox="-14 -2 28 34" aria-hidden="true">${lampadaSVG(0, 0, "lamp--" + ((k % 4) + 1), 0)}</svg>`;
-    li.insertAdjacentHTML("beforeend", lamp);
-    li.append(
-      el("div", { class: "mes__cabeca" },
-        el("p", { class: "mes__quando", text: `${m.mes} de ${m.ano}` }),
-        el("h3", { text: m.titulo })
-      ),
-      el("p", { class: "mes__texto", text: m.texto })
-    );
-    if (m.midias.length) {
-      const tira = el("div", { class: "tira" });
-      m.midias.forEach((md, i) => tira.append(polaroide(md, m.midias, i, rndLinha)));
-      li.append(tira);
+    const comecar = () => {
+      if (!C.senha.ativa || guarda.get("aberto", false)) { form.hidden = true; rasgar(); }
+    };
+    const natal = new Date(C.natal).getTime();
+    if (C.travarAteONatal && Date.now() < natal) esperar(natal, comecar);
+    else comecar();
+  }
+
+  function esperar(alvo, depois) {
+    const form = $("#form-senha"), box = $("#espera"), t = $("#espera-tempo");
+    form.hidden = true;
+    box.hidden = false;
+    const tick = () => {
+      let s = Math.max(0, Math.floor((alvo - Date.now()) / 1000));
+      if (!s) { clearInterval(id); box.hidden = true; form.hidden = false; depois(); return; }
+      const d = Math.floor(s / 86400); s %= 86400;
+      t.textContent = `${d}d ${pad(Math.floor(s / 3600))}h ${pad(Math.floor(s % 3600 / 60))}m ${pad(s % 60)}s`;
+    };
+    const id = setInterval(tick, 1000);
+    tick();
+  }
+
+  function rasgar() {
+    const box = $("#rasgar"), trilho = $("#rasgar-trilho"), puxador = $("#rasgar-puxador"), rastro = $("#rasgar-rastro"), plast = $("#plastico");
+    box.hidden = false;
+    gsap.from(box, { autoAlpha: 0, y: 12, duration: .45 });
+    let feito = false;
+    const aplica = p => {
+      rastro.style.width = `calc(${p * 100}% + ${3.6 * (1 - p)}rem)`;
+      plast.style.clipPath = `inset(0 0 0 ${p * 100}%)`;
+    };
+    const completa = () => {
+      if (feito) return;
+      feito = true;
+      musica.tocar();
+      const max = trilho.clientWidth - puxador.offsetWidth - 8;
+      gsap.to(puxador, { x: max, duration: .3, ease: "power2.out", onUpdate: () => aplica(clamp(gsap.getProperty(puxador, "x") / max, 0, 1)) });
+      abrir();
+    };
+    const [arrasto] = Draggable.create(puxador, {
+      type: "x", bounds: trilho, minimumMovement: 3,
+      onDrag() { aplica(clamp(this.x / this.maxX, 0, 1)); },
+      onRelease() {
+        if (feito) return;
+        if (this.x / this.maxX > .7) completa();
+        else gsap.to(puxador, { x: 0, duration: .5, ease: "back.out(2)", onUpdate: () => aplica(clamp(gsap.getProperty(puxador, "x") / this.maxX, 0, 1)) });
+      },
+      onClick() { completa(); }
+    });
+    puxador.addEventListener("click", e => { if (e.detail === 0) completa(); });
+    if (!reduz) gsap.fromTo(puxador, { x: 0 }, { x: 26, duration: .5, yoyo: true, repeat: 3, ease: "power1.inOut", delay: .8, onUpdate() { if (!arrasto.isDragging && !feito) aplica(clamp(gsap.getProperty(puxador, "x") / Math.max(1, trilho.clientWidth - puxador.offsetWidth - 8), 0, 1)); } });
+  }
+
+  /* O momento: o unboxing */
+  function abrir() {
+    const palco = $("#palco"), voando = $("#cards-voando");
+    const W = palco.clientWidth;
+    const fotos = [1, 2, 4, 8, 6].map(i => A.photocards[i % A.photocards.length].foto);
+    const imgs = fotos.map(f => { const im = new Image(); im.src = IMG + f; im.alt = ""; voando.appendChild(im); return im; });
+    gsap.set(imgs, { xPercent: -50, yPercent: -50, scale: .5, autoAlpha: 0 });
+
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    tl.to("#lacre", { autoAlpha: 0, y: 24, duration: .4 }, .15)
+      .to("#plastico", { xPercent: 115, rotation: 16, autoAlpha: 0, duration: .7, ease: "power2.in" }, .1)
+      .add(girar(), .35)
+      .fromTo(palco, { scale: 1 }, { scale: 1.07, duration: .75, yoyo: true, repeat: 1, ease: "sine.inOut" }, .35)
+      .fromTo(".capa__fundo", { scale: .9 }, { scale: 1, duration: 2, ease: "expo.out" }, .3);
+    imgs.forEach((im, i) => {
+      const k = i - 2;
+      tl.to(im, { autoAlpha: 1, scale: 1, x: k * W * .52, y: -W * .78 + Math.abs(k) * W * .18, rotation: k * 13, duration: .85, ease: "back.out(1.5)" }, 1 + i * .06)
+        .to(im, { y: "+=" + innerHeight, rotation: k * 40, autoAlpha: 0, duration: 1.3, ease: "power2.in" }, 2.15 + i * .06);
+    });
+    tl.add(() => confete(...centro(palco), 60), 1.05)
+      .to("#capa-info", { autoAlpha: 1, duration: .6 }, 1.7)
+      .from("#capa-info > *", { y: 24, stagger: .12, duration: .7 }, 1.7)
+      .add(liberar, 1.8)
+      .add(() => { voando.innerHTML = ""; }, 3.8);
+  }
+
+  function liberar() {
+    document.body.classList.remove("travado");
+    const album = $("#album");
+    album.inert = false;
+    album.removeAttribute("inert");
+    if (!reduz && window.Lenis) {
+      lenis = new Lenis({ lerp: .09 });
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(t => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
     }
-    linha.append(li);
-  });
-  const ioLuz = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.querySelector(".lamp").classList.add("acesa"); ioLuz.unobserve(e.target); }
-  }), { rootMargin: "0px 0px -45% 0px" });
-  linha.querySelectorAll(".mes").forEach(li => ioLuz.observe(li));
+    const player = $("#player");
+    player.hidden = false;
+    gsap.from(player, { y: 120, duration: .9, ease: "expo.out", delay: .3 });
+    document.fonts.ready.then(() => { animar(); ScrollTrigger.refresh(); });
+  }
 
-  /* =========================================================
-     CAPÍTULO 3: MURAL
-     ========================================================= */
-  const mural = $("#mural");
-  const rndMural = aleatorio(7032026);
-  C.galeria.forEach((m, i) => mural.append(polaroide(m, C.galeria, i, rndMural, { fita: i % 3 === 1 })));
+  /* ==========================================================================
+     RENDERIZAÇÃO DO CONTEÚDO
+     ========================================================================== */
+  const faixaLi = (f, i) =>
+    `<li><a href="#${f.id}"><span class="faixas__n">${pad(i + 1)}</span><span class="faixas__nome">${esc(f.titulo)}${f.title ? '<span class="faixas__title">title</span>' : ""}${f.feat ? `<span class="faixas__feat">${esc(f.feat)}</span>` : ""}</span><span class="faixas__dur">${esc(f.dur)}</span></a></li>`;
 
-  /* =========================================================
-     CAPÍTULO 4: NÚMEROS (stories)
-     ========================================================= */
-  (function () {
-    const slides = C.numeros;
-    const barras = $("#historias-barras"), palco = $("#historias-palco"), box = $("#historias");
-    const DUR = 7000;
-    let atual = 0, timer = null, visivel = false;
-    barras.innerHTML = slides.map(() => "<span><i></i></span>").join("");
-    box.style.setProperty("--dur", DUR + "ms");
+  function tracklist() {
+    $("#faixas").innerHTML = A.faixas.map(faixaLi).join("");
+    $("#faixas-gaveta").innerHTML = A.faixas.map(faixaLi).join("");
+    barras($("#codigo-barras"), A.catalogo);
+    barras($("#codigo-barras-2"), A.catalogo + "fim");
+  }
+
+  /* 01 */
+  const tel = c =>
+    `<div class="chat-palco"><div class="tel"><div class="tel__tela">` +
+    `<div class="tel__topo"><span class="tel__avatar"></span><span class="tel__nome">eloiza<small>instagram</small></span></div>` +
+    `<p class="tel__data">${esc(c.data)}</p>` +
+    `<div class="tel__msgs"><div class="tel__lista">${c.msgs.map(([q, t]) => `<p class="bolha bolha--${q}">${esc(t)}</p>`).join("")}</div></div>` +
+    `<p class="tel__barra">mensagem...</p></div></div></div>`;
+  const frases = arr => arr.map(t => `<p class="frase">${esc(t)}</p>`).join("");
+  function t01() {
+    const d = A.t01;
+    $("#historia-1").innerHTML =
+      frases(d.antes) + tel(d.chat1) + frases(d.meio) + tel(d.chat2) + frases(d.depois.slice(0, 1)) +
+      `<div class="call"><span class="call__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b>chamada de voz · 24/10</b><span class="call__tempo" id="call-tempo">00:00:00</span></div></div>` +
+      frases(d.depois.slice(1));
+  }
+
+  /* 02 */
+  function t02() {
+    const d = A.t02;
+    const p = t => `<p class="revela">${esc(t)}</p>`;
+    $("#t02-corpo").innerHTML =
+      `<div class="bloco">${p(d.feirinha)}<span class="grito">${esc(d.frase)}</span><span class="gesto">${esc(d.gesto)}</span></div>` +
+      `<div class="bloco">${p(d.selinho)}${p(d.biblioteca)}</div>` +
+      `<div class="bloco miope">${d.miope.map(p).join("")}<p class="miope__foco">${esc(d.miopeFoco)}</p>` +
+      `<svg class="oculos" viewBox="0 0 120 50" aria-hidden="true"><circle cx="30" cy="28" r="18"/><circle cx="90" cy="28" r="18"/><path d="M48 26c4-4 20-4 24 0M12 24 2 16M108 24l10-8"/></svg></div>` +
+      `<div class="bloco">${p(d.sofa)}<p class="citacao">${esc(d.citacao)}</p><p class="citacao__de">${esc(d.citacaoDe)}</p>${p(d.beijo)}</div>` +
+      `<div class="bloco"><span class="data-grande">22.11.25</span>${p(d.pedido)}</div>`;
+  }
+
+  /* 03 · photobook */
+  const LAYOUT = {
+    1: [[14, 0, 100, -3]],
+    2: [[0, 6, 90, -5], [42, 0, 90, 4]],
+    3: [[0, 8, 76, -6], [31, 0, 76, 3], [60, 12, 76, 7]]
+  };
+  const GRADE = [[0, 0, -6], [33, 6, 3], [64, 0, 7], [5, 42, 5], [37, 46, -4], [67, 40, -8]];
+  function polaroid(m, j, n, mes) {
+    const [l, t, h, r] = n <= 3 ? LAYOUT[n][j] : [GRADE[j % 6][0], GRADE[j % 6][1], 56, GRADE[j % 6][2]];
+    const src = m.video ? VID + m.video + ".webp" : IMG + m.foto;
+    return `<button type="button" class="pagina__foto" data-mes="${mes}" data-j="${j}" style="--l:${l};--t:${t};--h:${h};--r:${r}deg" aria-label="${m.video ? "Ver vídeo" : "Ver foto"}${m.leg ? ": " + esc(m.leg) : ""}">` +
+      `<img src="${src}" alt="" loading="lazy">${m.video ? `<span class="play"><span>${SVG_PLAY}</span></span>` : ""}` +
+      `<span class="leg">${esc(m.leg || "")}</span></button>`;
+  }
+  function photobook() {
+    const M = A.meses;
+    const vazio = (m, i) => m.vazio || (i < 3 ? "as fotos morreram junto com meu celular antigo. rip." : m.mes === "dez" ? "a foto de natal entra aqui." : "essa foto tá no seu celular. me manda que eu coloco aqui.");
+    const total = M.length + 2;
+    const rod = n => `<div class="pagina__rodape"><span>p. ${pad(n)}/${pad(total)}</span><span>${esc(A.catalogo)}</span></div>`;
+    let html =
+      `<article class="pagina pagina--capa"><div class="pagina__mes"><b>ano<br>um</b><span>25 → 26</span></div>` +
+      `<h3 class="pagina__titulo">photobook oficial</h3><p class="pagina__texto">14 meses, 1 celular perdido no caminho e muita foto boba esperando ônibus. vai descendo que as páginas passam sozinhas.</p>` +
+      `<div class="pagina__fotos"></div>${icone("estrela", "pagina__icone")}${rod(1)}</article>`;
+    html += M.map((m, i) => {
+      const md = m.midias || [];
+      return `<article class="pagina"><div class="pagina__mes"><b>${esc(m.mes)}</b><span>${esc(m.ano)}</span></div>` +
+        `<h3 class="pagina__titulo">${esc(m.titulo)}</h3><p class="pagina__texto">${esc(m.texto)}</p>` +
+        `<div class="pagina__fotos">${md.map((x, j) => polaroid(x, j, md.length, i)).join("")}</div>` +
+        (md.length ? "" : `<p class="pagina__vazio">${esc(vazio(m, i))}</p>${icone(m.icone, "pagina__icone")}`) +
+        rod(i + 2) + `</article>`;
+    }).join("");
+    html += `<article class="pagina pagina--fim"><div class="pagina__mes"><b>2027</b><span>lado B</span></div>` +
+      `<h3 class="pagina__titulo">continua...</h3><p class="pagina__texto">o resto das páginas tá em branco. a gente preenche junto.</p>` +
+      `<div class="pagina__fotos"></div>${icone("coracao", "pagina__icone")}${rod(total)}</article>`;
+    const trilho = $("#photobook-trilho");
+    trilho.innerHTML = html;
+    trilho.addEventListener("click", e => {
+      const b = e.target.closest(".pagina__foto");
+      if (!b) return;
+      visor.abrir(M[+b.dataset.mes].midias, +b.dataset.j, b);
+    });
+  }
+
+  /* 04 · photocards */
+  function photocards() {
+    const P = A.photocards, n = P.length, raroI = P.findIndex(c => c.raro);
+    let tenho = guarda.get("pcs", []).filter(i => i < n);
+    const binder = $("#binder"), conta = $("#binder-conta"), baralho = $("#baralho"), ativo = $("#pc-ativo"), dica = $("#gacha-dica");
+    binder.innerHTML = P.map((c, i) => `<button type="button" class="slot${c.raro ? " raro" : ""}" data-i="${i}"></button>`).join("");
+    const pinta = () => {
+      $$(".slot", binder).forEach(s => {
+        const i = +s.dataset.i, tem = tenho.includes(i);
+        s.classList.toggle("cheio", tem);
+        s.disabled = !tem;
+        s.setAttribute("aria-label", tem ? `Photocard ${i + 1}: ${P[i].verso}` : `Photocard ${i + 1}, ainda não coletado`);
+        s.innerHTML = tem ? `<img src="${IMG + P[i].foto}" alt="" loading="lazy">` : pad(i + 1);
+      });
+      conta.textContent = tenho.length === n ? `coleção completa, ${n}/${n}. fã nº 1 oficial` : `${tenho.length}/${n} na coleção`;
+    };
+    pinta();
+
+    function sorteia() {
+      const todos = P.map((_, i) => i);
+      const faltam = todos.filter(i => !tenho.includes(i));
+      let pool = faltam.length && Math.random() < .85 ? faltam : todos;
+      if (pool.length > 1 && pool.includes(raroI) && Math.random() > .1) pool = pool.filter(i => i !== raroI);
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    let atual = null;
+    function mostra(i, puxado) {
+      const c = P[i];
+      ativo.innerHTML =
+        `<div class="pc${c.raro ? " pc--raro" : ""}" tabindex="0" role="button" aria-label="Photocard ${i + 1}. Toca pra virar.">` +
+        `<div class="pc__lados"><div class="pc__frente"><img src="${IMG + c.foto}" alt=""><span class="pc__marca">${esc(A.nome)}</span>${c.raro ? '<span class="pc__raro">raro</span>' : ""}</div>` +
+        `<div class="pc__verso"><p>${esc(c.verso)}</p><small><span>${esc(A.nome)} · ${esc(A.titulo)}<br>photocard ${pad(i + 1)}/${pad(n)}</span><span class="pc__assina">mor</span></small></div></div></div>` +
+        `<button type="button" class="botao botao--branco pc__guardar">${puxado && !tenho.includes(i) ? "guardar no binder" : "devolver pro binder"}</button>`;
+      const pc = $(".pc", ativo);
+      atual = { i, puxado, pc };
+      gsap.to(baralho, { autoAlpha: 0, scale: .85, duration: .3 });
+      gsap.fromTo(pc, { y: 90, scale: .45, rotationY: puxado ? -540 : 0, autoAlpha: 0 }, { y: 0, scale: 1, rotationY: 0, autoAlpha: 1, duration: puxado ? 1.3 : .6, ease: "expo.out" });
+      gsap.from(".pc__guardar", { y: 16, autoAlpha: 0, duration: .4, delay: .6 });
+      dica.textContent = c.raro && puxado ? "VOCÊ TIROU O RARO. toca nele pra virar" : "toca no card pra virar";
+      if (c.raro && puxado) setTimeout(() => confete(...centro(pc), 80), 700);
+
+      const rx = gsap.quickTo(pc, "rotationX", { duration: .5, ease: "power3" });
+      const ry = gsap.quickTo(pc, "rotationY", { duration: .5, ease: "power3" });
+      const holo = (x, y) => { pc.style.setProperty("--mx", x * 100 + "%"); pc.style.setProperty("--my", y * 100 + "%"); };
+      pc.addEventListener("pointermove", e => {
+        const r = pc.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        holo(x, y);
+        rx((.5 - y) * 22);
+        ry((x - .5) * 22);
+      });
+      pc.addEventListener("pointerleave", () => { rx(0); ry(0); });
+      if (!reduz) {
+        const o = { x: .2, y: .1 };
+        gsap.to(o, { x: .85, y: .9, duration: 2.6, yoyo: true, repeat: -1, ease: "sine.inOut", onUpdate: () => { if (!pc.matches(":hover")) holo(o.x, o.y); } });
+      }
+      const vira = () => pc.classList.toggle("virado");
+      pc.addEventListener("click", vira);
+      pc.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vira(); } });
+      $(".pc__guardar", ativo).addEventListener("click", guardar);
+    }
+
+    function guardar() {
+      if (!atual) return;
+      const { i, pc } = atual;
+      const novo = !tenho.includes(i);
+      if (novo) { tenho.push(i); guarda.set("pcs", tenho); }
+      const slot = $(`.slot[data-i="${i}"]`, binder);
+      const a = pc.getBoundingClientRect(), b = slot.getBoundingClientRect();
+      gsap.to(".pc__guardar", { autoAlpha: 0, duration: .2 });
+      gsap.to(pc, {
+        x: b.left + b.width / 2 - (a.left + a.width / 2), y: b.top + b.height / 2 - (a.top + a.height / 2),
+        scale: b.width / a.width, rotationX: 0, rotationY: 0, duration: .8, ease: "power3.inOut",
+        onComplete: () => {
+          ativo.innerHTML = "";
+          atual = null;
+          pinta();
+          if (novo) gsap.from($("img", slot), { scale: 1.5, duration: .6, ease: "back.out(2)" });
+          gsap.to(baralho, { autoAlpha: 1, scale: 1, duration: .4 });
+          dica.textContent = tenho.length === n ? "completou! mas pode continuar puxando" : "toca no monte pra puxar";
+          if (novo && tenho.length === n) confete(...centro(binder), 90);
+        }
+      });
+    }
+
+    baralho.addEventListener("click", () => {
+      if (atual) return;
+      gsap.fromTo(baralho, { rotation: -4 }, { rotation: 0, duration: .5, ease: "elastic.out(1, .3)" });
+      mostra(sorteia(), true);
+    });
+    binder.addEventListener("click", e => {
+      const s = e.target.closest(".slot.cheio");
+      if (!s || atual) return;
+      mostra(+s.dataset.i, false);
+      rolarPara($("#gacha-mesa"));
+    });
+  }
+
+  /* 05 · stories */
+  let storiesVisivel = null;
+  function stories() {
+    const S = A.numeros, box = $("#stories"), barrasEl = $("#stories-barras"), palco = $("#stories-palco");
+    barrasEl.innerHTML = S.map(() => "<span><i></i></span>").join("");
+    const bars = $$("i", barrasEl);
+    let i = 0, prog = null, visivel = false;
 
     function render() {
-      const s = slides[atual];
-      [...barras.children].forEach((b, i) => {
-        b.className = i < atual ? "feita" : i === atual ? "" : "";
-        const novo = b.cloneNode(true); // reinicia a animação
-        novo.className = i < atual ? "feita" : i === atual ? "atual" : "";
-        barras.replaceChild(novo, b);
-      });
-      const filhos = [];
-      if (s.grande) filhos.push(el("p", { class: "slide__grande", text: s.grande }));
-      filhos.push(el("p", { class: "slide__texto", text: s.texto }));
-      if (s.extra) filhos.push(el("p", { class: "slide__extra", text: s.extra, "aria-hidden": "true" }));
+      const s = S[i];
+      box.dataset.cor = s.fim ? 0 : i % 6;
+      palco.className = "stories__palco" + (s.intro ? " st--intro" : "");
+      let barraHtml = "";
       if (s.barra) {
-        const max = Math.max(...s.barra);
-        const bar = el("div", { class: "slide__barra" },
-          el("div", null, el("b", { text: "Eu" }), el("span", { "data-w": (s.barra[0] / max * 100) + "%" })),
-          el("div", null, el("b", { text: "Você" }), el("span", { "data-w": (s.barra[1] / max * 100) + "%" }))
-        );
-        filhos.push(bar);
-        requestAnimationFrame(() => requestAnimationFrame(() => bar.querySelectorAll("span").forEach(sp => (sp.style.width = sp.dataset.w))));
+        const m = Math.max(...s.barra);
+        barraHtml = `<div class="st__barra"><div><b>eu</b><span data-w="${s.barra[0] / m * 100}"></span></div><div><b>ela</b><span data-w="${s.barra[1] / m * 100}"></span></div></div>`;
       }
-      if (s.intro) filhos.push(el("p", { class: "slide__toque", text: "Toca do lado direito pra avançar e do esquerdo pra voltar." }));
-      if (s.fim) filhos.push(el("p", { class: "slide__toque", text: "Toca pra ver de novo." }));
-      palco.innerHTML = "";
-      palco.append(el("div", { class: "slide" + (s.intro ? " slide--intro" : "") }, filhos));
-      agenda();
+      palco.innerHTML =
+        (s.grande ? `<p class="st__grande">${esc(s.conta ? "0" : s.grande)}</p>` : "") +
+        `<p class="st__texto">${esc(s.texto)}</p>` + barraHtml +
+        (s.extra ? `<p class="st__extra">${esc(s.extra)}</p>` : "") +
+        (s.intro ? '<p class="st__toque">toca pra passar →</p>' : "") +
+        (s.fim ? '<p class="st__toque">toca pra ver de novo</p>' : "");
+      bars.forEach((b, k) => { gsap.killTweensOf(b); gsap.set(b, { width: k < i ? "100%" : "0%" }); });
+      gsap.from(palco.children, { y: 34, autoAlpha: 0, stagger: .09, duration: .6, ease: "power3.out" });
+      const g = $(".st__grande", palco);
+      if (s.conta && g) {
+        const o = { v: 0 };
+        gsap.to(o, { v: s.conta, duration: 1.5, ease: "power3.out", onUpdate: () => { g.textContent = num.format(Math.round(o.v)); } });
+      }
+      $$(".st__barra span", palco).forEach(sp => gsap.to(sp, { width: sp.dataset.w + "%", duration: 1.2, delay: .3, ease: "power3.out" }));
+      if (prog) prog.kill();
+      prog = gsap.fromTo(bars[i], { width: "0%" }, { width: "100%", duration: s.intro ? 4.5 : 6.5, ease: "none", onComplete: () => proximo(true) });
+      if (!visivel) prog.pause();
     }
-    function agenda() {
-      clearTimeout(timer);
-      if (!visivel || reduzido) { box.classList.add("pausada"); return; }
-      box.classList.remove("pausada");
-      if (atual < slides.length - 1) timer = setTimeout(() => ir(1), DUR);
+    function proximo(auto) {
+      if (i < S.length - 1) { i++; render(); }
+      else if (!auto) { i = 0; render(); }
     }
-    function ir(d) {
-      if (d > 0 && atual === slides.length - 1) atual = 0;
-      else atual = Math.max(0, Math.min(slides.length - 1, atual + d));
-      render();
-    }
-    $("#hist-avancar").addEventListener("click", () => ir(1));
-    $("#hist-voltar").addEventListener("click", () => ir(-1));
-    new IntersectionObserver(es => es.forEach(e => {
-      const antes = visivel; visivel = e.isIntersecting;
-      if (visivel !== antes) render();
-    }), { threshold: 0.6 }).observe(box);
+    function anterior() { i = Math.max(0, i - 1); render(); }
+
+    let segurouEm = 0, segurou = false;
+    [$("#stories-voltar"), $("#stories-avancar")].forEach((b, lado) => {
+      b.addEventListener("pointerdown", () => { segurouEm = performance.now(); segurou = false; if (prog) prog.pause(); });
+      const solta = () => {
+        if (!segurouEm) return;
+        segurou = performance.now() - segurouEm > 300;
+        segurouEm = 0;
+        if (visivel && prog) prog.resume();
+      };
+      ["pointerup", "pointercancel", "pointerleave"].forEach(ev => b.addEventListener(ev, solta));
+      b.addEventListener("click", () => { if (segurou) { segurou = false; return; } if (lado) proximo(false); else anterior(); });
+    });
     render();
-  })();
+    storiesVisivel = v => { visivel = v; if (prog) v ? prog.resume() : prog.pause(); };
+  }
 
-  /* =========================================================
-     CAPÍTULO 5: ÁRVORE
-     ========================================================= */
-  (function () {
-    const pos = [
-      [150, 82], [128, 114], [172, 110],
-      [114, 152], [151, 168], [187, 150], [94, 196], [140, 202], [205, 192],
-      [84, 236], [128, 250], [172, 240], [217, 238], [58, 282], [102, 290], [148, 274], [194, 292], [241, 284], [76, 306], [222, 306]
-    ];
-    const cores = ["#b3263f", "#d9b04f", "#3e6fc0", "#efe6d2", "#b3263f", "#3e6fc0", "#d9b04f"];
-    const extras = { 6: ["princesas", "Você dançando (versão figurinha)"], 17: ["cachorro-touca", "Você indo dormir"] };
-    const box = $("#enfeites");
-    const vistos = new Set(guarda.get("enfeites", []));
-    const conta = () => {
-      $("#bilhete-conta").textContent = vistos.size === C.amo.length
-        ? "Você achou todos. Mas a lista de verdade não acaba."
-        : `${vistos.size} de ${C.amo.length} enfeites abertos`;
-    };
-    C.amo.forEach((txt, i) => {
-      const [x, y] = pos[i % pos.length];
-      const b = el("button", {
-        type: "button",
-        class: "enfeite" + (vistos.has(i) ? " visto" : ""),
-        style: `left:${(x / 300 * 100).toFixed(2)}%;top:${(y / 380 * 100).toFixed(2)}%;--c:${cores[i % cores.length]}`,
-        "aria-label": `Enfeite ${i + 1}`,
-        onclick: () => {
-          const t = $("#bilhete-texto");
-          t.textContent = txt;
-          t.classList.remove("troca"); void t.offsetWidth; t.classList.add("troca");
-          b.classList.remove("balanca"); void b.offsetWidth; b.classList.add("balanca", "visto");
-          vistos.add(i); guarda.set("enfeites", [...vistos]); conta();
-          if (extras[i]) setTimeout(() => figurinha(...extras[i]), 500);
-        }
-      });
-      box.append(b);
-    });
-    conta();
-  })();
+  /* 06 · letra */
+  function letra() {
+    let k = 0;
+    $("#letra").innerHTML = A.letra.map(p =>
+      `<div class="letra__parte${p.refrao ? " letra__parte--refrao" : ""}"><span class="letra__rotulo">[${esc(p.parte)}]</span>` +
+      p.linhas.map(l => `<p class="linha" data-k="${k++}">${esc(l)}</p>`).join("") + `</div>`
+    ).join("");
+    if (reduz) $$(".linha").forEach(l => { l.style.color = "#fff"; });
+  }
 
-  /* =========================================================
-     CAPÍTULO 6: ADVENTO
-     ========================================================= */
-  (function () {
-    const cal = $("#calendario");
-    const abertos = new Set(guarda.get("advento", []));
-    // números embaralhados, como nos calendários de verdade
-    const ordem = [7, 18, 3, 22, 12, 1, 15, 9, 20, 5, 24, 14, 2, 11, 17, 6, 23, 10, 4, 19, 13, 8, 21, 16];
-    const contaEl = el("p", { class: "calendario__conta" });
-    cal.after(contaEl);
-    const conta = () => {
-      contaEl.textContent = abertos.size === 24 ? "Todas abertas. Olha a foto que estava atrás." : `${abertos.size} de 24 portas abertas`;
-    };
-    ordem.forEach(n => {
-      const d = el("button", { type: "button", class: "dia" + (abertos.has(n) ? " aberto" : ""), "aria-label": `Porta ${n}` },
-        el("span", { class: "porta", "aria-hidden": "true", text: n }),
-        el("span", { class: "dia__marca", "aria-hidden": "true", text: n })
-      );
-      d.addEventListener("click", () => {
-        if (!abertos.has(n)) {
-          abertos.add(n); guarda.set("advento", [...abertos]);
-          d.classList.add("aberto"); conta();
-          setTimeout(() => abrirModal(n), reduzido ? 0 : 700);
-        } else abrirModal(n);
-      });
-      cal.append(d);
-    });
-    conta();
-  })();
+  /* 07 · deco stickers */
+  const FORMAS = [
+    '<circle cx="50" cy="50" r="44"/>',
+    '<path d="M50 90S8 64 8 34a21 21 0 0 1 42-6 21 21 0 0 1 42 6c0 30-42 56-42 56Z"/>',
+    '<path d="m50 4 12 30 32 2-25 20 9 32-28-18-28 18 9-32L6 36l32-2Z"/>',
+    (() => { let d = ""; const N = 12; for (let k = 0; k <= N; k++) { const a = k / N * Math.PI * 2 - Math.PI / 2, x = 50 + Math.cos(a) * 38, y = 50 + Math.sin(a) * 38; d += k ? `A10.5 10.5 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)}` : `M${x.toFixed(2)} ${y.toFixed(2)}`; } return `<path d="${d}Z"/>`; })(),
+    '<rect x="8" y="8" width="84" height="84" rx="22"/>',
+    '<path d="M14 18h72a6 6 0 0 1 6 6v14a12 12 0 0 0 0 24v14a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V62a12 12 0 0 0 0-24V24a6 6 0 0 1 6-6Z"/>'
+  ];
+  const CORES = [["#a3001a", "#fff"], ["#1f3ae0", "#fff"], ["#ff8fc8", "#5c000d"], ["#8ff0c8", "#003a24"], ["#f0c75e", "#3a2600"], ["#0b6b47", "#fff"]];
+  function cartela() {
+    const S = A.stickers, el = $("#cartela"), conta = $("#cartela-conta");
+    let feitos = guarda.get("adesivos", []);
+    el.innerHTML = S.map((s, i) => {
+      const cor = CORES[i % 6], forma = FORMAS[(i * 5 + 2) % 6];
+      return `<button type="button" class="adesivo${feitos.includes(i) ? " descolado" : ""}" data-i="${i}" aria-label="Adesivo ${i + 1}" style="color:${cor[1]};--r:${((i * 37) % 15) - 7}deg">` +
+        `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="forma" fill="${cor[0]}">${forma}</g></svg><span class="num">${i + 1}</span></button>`;
+    }).join("");
+    const pinta = () => { conta.textContent = feitos.length === S.length ? "cartela completa. agora sim é natal" : `${feitos.length} de ${S.length} descolados`; };
+    pinta();
 
-  let modalOrigem = null;
-  function abrirModal(n) {
-    const item = C.advento[n - 1];
-    modalOrigem = document.activeElement;
-    $("#modal-num").textContent = `Porta ${n}`;
-    const corpo = $("#modal-corpo");
-    corpo.innerHTML = "";
-    if (item.tipo === "figurinha") corpo.append(el("img", { class: "figurinha", src: FIG + item.img + ".webp", alt: "Figurinha" }));
-    if (item.tipo === "foto") corpo.append(el("img", { class: "foto", src: IMG + item.foto, alt: "" }));
-    if (item.tipo === "video") {
-      if (window.Musica.tocando) { musicaAntes = true; window.Musica.parar(); }
-      corpo.append(el("video", { src: VID + item.video + ".mp4", poster: VID + item.video + ".webp", controls: "", autoplay: "", playsinline: "", loop: "" }));
+    const rotuloTipo = { figurinha: "figurinha rara", video: "replay", foto: "arquivo secreto" };
+    function abre(i, b) {
+      const s = S[i];
+      let corpo = `<h3 id="folha-titulo">${esc(s.titulo || rotuloTipo[s.tipo] || "surpresa")}</h3>`;
+      if (s.tipo === "figurinha") corpo += `<img class="fig" src="${FIG + s.img}.webp" alt="">`;
+      if (s.tipo === "video") corpo += `<video src="${VID + s.video}.mp4" poster="${VID + s.video}.webp" controls playsinline preload="metadata"></video>`;
+      if (s.tipo === "foto") corpo += `<img class="foto" src="${IMG + s.foto}" alt="">`;
+      corpo += `<p>${esc(s.texto)}</p>`;
+      if (s.irPara) corpo += `<a class="botao botao--cereja" href="#${s.irPara}">ir pra carta</a>`;
+      folha.abrir(`adesivo ${pad(i + 1)} de ${S.length}`, corpo, b);
+      if (s.irPara) $("#folha-corpo a").addEventListener("click", () => fecharDlg(folha.el));
     }
-    if (item.titulo) corpo.append(el("h3", { text: item.titulo }));
-    corpo.append(el("p", { text: item.texto }));
-    if (item.irPara) corpo.append(el("button", {
-      type: "button", class: "botao", text: "Ir pra carta",
-      onclick: () => { fecharModal(); $("#" + item.irPara).scrollIntoView({ behavior: reduzido ? "auto" : "smooth" }); }
-    }));
-    $("#modal").hidden = false;
-    $("#modal-fechar").focus();
+    el.addEventListener("click", e => {
+      const b = e.target.closest(".adesivo");
+      if (!b) return;
+      const i = +b.dataset.i;
+      if (b.classList.contains("descolado")) { abre(i, b); return; }
+      feitos.push(i);
+      guarda.set("adesivos", feitos);
+      pinta();
+      gsap.timeline()
+        .to(b, { rotation: -12, scale: 1.14, y: -8, duration: .16, ease: "power2.out" })
+        .to(b, { rotation: 28, x: 46, y: -70, scale: .6, autoAlpha: 0, duration: .34, ease: "power2.in" })
+        .add(() => {
+          b.classList.add("descolado");
+          gsap.set(b, { clearProps: "transform,opacity,visibility" });
+          gsap.from(b, { autoAlpha: 0, duration: .3 });
+          abre(i, b);
+        });
+    });
   }
-  function fecharModal() {
-    $("#modal").hidden = true;
-    $("#modal-corpo").innerHTML = "";
-    if (musicaAntes) { window.Musica.tocar(); musicaAntes = false; }
-    if (modalOrigem) modalOrigem.focus({ preventScroll: true });
-  }
-  $("#modal-fechar").addEventListener("click", fecharModal);
-  $("#modal").addEventListener("click", e => { if (e.target.id === "modal") fecharModal(); });
 
-  /* =========================================================
-     CAPÍTULO 7: QUIZ
-     ========================================================= */
-  (function () {
-    const box = $("#quiz-caixa");
-    let i = 0, acertos = 0;
+  /* 08 · quiz */
+  function quiz() {
+    const Q = A.quiz, box = $("#quiz");
+    let i = 0, pts = 0;
+    const topo = () => `<div class="quiz__topo"><span>${pad(i + 1)}/${pad(Q.length)}</span><span class="quiz__barra"><i style="transform:scaleX(${i / Q.length})"></i></span><span class="quiz__pts">${pts} pts</span></div>`;
     function pergunta() {
-      const q = C.quiz[i];
-      box.innerHTML = "";
-      const retorno = el("div", { class: "quiz__retorno", "aria-live": "polite" });
-      const rodape = el("div", { class: "quiz__rodape" });
-      const opcoes = q.o.map((txt, k) => el("button", {
-        type: "button", class: "quiz__opcao", text: txt,
-        onclick: () => {
-          opcoes.forEach(o => (o.disabled = true));
-          const certo = k === q.c;
-          if (certo) acertos++;
-          opcoes[q.c].classList.add("certa");
-          if (!certo) opcoes[k].classList.add("errada");
-          retorno.append(
-            el("img", { src: FIG + (certo ? "princesas" : "crianca") + ".webp", alt: "" }),
-            el("p", { text: (certo ? "Isso! " : "Não... ") + q.r })
-          );
-          const ult = i === C.quiz.length - 1;
-          rodape.append(el("button", { type: "button", class: "botao", text: ult ? "Ver resultado" : "Próxima", onclick: () => { i++; ult ? fim() : pergunta(); } }));
-          rodape.querySelector("button").focus({ preventScroll: true });
-        }
-      }));
-      box.append(
-        el("p", { class: "quiz__progresso", text: `Pergunta ${i + 1} de ${C.quiz.length}` }),
-        el("p", { class: "quiz__pergunta", text: q.p }),
-        el("div", { class: "quiz__opcoes" }, opcoes),
-        retorno, rodape
-      );
+      const q = Q[i];
+      box.innerHTML = topo() + `<p class="quiz__p">${esc(q.p)}</p><div class="quiz__ops">${q.o.map((o, k) => `<button type="button" class="quiz__op" data-k="${k}">${esc(o)}</button>`).join("")}</div><div class="quiz__retorno" aria-live="polite"></div><div class="quiz__acoes"></div>`;
+      gsap.from($$(".quiz__p, .quiz__op", box), { y: 18, autoAlpha: 0, stagger: .05, duration: .45, ease: "power2.out" });
+    }
+    function responde(k, op) {
+      const q = Q[i], certo = k === q.c;
+      if (certo) pts++;
+      $$(".quiz__op", box).forEach((b, j) => { b.disabled = true; if (j === q.c) b.classList.add("certa"); else if (j === k) b.classList.add("errada"); });
+      $(".quiz__pts", box).textContent = pts + " pts";
+      $(".quiz__barra i", box).style.transform = `scaleX(${(i + 1) / Q.length})`;
+      $(".quiz__retorno", box).innerHTML = `<img src="${FIG + (certo ? "princesas" : "crianca")}.webp" alt=""><p>${certo ? "acertou! " : "errou kkkk "}${esc(q.r)}</p>`;
+      $(".quiz__acoes", box).innerHTML = `<button type="button" class="botao botao--cereja" data-prox>${i + 1 < Q.length ? "próxima" : "ver resultado"}</button>`;
+      gsap.from($$(".quiz__retorno > *, .quiz__acoes > *", box), { y: 14, autoAlpha: 0, stagger: .08, duration: .4 });
+      if (certo) confete(...centro(op), 22);
+      else gsap.fromTo(op, { x: -8 }, { x: 0, duration: .6, ease: "elastic.out(1, .25)" });
     }
     function fim() {
-      const n = C.quiz.length;
-      const msg = acertos === n ? "Gabaritou. Você é a maior especialista em nós dois do mundo."
-        : acertos >= n - 3 ? "Quase perfeito. Vou fingir que não vi os erros."
-        : "Hmm. Acho que alguém vai ter que rolar esse site de novo.";
-      box.innerHTML = "";
-      box.append(el("div", { class: "quiz__fim" },
-        el("p", { class: "quiz__progresso", text: "Resultado" }),
-        el("p", { class: "quiz__pergunta", text: `${acertos} de ${n}` }),
-        el("p", { text: msg }),
-        el("button", { type: "button", class: "botao", text: "Jogar de novo", onclick: () => { i = 0; acertos = 0; pergunta(); } })
-      ));
-      if (acertos === n) figurinha("princesas", "Comemoração oficial");
+      const msg = pts === Q.length ? "fã nº 1. pode subir no palco." :
+        pts >= 7 ? "aprovada. mas tem que estudar mais o nosso lore." :
+        pts >= 4 ? "mor... a gente vai ter uma conversa." : "você namora comigo mesmo?? kkkkk";
+      box.innerHTML = `<div class="quiz__fim"><p class="quiz__p">${pts}/${Q.length}</p><p>${msg}</p><button type="button" class="botao botao--cereja" data-refaz>fazer de novo</button></div>`;
+      gsap.from($$(".quiz__fim > *", box), { y: 24, autoAlpha: 0, stagger: .1, duration: .6, ease: "back.out(1.6)" });
+      if (pts >= 7) confete(...centro(box), 90);
     }
+    box.addEventListener("click", e => {
+      const op = e.target.closest(".quiz__op");
+      if (op && !op.disabled) { responde(+op.dataset.k, op); return; }
+      if (e.target.closest("[data-prox]")) { i++; if (i < Q.length) pergunta(); else fim(); }
+      if (e.target.closest("[data-refaz]")) { i = 0; pts = 0; pergunta(); }
+    });
     pergunta();
-  })();
+  }
 
-  /* =========================================================
-     CAPÍTULO 8: GLOBO DE NEVE
-     ========================================================= */
-  (function () {
-    const bola = $("#globo-bola"), cv = $("#globo-neve"), cx = cv.getContext("2d");
-    let W, H, R, parts = [], ativo = false, raf;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    function tamanho() {
-      const r = bola.getBoundingClientRect();
-      W = cv.width = r.width * dpr; H = cv.height = r.height * dpr; R = W / 2;
-      if (!parts.length) parts = Array.from({ length: 110 }, () => ({
-        x: R + (Math.random() - 0.5) * R * 1.4, y: H * (0.7 + Math.random() * 0.25),
-        vx: 0, vy: 0, r: (0.8 + Math.random() * 2.2) * dpr, a: 0.6 + Math.random() * 0.4, f: Math.random() * 6
-      }));
-    }
-    function chacoalhar(forca = 1) {
-      bola.classList.remove("chacoalhando"); void bola.offsetWidth; bola.classList.add("chacoalhando");
-      parts.forEach(p => {
-        p.vx += (Math.random() - 0.5) * 9 * dpr * forca;
-        p.vy -= (4 + Math.random() * 9) * dpr * forca;
-      });
-      if (!ativo) iniciar();
-    }
-    function passo() {
-      cx.clearRect(0, 0, W, H);
-      let mexendo = false;
-      for (const p of parts) {
-        p.f += 0.03;
-        p.vy += 0.035 * dpr;            // gravidade
-        p.vx *= 0.97; p.vy *= 0.97;      // água do globo
-        p.x += p.vx + Math.sin(p.f) * 0.15 * dpr;
-        p.y += Math.min(p.vy, 0.7 * dpr);
-        const dx = p.x - R, dy = p.y - R, dist = Math.hypot(dx, dy), lim = R - 6 * dpr;
-        if (dist > lim) { p.x = R + dx / dist * lim; p.y = R + dy / dist * lim; p.vx *= -0.4; p.vy *= -0.2; }
-        if (Math.abs(p.vy) > 0.05 || Math.abs(p.vx) > 0.05) mexendo = true;
-        cx.globalAlpha = p.a; cx.fillStyle = "#fff";
-        cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
-      }
-      if (mexendo || ativo === "sempre") raf = requestAnimationFrame(passo);
-      else ativo = false;
-    }
-    function iniciar() { ativo = true; cancelAnimationFrame(raf); raf = requestAnimationFrame(passo); }
-    tamanho();
-    addEventListener("resize", () => { parts = []; tamanho(); passo(); });
-    quandoVisivel(bola, () => { tamanho(); setTimeout(() => chacoalhar(0.8), 300); }, { threshold: 0.5 });
-
-    let pedido = false;
-    $("#chacoalhar").addEventListener("click", () => {
-      chacoalhar(1);
-      if (!pedido && typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
-        pedido = true;
-        DeviceMotionEvent.requestPermission().then(r => r === "granted" && ouvirMovimento()).catch(() => {});
-      }
+  /* 09 · awards */
+  function awards() {
+    const el = $("#awards");
+    el.innerHTML = A.awards.map((a, i) => {
+      let bg = "";
+      if (a.foto) bg = `<div class="bg"><img src="${IMG + a.foto}" alt="" loading="lazy"></div>`;
+      if (a.video) bg = `<div class="bg"><video muted loop playsinline preload="none" poster="${VID + a.video}.webp" src="${VID + a.video}.mp4"></video></div>`;
+      return `<article class="award${a.final ? " award--final" : ""}">` +
+        `<div class="award__vencedor">${bg}${a.img ? `<img class="fig" src="${FIG + a.img}.webp" alt="">` : ""}<p class="cat">${esc(a.cat)}</p><p class="nome">${esc(a.ganha)}</p><p class="obs">${esc(a.obs)}</p></div>` +
+        `<button type="button" class="award__envelope" data-i="${i}" aria-label="Abrir envelope: ${esc(a.cat)}"><span class="award__cat">${esc(a.cat)}</span><span class="award__selo" aria-hidden="true">L&amp;M</span>` +
+        `<span class="award__abrir">abrir envelope <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></article>`;
+    }).join("");
+    el.addEventListener("click", e => {
+      const b = e.target.closest(".award__envelope");
+      if (!b) return;
+      const art = b.closest(".award");
+      art.classList.add("aberto");
+      const v = $("video", art);
+      if (v) v.play().catch(() => {});
+      gsap.from($$(".award__vencedor > :not(.bg)", art), { y: 26, autoAlpha: 0, stagger: .1, duration: .7, delay: .35, ease: "back.out(1.6)" });
+      const [x, y] = centro(art);
+      confete(x, y, art.classList.contains("award--final") ? 110 : 40);
+      const nome = $(".award__vencedor .nome", art);
+      nome.setAttribute("tabindex", "-1");
+      nome.focus({ preventScroll: true });
     });
+  }
+
+  /* 10 · lucky draw */
+  function sorteio() {
+    const V = A.vales, box = $("#raspadinha"), premio = $("#raspadinha-premio"), cv = $("#raspadinha-tinta"), ctx = cv.getContext("2d"), outro = $("#raspar-outro"), cart = $("#carteira");
+    let ganhos = guarda.get("vales", []).filter(i => i < V.length), usados = guarda.get("usados", {});
+    let atual = -1, raspando = false, ultimo = null, revelado = false, mov = 0, riscou = false;
+
+    function carteira() {
+      if (!ganhos.length) { cart.innerHTML = ""; return; }
+      cart.innerHTML = `<p class="carteira__titulo">sua carteira de vales (${ganhos.length}/${V.length})</p>` + ganhos.map(i =>
+        `<div class="vale${usados[i] ? " usado" : ""}"><div><b>${esc(V[i].t)}</b><span>${esc(V[i].d)}</span></div>` +
+        `<button type="button" class="vale__usar" data-i="${i}"${usados[i] ? " disabled" : ""}>${usados[i] ? "usado em " + usados[i] : "usar"}</button></div>`).join("");
+    }
+    cart.addEventListener("click", e => {
+      const b = e.target.closest(".vale__usar");
+      if (!b || b.disabled) return;
+      const d = new Date();
+      usados[+b.dataset.i] = `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
+      guarda.set("usados", usados);
+      carteira();
+      figPop("melody", "vale aceito. agora mostra pra ele e cobra");
+    });
+
+    function pinta() {
+      const r = box.getBoundingClientRect();
+      if (!r.width) return;
+      const dpr = Math.min(devicePixelRatio || 1, 2), w = r.width, h = r.height;
+      cv.width = w * dpr; cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = "source-over";
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      [["0", "#cfd4dd"], [".22", "#f6f7fa"], [".45", "#aeb6c4"], [".7", "#eef0f4"], ["1", "#bcc3cf"]].forEach(([o, c]) => g.addColorStop(+o, c));
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+      for (let k = 0; k < 160; k++) {
+        ctx.fillStyle = `rgba(255,255,255,${rand(.3, .9)})`;
+        ctx.beginPath(); ctx.arc(rand(0, w), rand(0, h), rand(.4, 1.4), 0, 7); ctx.fill();
+      }
+      ctx.fillStyle = "rgba(30,34,52,.62)";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `${Math.round(w * .13)}px "Nanum Pen", cursive`;
+      ctx.fillText("raspa aqui", w / 2, h / 2);
+      ctx.font = `800 ${Math.round(w * .035)}px "Archivo", sans-serif`;
+      ctx.fillText(`LUCKY DRAW · ${A.catalogo}`, w / 2, h * .82);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+    }
+    function prepara() {
+      const faltam = V.map((_, i) => i).filter(i => !ganhos.includes(i));
+      revelado = false; riscou = false; mov = 0;
+      outro.hidden = true;
+      if (!faltam.length) {
+        atual = -1;
+        premio.innerHTML = `<small>acabou</small><b>você raspou todos os vales</b><span>agora é só cobrar. o murilo tá ciente.</span>`;
+        cv.hidden = true;
+        return;
+      }
+      atual = faltam[Math.floor(Math.random() * faltam.length)];
+      premio.innerHTML = `<small>você ganhou</small><b>${esc(V[atual].t)}</b><span>${esc(V[atual].d)}</span>`;
+      cv.hidden = false;
+      gsap.set(cv, { autoAlpha: 1 });
+      pinta();
+    }
+    const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    function risca(a, b) {
+      riscou = true;
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineWidth = Math.max(34, cv.clientWidth * .13);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+    function confere() {
+      if (revelado) return;
+      const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+      let vazio = 0, total = 0;
+      for (let k = 3; k < d.length; k += 4 * 29) { total++; if (d[k] < 128) vazio++; }
+      if (vazio / total > .5) revela();
+    }
+    function revela() {
+      if (revelado || atual < 0) return;
+      revelado = true;
+      gsap.to(cv, { autoAlpha: 0, duration: .5 });
+      ganhos.push(atual);
+      guarda.set("vales", ganhos);
+      carteira();
+      gsap.from($(".vale:last-child", cart), { y: 20, autoAlpha: 0, duration: .5, delay: .2 });
+      gsap.fromTo(premio.children, { scale: .9 }, { scale: 1, duration: .6, stagger: .06, ease: "back.out(2)" });
+      confete(...centro(box), 50);
+      if (ganhos.length < V.length) { outro.hidden = false; gsap.from(outro, { y: 10, autoAlpha: 0, duration: .4, delay: .4 }); }
+    }
+    cv.tabIndex = 0;
+    cv.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); revela(); } });
+    cv.addEventListener("pointerdown", e => { if (revelado) return; raspando = true; cv.setPointerCapture(e.pointerId); ultimo = pos(e); risca(ultimo, ultimo); });
+    cv.addEventListener("pointermove", e => { if (!raspando) return; const p = pos(e); risca(ultimo, p); ultimo = p; if (++mov % 10 === 0) confere(); });
+    const para = () => { if (!raspando) return; raspando = false; confere(); };
+    cv.addEventListener("pointerup", para);
+    cv.addEventListener("pointercancel", para);
+    outro.addEventListener("click", prepara);
+    addEventListener("resize", () => { if (!revelado && !riscou && atual >= 0) pinta(); });
+    carteira();
+    document.fonts.ready.then(prepara);
+  }
+
+  /* 11 · globo de neve */
+  let globoVisivel = null;
+  function globo() {
+    const bola = $("#globo-bola"), cv = $("#globo-neve"), ctx = cv.getContext("2d");
+    let R = 0, ps = [], raf = 0, visivel = false, primeira = true;
+    function tam() {
+      const dpr = Math.min(devicePixelRatio || 1, 2), s = bola.clientWidth;
+      if (!s) return;
+      const antigo = R;
+      R = s / 2;
+      cv.width = s * dpr; cv.height = s * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!antigo) cria(); else ps.forEach(p => { p.x *= R / antigo; p.y *= R / antigo; });
+      desenha();
+    }
+    function cria() {
+      ps = Array.from({ length: 150 }, () => {
+        const a = rand(.18 * Math.PI, .82 * Math.PI), d = rand(R * .62, R * .93);
+        return { x: R + Math.cos(a) * d, y: R + Math.sin(a) * d, vx: 0, vy: 0, r: rand(1, 2.8), parado: true, f: rand(0, 6.28) };
+      });
+    }
+    function desenha() {
+      ctx.clearRect(0, 0, R * 2, R * 2);
+      ctx.fillStyle = "#fff";
+      ps.forEach(p => { ctx.globalAlpha = .92; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); });
+    }
+    function passo(t) {
+      let mexendo = 0;
+      for (const p of ps) {
+        if (p.parado) continue;
+        p.vy = p.vy * .94 + .045;
+        p.vx = p.vx * .94 + Math.sin(t / 700 + p.f) * .02;
+        p.x += p.vx; p.y += p.vy;
+        const dx = p.x - R, dy = p.y - R, dist = Math.hypot(dx, dy), lim = R - p.r - 3;
+        if (dist > lim) {
+          const nx = dx / dist, ny = dy / dist;
+          p.x = R + nx * lim; p.y = R + ny * lim;
+          const vn = p.vx * nx + p.vy * ny;
+          if (vn > 0) { p.vx -= vn * nx; p.vy -= vn * ny; }
+          p.vx *= .5; p.vy *= .5;
+          if (ny > .25 && Math.abs(p.vx) + Math.abs(p.vy) < .12) p.parado = true;
+        }
+        mexendo++;
+      }
+      desenha();
+      raf = mexendo && visivel ? requestAnimationFrame(passo) : 0;
+    }
+    const acorda = () => { if (!raf && visivel) raf = requestAnimationFrame(passo); };
+    function chacoalha(forca = 1) {
+      ps.forEach(p => { p.parado = false; p.vx += rand(-3.2, 3.2) * forca; p.vy += rand(-9, -2.5) * forca; });
+      bola.classList.remove("chacoalha");
+      void bola.offsetWidth;
+      bola.classList.add("chacoalha");
+      acorda();
+    }
+    let pediu = false, ouvindo = false, ultimoShake = 0, ant = null;
     function ouvirMovimento() {
-      let ult = 0;
+      if (ouvindo) return;
+      ouvindo = true;
       addEventListener("devicemotion", e => {
-        const a = e.accelerationIncludingGravity || e.acceleration;
-        if (!a) return;
-        const forca = Math.abs(a.x || 0) + Math.abs(a.y || 0) + Math.abs(a.z || 0);
-        const agora = Date.now();
-        if (forca > 32 && agora - ult > 500) { ult = agora; chacoalhar(1.2); }
+        const a = e.accelerationIncludingGravity;
+        if (!a || a.x == null) return;
+        if (ant) {
+          const d = Math.abs(a.x - ant.x) + Math.abs(a.y - ant.y) + Math.abs(a.z - ant.z);
+          const t = performance.now();
+          if (d > 16 && visivel && t - ultimoShake > 500) { ultimoShake = t; chacoalha(clamp(d / 30, .5, 1.3)); }
+        }
+        ant = { x: a.x, y: a.y, z: a.z };
       });
     }
-    if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission !== "function") ouvirMovimento();
-
-    // arrastar o globo com o mouse/dedo também chacoalha
-    let px = null, acum = 0;
-    bola.addEventListener("pointerdown", e => { px = e.clientX; acum = 0; });
+    $("#chacoalhar").addEventListener("click", () => {
+      chacoalha(1);
+      if (!pediu && window.DeviceMotionEvent) {
+        pediu = true;
+        if (typeof DeviceMotionEvent.requestPermission === "function") DeviceMotionEvent.requestPermission().then(r => { if (r === "granted") ouvirMovimento(); }).catch(() => {});
+        else ouvirMovimento();
+      }
+    });
+    let px = null, ultimoArrasto = 0;
+    bola.addEventListener("pointerdown", e => { px = [e.clientX, e.clientY]; });
     bola.addEventListener("pointermove", e => {
-      if (px == null) return;
-      acum += Math.abs(e.clientX - px); px = e.clientX;
-      if (acum > 120) { acum = 0; chacoalhar(0.7); }
+      if (!px) return;
+      const d = Math.hypot(e.clientX - px[0], e.clientY - px[1]), t = performance.now();
+      if (d > 40 && t - ultimoArrasto > 180) { ultimoArrasto = t; chacoalha(.55); px = [e.clientX, e.clientY]; }
     });
-    addEventListener("pointerup", () => (px = null));
+    ["pointerup", "pointercancel", "pointerleave"].forEach(ev => bola.addEventListener(ev, () => { px = null; }));
+    addEventListener("resize", tam);
+    tam();
+    globoVisivel = v => {
+      visivel = v;
+      if (!R) tam();
+      if (v && primeira) { primeira = false; setTimeout(() => chacoalha(1.1), 350); }
+      else if (v) acorda();
+    };
+  }
+
+  /* 12 · playlist */
+  function playlist() {
+    const L = A.playlist, el = $("#playlist");
+    const meio = m => `<span><span class="playlist__nome">${esc(m.nome)}${m.nota ? `<span class="playlist__nota">${esc(m.nota)}</span>` : ""}</span><span class="playlist__artista">${esc(m.artista)}</span></span>`;
+    el.innerHTML = L.map((m, i) => m.spotify
+      ? `<li><button type="button" class="playlist__linha" data-i="${i}" aria-expanded="false">${meio(m)}<span class="playlist__icone">${SVG_PLAY}</span></button><div class="playlist__embed" hidden></div></li>`
+      : `<li><a class="playlist__linha" href="https://open.spotify.com/search/${encodeURIComponent(m.nome + " " + m.artista)}" target="_blank" rel="noopener">${meio(m)}<span class="playlist__icone">${SVG_SETA}</span></a></li>`
+    ).join("");
+    const giro = gsap.to("#cd-playlist", { rotation: "+=360", duration: 3, repeat: -1, ease: "none", paused: true });
+    let abertos = 0;
+    el.addEventListener("click", e => {
+      const b = e.target.closest("button.playlist__linha");
+      if (!b) return;
+      const emb = b.nextElementSibling, m = L[+b.dataset.i], abrir = emb.hidden;
+      emb.hidden = !abrir;
+      b.setAttribute("aria-expanded", String(abrir));
+      if (abrir) {
+        emb.innerHTML = `<iframe title="${esc(m.nome)} no Spotify" src="https://open.spotify.com/embed/track/${encodeURIComponent(m.spotify)}?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+        gsap.from(emb, { height: 0, autoAlpha: 0, duration: .4, ease: "power2.out" });
+        if (!abertos++) { musica.segurar(); giro.play(); }
+      } else {
+        emb.innerHTML = "";
+        if (!--abertos) { musica.soltar(); giro.pause(); }
+      }
+    });
+    const ar = A.artistas.map(a => a.toLowerCase());
+    $("#artistas").textContent = `e o resto do seu fone: ${ar.slice(0, -1).join(", ")} e ${ar[ar.length - 1]}. eclética igual você.`;
+  }
+
+  /* 13 · carta */
+  function carta() {
+    const palavras = t => t.split(/\s+/).filter(Boolean).map(w => `<span class="w">${esc(w)}</span>`).join(" ");
+    $("#carta").innerHTML =
+      `<figure class="carta__foto"><img src="${IMG}bolinhas-4.webp" alt="Lolô com a blusinha de bolinha" loading="lazy"></figure>` +
+      A.carta.map(p => `<p>${palavras(p)}</p>`).join("") +
+      `<p class="assina">${A.assinatura.split("\n").map(palavras).join("<br>")}</p>`;
+  }
+
+  /* outro */
+  function outro() {
+    $("#creditos").innerHTML = A.creditos.map(([a, b]) => `<div class="revela"><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
+    $("#copyright").textContent = A.copyright;
+    $("#replay").addEventListener("click", () => rolarPara(0, () => girar()));
+    $("#miope").addEventListener("click", () => {
+      figPop("dedos-nos-olhos", "revisão feita assim, sem óculos");
+      if (!reduz) gsap.fromTo("#album", { filter: "blur(0px)" }, { filter: "blur(7px)", duration: .7, yoyo: true, repeat: 1, repeatDelay: 1.1, ease: "sine.inOut", onComplete: () => gsap.set("#album", { clearProps: "filter" }) });
+    });
+  }
+
+  /* ---------------- neve da página ---------------- */
+  function neve() {
+    if (reduz) return;
+    const cv = $("#neve"), ctx = cv.getContext("2d");
+    let W = 0, H = 0, raf = 0;
+    const tam = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
+      W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    tam();
+    addEventListener("resize", tam);
+    const N = innerWidth < 700 ? 50 : 100;
+    const fl = Array.from({ length: N }, () => ({ x: rand(0, W), y: rand(0, H), r: rand(.7, 2.4), v: rand(.25, .9), o: rand(.25, .75), f: rand(0, 6.28) }));
+    const loop = t => {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "#fff";
+      for (const f of fl) {
+        f.y += f.v;
+        f.x += Math.sin(t / 1700 + f.f) * .3;
+        if (f.y > H + 4) { f.y = -4; f.x = rand(0, W); }
+        ctx.globalAlpha = f.o;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill();
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) raf = requestAnimationFrame(loop);
+    });
+  }
+
+  /* ---------------- fogos ---------------- */
+  const fogos = (() => {
+    const cv = $("#fogos"), ctx = cv.getContext("2d");
+    let W = 0, H = 0, ps = [], raf = 0, ate = 0, proxima = 0;
+    const cores = ["#ffffff", "#f0c75e", "#ff8fc8", "#8ff0c8", "#b4dcff"];
+    const tam = () => { const dpr = Math.min(devicePixelRatio || 1, 1.5); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    function estoura(x, y) {
+      const c = cores[Math.floor(Math.random() * cores.length)], n = 70;
+      for (let k = 0; k < n; k++) {
+        const a = k / n * Math.PI * 2, s = rand(1.2, 4.2);
+        ps.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, vida: 1, c, r: rand(1, 2.4) });
+      }
+    }
+    function loop(t) {
+      ctx.clearRect(0, 0, W, H);
+      if (t < ate && t > proxima) { estoura(rand(W * .15, W * .85), rand(H * .04, Math.min(H, innerHeight) * .42)); proxima = t + rand(450, 1000); }
+      ps = ps.filter(p => p.vida > 0);
+      for (const p of ps) {
+        p.vx *= .982; p.vy = p.vy * .982 + .035;
+        p.x += p.vx; p.y += p.vy; p.vida -= .011;
+        ctx.globalAlpha = Math.max(0, p.vida);
+        ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+      }
+      raf = (t < ate || ps.length) ? requestAnimationFrame(loop) : 0;
+    }
+    const roda = () => { if (!raf) raf = requestAnimationFrame(loop); };
+    $(".outro__fim").addEventListener("click", e => {
+      if (reduz) return;
+      tam();
+      const r = cv.getBoundingClientRect();
+      estoura(e.clientX - r.left, e.clientY - r.top);
+      roda();
+    });
+    return { comecar() { if (reduz) return; tam(); ate = performance.now() + 9000; proxima = 0; roda(); } };
   })();
 
-  /* =========================================================
-     CAPÍTULO 9: TRILHA
-     ========================================================= */
-  $("#disco").append(...C.musicas.map(m => el("li", null,
-    el("a", { href: "https://open.spotify.com/search/" + encodeURIComponent(m.nome + " " + m.artista), target: "_blank", rel: "noopener" },
-      el("span", null, el("span", { class: "disco__nome", text: m.nome }), el("span", { class: "disco__artista", text: m.artista + (m.nota ? `, ${m.nota}` : "") })),
-      el("span", { class: "disco__vinil", "aria-hidden": "true" })
-    )
-  )));
-  $("#artistas").textContent = "E no repeat: " + C.artistas.slice(0, -1).join(", ") + " e " + C.artistas.slice(-1) + ".";
+  /* ==========================================================================
+     ANIMAÇÕES DE SCROLL (depois de abrir o lacre)
+     ========================================================================== */
+  function animar() {
+    /* capa sai com parallax */
+    gsap.to("#palco", { yPercent: 28, scale: .82, autoAlpha: .2, ease: "none", scrollTrigger: { trigger: "#capa", start: "top top", end: "bottom top", scrub: true } });
+    gsap.to(".capa__fundo", { yPercent: -18, ease: "none", scrollTrigger: { trigger: "#capa", start: "top top", end: "bottom top", scrub: true } });
 
-  /* =========================================================
-     CAPÍTULO 10: VALES
-     ========================================================= */
-  (function () {
-    const usados = guarda.get("vales", {});
-    const lista = $("#lista-vales");
-    C.vales.forEach((v, i) => {
-      const carimbo = el("span", { class: "vale__carimbo", "aria-hidden": "true", text: usados[i] ? "usado em " + usados[i] : "" });
-      const botao = el("button", { type: "button", class: "vale__usar", text: "Usar este vale" });
-      const card = el("div", { class: "vale" + (usados[i] ? " usado" : "") },
-        el("div", { class: "vale__corpo" },
-          el("p", { class: "vale__pre", text: "Vale" }),
-          el("p", { class: "vale__titulo", text: v.t }),
-          el("p", { class: "vale__desc", text: v.d })
-        ),
-        el("div", { class: "vale__lado" }, botao),
-        carimbo
-      );
-      let confirmando = false;
-      botao.addEventListener("click", () => {
-        if (!confirmando) { confirmando = true; botao.textContent = "Tem certeza?"; setTimeout(() => { confirmando = false; if (!card.classList.contains("usado")) botao.textContent = "Usar este vale"; }, 3500); return; }
-        const d = new Date(), data = `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`;
-        usados[i] = data; guarda.set("vales", usados);
-        carimbo.textContent = "usado em " + data;
-        card.classList.add("usado");
-        figurinha("melody", "Vale usado! Agora me manda print");
+    /* stories, globo: só rodam visíveis */
+    ScrollTrigger.create({ trigger: "#stories", start: "top 75%", end: "bottom 25%", onToggle: s => storiesVisivel && storiesVisivel(s.isActive) });
+    ScrollTrigger.create({ trigger: "#globo-bola", start: "top 90%", end: "bottom 10%", onToggle: s => globoVisivel && globoVisivel(s.isActive) });
+    ScrollTrigger.create({ trigger: ".outro__fim", start: "top 60%", onEnter: () => fogos.comecar() });
+
+    if (reduz) {
+      $$(".carta .w").forEach(w => { w.style.opacity = 1; });
+      player();
+      return;
+    }
+
+    /* tracklist */
+    SplitText.create(".tracklist__titulo", { type: "chars", autoSplit: true, onSplit: s => gsap.from(s.chars, { yPercent: 100, autoAlpha: 0, stagger: .04, duration: .8, ease: "expo.out", scrollTrigger: { trigger: "#tracklist", start: "top 75%", once: true } }) });
+    gsap.from("#faixas li", { x: -30, autoAlpha: 0, stagger: .05, duration: .7, ease: "power3.out", scrollTrigger: { trigger: "#faixas", start: "top 85%", once: true } });
+    gsap.to("#cd-tracklist", { rotation: 720, ease: "none", scrollTrigger: { trigger: "#tracklist", start: "top bottom", end: "bottom top", scrub: .5 } });
+    gsap.from("#cd-tracklist", { xPercent: 40, autoAlpha: 0, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: "#tracklist", start: "top 70%", once: true } });
+
+    /* títulos das faixas */
+    $$(".faixa__titulo").forEach(t => {
+      const nome = $(".faixa__nome", t);
+      SplitText.create(nome, {
+        type: "lines,words,chars", mask: "lines", autoSplit: true,
+        onSplit: s => gsap.from(s.chars, { yPercent: 115, stagger: .016, duration: .9, ease: "expo.out", scrollTrigger: { trigger: t, start: "top 85%", once: true } })
       });
-      lista.append(card);
+      gsap.from($(".faixa__n", t), { scale: 0, rotation: -120, duration: .8, ease: "back.out(2)", scrollTrigger: { trigger: t, start: "top 85%", once: true } });
+      const extra = $$(".faixa__feat, .selo-title", t);
+      if (extra.length) gsap.from(extra, { y: 16, autoAlpha: 0, duration: .6, delay: .35, scrollTrigger: { trigger: t, start: "top 85%", once: true } });
     });
-  })();
+    $$(".faixa__intro").forEach(p => gsap.from(p, { y: 24, autoAlpha: 0, duration: .8, ease: "power3.out", scrollTrigger: { trigger: p, start: "top 88%", once: true } }));
 
-  /* =========================================================
-     CAPÍTULO 11: CARTA
-     ========================================================= */
-  (function () {
-    const env = $("#envelope"), papel = $("#papel"), alvo = $("#papel-texto");
-    let pular = false;
-    $("#abrir-carta").addEventListener("click", () => {
-      env.classList.add("aberto");
-      setTimeout(() => env.classList.add("sumindo"), reduzido ? 0 : 700);
-      setTimeout(() => {
-        env.hidden = true;
-        papel.hidden = false;
-        papel.scrollIntoView({ behavior: reduzido ? "auto" : "smooth", block: "start" });
-        escrever();
-      }, reduzido ? 0 : 1400);
+    /* texto que acende palavra por palavra */
+    $$(".frase").forEach(p => {
+      const s = SplitText.create(p, { type: "words" });
+      gsap.fromTo(s.words, { opacity: .14 }, { opacity: 1, stagger: .1, ease: "none", scrollTrigger: { trigger: p, start: "top 85%", end: "bottom 55%", scrub: true } });
     });
-    $("#pular-carta").addEventListener("click", () => (pular = true));
 
-    function escrever() {
-      const paras = [...C.carta.map(t => ({ t, cls: "" })), { t: C.assinatura, cls: "assinatura" }];
-      if (reduzido) { paras.forEach(p => alvo.append(el("p", { class: p.cls, text: p.t }))); $("#pular-carta").hidden = true; return; }
-      const cursor = el("span", { class: "cursor", "aria-hidden": "true" });
-      let pi = 0, ci = 0, p = null, ult = performance.now(), acumulado = 0;
-      function quadro(t) {
-        acumulado += t - ult; ult = t;
-        if (pular) {
-          if (p) p.textContent = paras[pi].t;
-          for (pi = pi + (p ? 1 : 0); pi < paras.length; pi++) alvo.append(el("p", { class: paras[pi].cls, text: paras[pi].t }));
-          cursor.remove(); $("#pular-carta").hidden = true; return;
+    /* blocos que sobem */
+    gsap.set(".revela", { autoAlpha: 0, y: 40 });
+    ScrollTrigger.batch(".revela", { start: "top 90%", once: true, onEnter: els => gsap.to(els, { autoAlpha: 1, y: 0, stagger: .1, duration: .9, ease: "power3.out" }) });
+
+    /* 01 · chats fixados no scroll */
+    $$(".chat-palco").forEach(palco => {
+      const bolhas = $$(".bolha", palco), lista = $(".tel__lista", palco), caixaMsgs = $(".tel__msgs", palco);
+      bolhas.forEach(b => gsap.set(b, { transformOrigin: b.classList.contains("bolha--eu") ? "100% 100%" : "0% 100%" }));
+      gsap.set(bolhas, { autoAlpha: 0, y: 18, scale: .85 });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: palco, start: "center center", end: () => "+=" + bolhas.length * innerHeight * .14, pin: true, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true } });
+      bolhas.forEach((b, i) => {
+        tl.to(lista, { y: () => -Math.max(0, b.offsetTop + b.offsetHeight - caixaMsgs.clientHeight + 10), duration: .5, ease: "power2.out" }, i)
+          .to(b, { autoAlpha: 1, y: 0, scale: 1, duration: .5, ease: "back.out(2)" }, i);
+      });
+      tl.to({}, { duration: .8 });
+      gsap.from($(".tel", palco), { y: 80, rotation: -4, autoAlpha: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: palco, start: "top 90%", once: true } });
+    });
+    const call = $("#call-tempo");
+    if (call) {
+      const o = { s: 0 };
+      gsap.to(o, { s: 11262, duration: 2.6, ease: "power2.out", scrollTrigger: { trigger: call, start: "top 85%", once: true },
+        onUpdate: () => { const s = Math.round(o.s); call.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`; } });
+      gsap.from(".call", { scale: .8, autoAlpha: 0, duration: .8, ease: "back.out(1.7)", scrollTrigger: { trigger: call, start: "top 90%", once: true } });
+    }
+
+    /* 02 */
+    SplitText.create(".grito", {
+      type: "words,chars", autoSplit: true,
+      onSplit: s => gsap.from(s.chars, { yPercent: 120, rotation: 12, autoAlpha: 0, stagger: .05, ease: "back.out(1.8)", scrollTrigger: { trigger: ".grito", start: "top 88%", end: "top 45%", scrub: .5 } })
+    });
+    gsap.from(".gesto", { scale: 0, rotation: -25, duration: .8, ease: "back.out(2.2)", scrollTrigger: { trigger: ".gesto", start: "top 85%", once: true } });
+    gsap.fromTo(".miope__foco", { filter: "blur(14px)", opacity: .35 }, { filter: "blur(0px)", opacity: 1, ease: "none", scrollTrigger: { trigger: ".miope__foco", start: "top 88%", end: "top 40%", scrub: true } });
+    gsap.from(".oculos", { y: -50, rotation: -25, autoAlpha: 0, duration: .9, ease: "back.out(2)", scrollTrigger: { trigger: ".oculos", start: "top 92%", once: true } });
+    gsap.fromTo(".citacao", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", ease: "none", scrollTrigger: { trigger: ".citacao", start: "top 85%", end: "bottom 50%", scrub: true } });
+    SplitText.create(".data-grande", { type: "words,chars", onSplit: s => gsap.from(s.chars, { yPercent: 100, autoAlpha: 0, rotationX: -90, stagger: .06, duration: .8, ease: "back.out(2)", scrollTrigger: { trigger: ".data-grande", start: "top 85%", once: true } }) });
+
+    /* 03 · photobook horizontal */
+    const trilho = $("#photobook-trilho");
+    const dist = () => Math.max(0, trilho.scrollWidth - innerWidth);
+    const mover = gsap.to(trilho, {
+      x: () => -dist(), ease: "none",
+      scrollTrigger: { trigger: "#photobook", start: "top top", end: () => "+=" + dist(), pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true }
+    });
+    $$(".pagina", trilho).forEach(pg => {
+      const fotos = $$(".pagina__foto", pg);
+      if (fotos.length) gsap.from(fotos, { y: -70, autoAlpha: 0, rotation: () => rand(-24, 24), stagger: .09, duration: .8, ease: "back.out(1.5)", scrollTrigger: { trigger: pg, containerAnimation: mover, start: "left 82%", toggleActions: "play none none reverse" } });
+      const ic = $(".pagina__icone", pg);
+      if (ic) {
+        const tracos = $$("path, circle, rect", ic);
+        tracos.forEach(el => { const L = el.getTotalLength ? el.getTotalLength() : 200; gsap.set(el, { strokeDasharray: L, strokeDashoffset: L }); });
+        gsap.to(tracos, { strokeDashoffset: 0, duration: 1, stagger: .1, ease: "power2.inOut", scrollTrigger: { trigger: pg, containerAnimation: mover, start: "left 80%", toggleActions: "play none none reverse" } });
+      }
+      gsap.from($(".pagina__mes b", pg), { yPercent: 60, autoAlpha: 0, duration: .7, ease: "expo.out", scrollTrigger: { trigger: pg, containerAnimation: mover, start: "left 85%", toggleActions: "play none none reverse" } });
+    });
+
+    /* 04 · monte e binder */
+    gsap.from("#baralho", { y: 60, rotation: 10, autoAlpha: 0, duration: 1, ease: "back.out(1.6)", scrollTrigger: { trigger: "#gacha-mesa", start: "top 80%", once: true } });
+    gsap.from(".slot", { scale: .6, autoAlpha: 0, stagger: .03, duration: .5, ease: "back.out(2)", scrollTrigger: { trigger: "#binder", start: "top 88%", once: true } });
+
+    /* 05 */
+    gsap.from("#stories", { y: 80, rotation: 3, autoAlpha: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: "#stories", start: "top 90%", once: true } });
+
+    /* 06 · karaokê */
+    $$(".linha").forEach(p => {
+      SplitText.create(p, {
+        type: "lines", linesClass: "linha__l", autoSplit: true,
+        onSplit(s) {
+          s.lines.forEach(l => { const c = document.createElement("span"); c.className = "linha__cheia"; c.setAttribute("aria-hidden", "true"); c.textContent = l.textContent; l.appendChild(c); });
+          const tl = gsap.timeline({ scrollTrigger: { trigger: p, start: "top 78%", end: "bottom 50%", scrub: .4 } });
+          s.lines.forEach(l => tl.fromTo($(".linha__cheia", l), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", ease: "none" }));
+          return tl;
         }
-        while (acumulado > 0) {
-          if (!p) { p = el("p", { class: paras[pi].cls }); alvo.append(p); ci = 0; }
-          const txt = paras[pi].t;
-          ci++;
-          p.textContent = txt.slice(0, ci); p.append(cursor);
-          const ch = txt[ci - 1];
-          acumulado -= ch === "." || ch === "?" || ch === "!" ? 320 : ch === "," ? 140 : 26;
-          if (ci >= txt.length) {
-            pi++; p = null; acumulado -= 500;
-            if (pi >= paras.length) { cursor.remove(); $("#pular-carta").hidden = true; return; }
-          }
-        }
-        requestAnimationFrame(quadro);
-      }
-      requestAnimationFrame(quadro);
-    }
-  })();
+      });
+      const fig = (A.letraFigurinhas || {})[p.dataset.k];
+      if (fig) ScrollTrigger.create({ trigger: p, start: "bottom 50%", once: true, onEnter: () => figPop(fig[0], fig[1]) });
+    });
 
-  /* =========================================================
-     FINAL: FOGOS
-     ========================================================= */
-  (function () {
-    const cv = $("#fogos"), cx = cv.getContext("2d"), sec = $("#final");
-    let W, H, parts = [], rodando = false, fim = 0, proximo = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const cores = ["#ead49a", "#e0344d", "#f2c14e", "#fbf6ec", "#4fb37a", "#5d8fe0"];
-    function tamanho() { const r = sec.getBoundingClientRect(); W = cv.width = r.width * dpr; H = cv.height = r.height * dpr; }
-    function explodir() {
-      const x = W * (0.15 + Math.random() * 0.7), y = H * (0.12 + Math.random() * 0.35);
-      const cor = cores[Math.floor(Math.random() * cores.length)];
-      const n = 60 + Math.floor(Math.random() * 30);
-      for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2, v = (1.5 + Math.random() * 2.8) * dpr;
-        parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1, cor, r: (1.2 + Math.random()) * dpr });
-      }
-    }
-    function quadro(t) {
-      cx.globalCompositeOperation = "destination-out";
-      cx.fillStyle = "rgba(0,0,0,.18)"; cx.fillRect(0, 0, W, H);
-      cx.globalCompositeOperation = "lighter";
-      if (t < fim && t > proximo) { explodir(); proximo = t + 500 + Math.random() * 900; }
-      parts = parts.filter(p => p.vida > 0);
-      for (const p of parts) {
-        p.vy += 0.03 * dpr; p.vx *= 0.985; p.vy *= 0.985;
-        p.x += p.vx; p.y += p.vy; p.vida -= 0.011;
-        cx.globalAlpha = Math.max(0, p.vida); cx.fillStyle = p.cor;
-        cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
-      }
-      if (t < fim || parts.length) requestAnimationFrame(quadro);
-      else { rodando = false; cx.clearRect(0, 0, W, H); }
-    }
-    function soltar(segundos) {
-      if (reduzido) return;
-      tamanho();
-      fim = performance.now() + segundos * 1000;
-      if (!rodando) { rodando = true; requestAnimationFrame(quadro); }
-    }
-    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) soltar(12); }), { threshold: 0.5 }).observe(sec);
-    $("#de-novo").addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduzido ? "auto" : "smooth" }));
-    $("#miope").addEventListener("click", () => figurinha("dedos-nos-olhos", "Revisado com 4 graus de miopia. Qualquer erro, culpa dos olhos."));
-  })();
+    /* 07 · cartela */
+    gsap.from(".adesivo", { scale: 0, rotation: () => rand(-40, 40), stagger: { each: .025, from: "random" }, duration: .6, ease: "back.out(2.2)", scrollTrigger: { trigger: "#cartela", start: "top 82%", once: true } });
 
-  /* =========================================================
-     CONTROLES
-     ========================================================= */
-  $("#som").addEventListener("click", function () {
-    const on = window.Musica.alternar();
-    this.setAttribute("aria-pressed", String(on));
-    this.setAttribute("aria-label", on ? "Desligar música" : "Ligar música");
-  });
-  const indice = $("#indice"), botIndice = $("#abrir-indice");
-  botIndice.addEventListener("click", () => {
-    const abrir = indice.hidden;
-    indice.hidden = !abrir; botIndice.setAttribute("aria-expanded", String(abrir));
-  });
-  indice.addEventListener("click", e => { if (e.target.tagName === "A") { indice.hidden = true; botIndice.setAttribute("aria-expanded", "false"); } });
-  document.addEventListener("click", e => {
-    if (!indice.hidden && !indice.contains(e.target) && !botIndice.contains(e.target)) { indice.hidden = true; botIndice.setAttribute("aria-expanded", "false"); }
-  });
+    /* 08, 09, 10, 11 */
+    gsap.from("#quiz", { y: 60, rotation: -2, autoAlpha: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: "#quiz", start: "top 88%", once: true } });
+    gsap.from(".award", { y: 50, autoAlpha: 0, stagger: .08, duration: .8, ease: "power3.out", scrollTrigger: { trigger: "#awards", start: "top 85%", once: true } });
+    gsap.from("#raspadinha", { rotation: -6, y: 50, autoAlpha: 0, duration: 1, ease: "back.out(1.5)", scrollTrigger: { trigger: "#raspadinha", start: "top 88%", once: true } });
+    gsap.from("#globo-bola, .globo__base", { y: 60, autoAlpha: 0, stagger: .12, duration: 1, ease: "expo.out", scrollTrigger: { trigger: "#globo-bola", start: "top 90%", once: true } });
 
-  // easter egg no teclado: digitar "kumon"
-  let digitado = "";
-  document.addEventListener("keydown", e => {
-    if (e.target.tagName === "INPUT") return;
-    digitado = (digitado + (e.key || "")).slice(-5).toLowerCase();
-    if (digitado === "kumon") figurinha("dedos-nos-olhos", "Um minuto de silêncio pelo Kumon");
-  });
+    /* 12 */
+    gsap.to(".vitrola__cd", { rotation: 540, ease: "none", scrollTrigger: { trigger: "#t12", start: "top bottom", end: "bottom top", scrub: .5 } });
+    gsap.from("#playlist li", { y: 24, autoAlpha: 0, stagger: .06, duration: .6, ease: "power3.out", scrollTrigger: { trigger: "#playlist", start: "top 85%", once: true } });
 
-  iniciar();
+    /* 13 · carta acende palavra por palavra */
+    gsap.from(".carta", { y: 80, rotation: -2, autoAlpha: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".carta", start: "top 90%", once: true } });
+    gsap.from(".carta__foto", { y: -60, rotation: 30, autoAlpha: 0, duration: 1, ease: "back.out(1.6)", scrollTrigger: { trigger: ".carta", start: "top 70%", once: true } });
+    gsap.to(".carta .w", { opacity: 1, stagger: .02, ease: "none", scrollTrigger: { trigger: ".carta", start: "top 65%", end: "bottom 70%", scrub: .5 } });
+
+    /* outro */
+    SplitText.create(".outro__titulo", { type: "words,chars", autoSplit: true, onSplit: s => gsap.from(s.chars, { yPercent: 110, rotation: () => rand(-20, 20), autoAlpha: 0, stagger: .035, duration: .9, ease: "back.out(2)", scrollTrigger: { trigger: ".outro__fim", start: "top 60%", once: true } }) });
+    gsap.from(".outro__laco", { scale: 0, rotation: -40, duration: 1.1, ease: "back.out(2)", scrollTrigger: { trigger: ".outro__fim", start: "top 60%", once: true } });
+    gsap.from(".outro__sub", { y: 20, autoAlpha: 0, duration: .8, delay: .7, scrollTrigger: { trigger: ".outro__fim", start: "top 60%", once: true } });
+
+    player();
+  }
+
+  /* criado por último: os pins acima mudam a posição de tudo */
+  function player() {
+    /* player: faixa atual + progresso */
+    const faixaEl = $("#player-faixa"), barra = $("#player-barra");
+    let rotuloAtual = "";
+    const setFaixa = txt => {
+      if (txt === rotuloAtual) return;
+      rotuloAtual = txt;
+      faixaEl.textContent = txt;
+      gsap.fromTo(faixaEl, { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: .45, ease: "power3.out" });
+    };
+    const padrao = `${A.nome} · ${A.titulo}`;
+    setFaixa(padrao);
+    A.faixas.forEach((f, i) => ScrollTrigger.create({
+      trigger: "#" + f.id, start: "top 55%", end: "bottom 55%",
+      onToggle: s => { if (s.isActive) setFaixa(`${pad(i + 1)} · ${f.titulo}`); }
+    }));
+    ScrollTrigger.create({ trigger: "#tracklist", start: "top bottom", end: "bottom 55%", onToggle: s => { if (s.isActive) setFaixa(padrao); } });
+    ScrollTrigger.create({ trigger: "#outro", start: "top 55%", end: "max", onEnter: () => setFaixa("fim do lado A"), onLeaveBack: () => setFaixa(`13 · ${A.faixas[12].titulo}`) });
+    ScrollTrigger.create({ start: 0, end: "max", onUpdate: s => { barra.style.width = s.progress * 100 + "%"; } });
+    gsap.to("#player-disco", { rotation: 1800, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: .6 } });
+    $("#player-faixas").addEventListener("click", e => {
+      const g = $("#gaveta");
+      e.currentTarget.setAttribute("aria-expanded", "true");
+      abrirDlg(g, e.currentTarget);
+      g.addEventListener("fechou", () => $("#player-faixas").setAttribute("aria-expanded", "false"), { once: true });
+    });
+
+  }
+
+  /* ==========================================================================
+     START
+     ========================================================================== */
+  montarCaixa();
+  tempo();
+  tracklist();
+  t01();
+  t02();
+  photobook();
+  photocards();
+  stories();
+  letra();
+  cartela();
+  quiz();
+  awards();
+  sorteio();
+  globo();
+  playlist();
+  carta();
+  outro();
+  neve();
+  lacre();
+
+  if (reduz) iniciarTilt();
+  else {
+    gsap.timeline({ delay: .1, onComplete: iniciarTilt })
+      .from(".capa__fundo span", { yPercent: 40, autoAlpha: 0, stagger: .12, duration: 1.3, ease: "expo.out" })
+      .from("#palco", { y: 90, autoAlpha: 0, duration: 1.3, ease: "expo.out" }, .15)
+      .from(caixa, { rotationY: -120, duration: 1.8, ease: "expo.out" }, .15)
+      .from("#lacre", { y: 24, autoAlpha: 0, duration: .8, ease: "power3.out" }, .7);
+  }
 })();

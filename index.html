@@ -3,313 +3,333 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Lolô & Mor · Nossa retrospectiva</title>
-  <meta name="description" content="Um presente de Natal.">
+  <title>LOLÔ &amp; MOR · ano um</title>
+  <meta name="description" content="the 1st anniversary album · ver. natal">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0d1b33">
-  <meta property="og:title" content="Um presente pra você 🎁">
-  <meta property="og:description" content="Abre só no Natal. Ou agora, não conto pra ninguém.">
+  <meta name="theme-color" content="#a3001a">
+  <meta property="og:title" content="LOLÔ & MOR · the 1st anniversary album">
+  <meta property="og:description" content="edição única · 1 de 1 · ver. natal">
   <meta property="og:image" content="assets/og.jpg">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nanum-pen-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="is-locked">
+<body class="travado">
+<!--
+THESIS: o primeiro ano do namoro como um álbum físico de K-pop, edição de Natal: lacre, capa, tracklist, photobook, photocards, lucky draw, deco stickers e a página "thanks to". Recusa o cartão de Natal creme com serifa e a linha do tempo genérica.
+OWN-WORLD: vermelho cereja saturado em campo inteiro, azul cobalto (a cor dela), branco gelo de photobook, prata cromada e holográfico só em objetos (CD, photocards, foil); Archivo larga e pesada nos títulos, Nanum Pen Script como letra de mão em photocard; código de barras, nº de catálogo e duração de faixa como gramática real de encarte.
+STORY: ela rasga o lacre, abre o álbum, ouve as faixas em ordem (como começou, o ano, os números do zap, as coisas que ele ama), coleciona photocards, raspa vales e termina na carta escrita à mão.
+FIRST VIEWPORT: a caixa do álbum em 3D, centrada sobre o vermelho, embrulhada em plástico com o selo "lacrado"; o título LOLÔ & MOR enorme atrás; campo de senha como etiqueta embaixo. Depois do lacre: a mesma caixa vira a capa, com tempo de execução ao vivo.
+FORM: candidato 1 da lista (álbum de K-pop), pick escolhida pelo usuário; seed 7d1bd85f.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->
 
   <canvas id="neve" aria-hidden="true"></canvas>
 
-  <!-- ===================== SENHA ===================== -->
-  <section id="portao" class="tela" aria-label="Senha">
-    <div class="portao__cartao">
-      <svg class="ramo" viewBox="0 0 120 60" aria-hidden="true"><use href="#azevinho"/></svg>
-      <h1 class="portao__titulo">Esse presente é pra uma pessoa só</h1>
-      <p class="portao__sub">Se for você, digita a senha.</p>
-      <form id="form-senha" autocomplete="off">
-        <label for="senha" class="sr-only">Senha</label>
-        <input id="senha" name="senha" type="password" placeholder="senha" autocapitalize="none" spellcheck="false">
-        <button type="submit" class="botao">Entrar</button>
+  <!-- ============ CAPA + LACRE ============ -->
+  <header class="capa" id="capa">
+    <p class="capa__fundo" aria-hidden="true"><span>LOLÔ</span><span>&amp;</span><span>MOR</span></p>
+
+    <div class="palco" id="palco">
+      <div class="caixa" id="caixa">
+        <div class="caixa__face caixa__frente">
+          <div class="arte">
+            <div class="arte__foto"><img src="assets/img/favorita.webp" alt="Lolô e Mor abraçados, a foto favorita"></div>
+            <div class="arte__titulo">
+              <span class="arte__nome">LOLÔ<br>&amp; MOR</span>
+              <span class="arte__sub">the 1st anniversary album</span>
+            </div>
+            <span class="arte__versao">ver. natal</span>
+            <svg class="arte__laco" viewBox="0 0 120 90" aria-hidden="true"><use href="#laco"/></svg>
+            <span class="arte__album">[ ano um ]</span>
+          </div>
+        </div>
+        <div class="caixa__face caixa__lado"><span>LOLÔ &amp; MOR · ano um · ver. natal · LM-2211</span></div>
+        <div class="caixa__face caixa__topo"></div>
+        <div class="caixa__face caixa__verso"></div>
+
+        <!-- plástico do lacre -->
+        <div class="plastico" id="plastico" aria-hidden="true">
+          <span class="plastico__brilho"></span>
+          <span class="selo-lacre"><b>lacrado</b><small>edição única<br>1 de 1</small></span>
+          <span class="etiqueta-conteudo" id="etiqueta-conteudo"></span>
+        </div>
+      </div>
+      <div class="cards-voando" id="cards-voando" aria-hidden="true"></div>
+    </div>
+
+    <!-- formulário do lacre -->
+    <div class="lacre" id="lacre">
+      <form class="lacre__form" id="form-senha" autocomplete="off" novalidate>
+        <label for="senha" id="senha-rotulo">digita a senha pra abrir o lacre</label>
+        <div class="lacre__linha">
+          <input id="senha" type="password" autocapitalize="none" spellcheck="false" placeholder="senha">
+          <button type="submit" class="botao botao--branco">abrir</button>
+        </div>
+        <p class="lacre__erro" id="senha-erro" role="alert"></p>
+        <button type="button" class="lacre__dica" id="dica">preciso de uma dica</button>
       </form>
-      <p id="senha-erro" class="portao__erro" role="alert"></p>
-      <button type="button" id="dica" class="link">Preciso de uma dica</button>
-      <p id="dica-texto" class="portao__dica" hidden></p>
-    </div>
-  </section>
 
-  <!-- ===================== CONTAGEM ATÉ O NATAL (opcional) ===================== -->
-  <section id="espera" class="tela" aria-label="Ainda não é Natal" hidden>
-    <div class="espera__conteudo">
-      <p class="espera__pre">Calma, ainda não é Natal.</p>
-      <p class="espera__tempo" id="espera-tempo"></p>
-      <p class="espera__pos">Volta aqui na véspera.</p>
-    </div>
-  </section>
-
-  <!-- ===================== O PRESENTE ===================== -->
-  <section id="presente" class="tela" aria-label="Abrir o presente" hidden>
-    <p class="presente__para">Para: <em>Lolô</em><br>De: <em>Mor</em></p>
-    <button type="button" class="caixa" id="caixa" aria-label="Abrir o presente">
-      <span class="caixa__tampa"><span class="caixa__laco"><i></i><i></i></span></span>
-      <span class="caixa__corpo"></span>
-      <span class="caixa__fita"></span>
-    </button>
-    <p class="presente__dica">toca no presente pra abrir</p>
-    <div class="faiscas" id="faiscas" aria-hidden="true"></div>
-  </section>
-
-  <!-- ===================== O SITE ===================== -->
-  <main id="site" hidden>
-
-    <!-- HERO -->
-    <header class="hero" id="inicio">
-      <div class="varal-luzes" aria-hidden="true" id="varal-topo"></div>
-      <div class="hero__conteudo">
-        <p class="hero__pre">Retrospectiva de</p>
-        <h1 class="hero__titulo" id="titulo-easter">
-          <span class="hero__nome">Lolô</span>
-          <span class="hero__e">&amp;</span>
-          <span class="hero__nome">Mor</span>
-        </h1>
-        <p class="hero__datas">22 de novembro de 2025, até hoje, e depois</p>
-        <p class="contador" id="contador" aria-live="off"></p>
-        <p class="contador__sub" id="contador-sub"></p>
+      <div class="rasgar" id="rasgar" hidden>
+        <p id="rasgar-texto">agora rasga o plástico</p>
+        <div class="rasgar__trilho" id="rasgar-trilho">
+          <span class="rasgar__rastro" id="rasgar-rastro"></span>
+          <span class="rasgar__texto" aria-hidden="true">arrasta pro lado</span>
+          <button type="button" class="rasgar__puxador" id="rasgar-puxador" aria-label="Rasgar o plástico">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+          </button>
+        </div>
       </div>
-      <a class="hero__descer" href="#comeco">
-        <span>Começar pelo começo</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+
+      <div class="espera" id="espera" hidden>
+        <p>calma, ainda não é natal</p>
+        <p class="espera__tempo" id="espera-tempo"></p>
+      </div>
+    </div>
+
+    <!-- info da capa (depois de abrir) -->
+    <div class="capa__info" id="capa-info">
+      <p class="capa__tempo">
+        <span class="capa__tempo-rotulo">tempo de execução</span>
+        <span class="capa__tempo-valor" id="tempo"></span>
+      </p>
+      <a class="capa__play" href="#tracklist">
+        <span class="capa__play-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        dá o play
       </a>
-    </header>
+    </div>
+  </header>
 
-    <!-- CAPÍTULO 1 -->
-    <section class="capitulo" id="comeco">
-      <header class="capitulo__cabeca">
-        <p class="capitulo__num">Capítulo um</p>
-        <h2>Como tudo começou</h2>
-      </header>
-      <div class="historia" id="historia"></div>
-    </section>
+  <main id="album" inert>
 
-    <!-- CAPÍTULO 2 -->
-    <section class="capitulo" id="ano">
-      <header class="capitulo__cabeca">
-        <p class="capitulo__num">Capítulo dois</p>
-        <h2>O nosso ano, mês a mês</h2>
-        <p class="capitulo__intro">Cada luz desse fio é um mês. Elas vão acendendo conforme você desce.</p>
-      </header>
-      <ol class="linha" id="linha"></ol>
-    </section>
-
-    <!-- GALERIA -->
-    <section class="capitulo" id="galeria">
-      <header class="capitulo__cabeca">
-        <p class="capitulo__num">Capítulo três</p>
-        <h2>Sem data, mas com a gente</h2>
-        <p class="capitulo__intro">Eu não lembro quando foi cada uma. Lembro de como eu tava feliz em todas.</p>
-      </header>
-      <div class="mural" id="mural"></div>
-    </section>
-
-    <!-- NÚMEROS -->
-    <section class="capitulo capitulo--escuro" id="numeros">
-      <header class="capitulo__cabeca">
-        <p class="capitulo__num">Capítulo quatro</p>
-        <h2>O nosso 2026 em números</h2>
-      </header>
-      <div class="historias" id="historias">
-        <div class="historias__barras" id="historias-barras"></div>
-        <div class="historias__palco" id="historias-palco" aria-live="polite"></div>
-        <button type="button" class="historias__voltar" id="hist-voltar" aria-label="Anterior"></button>
-        <button type="button" class="historias__avancar" id="hist-avancar" aria-label="Próximo"></button>
-      </div>
-    </section>
-
-    <!-- ÁRVORE -->
-    <section class="capitulo" id="arvore">
-      <header class="capitulo__cabeca">
-        <p class="capitulo__num">Capítulo cinco</p>
-        <h2>Coisas que eu amo em você</h2>
-        <p class="capitulo__intro">Cada enfeite guarda uma. Toca neles.</p>
-      </header>
-      <div class="arvore">
-        <div class="arvore__desenho" id="arvore-desenho">
-          <svg viewBox="0 0 300 380" class="arvore__svg" aria-hidden="true">
-            <defs>
-              <linearGradient id="g-pinheiro" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#2f6b4a"/><stop offset="1" stop-color="#173f2c"/>
-              </linearGradient>
-            </defs>
-            <path d="M150 40 L215 130 L192 130 L250 215 L222 215 L285 315 L15 315 L78 215 L50 215 L108 130 L85 130 Z" fill="url(#g-pinheiro)"/>
-            <path d="M150 40 L215 130 L192 130 L250 215 L222 215 L285 315 L150 315 Z" fill="#0f2c1f" opacity=".35"/>
-            <path d="M95 128 Q150 160 205 128 M70 212 Q150 255 230 212 M40 310 Q150 345 260 310" fill="none" stroke="#c9a24a" stroke-width="1.6" opacity=".55" stroke-dasharray="2 5"/>
-            <rect x="133" y="315" width="34" height="40" fill="#5a3a22"/>
-            <path d="M150 6 l7.6 15.4 17 2.5-12.3 12 2.9 16.9L150 44.8l-15.2 8 2.9-16.9-12.3-12 17-2.5Z" fill="#e6c869" class="arvore__estrela"/>
-          </svg>
-          <div class="arvore__enfeites" id="enfeites"></div>
-        </div>
-        <div class="arvore__bilhete" id="bilhete" aria-live="polite">
-          <p class="bilhete__texto" id="bilhete-texto">Toca num enfeite.</p>
-          <p class="bilhete__conta" id="bilhete-conta"></p>
+    <!-- ============ TRACKLIST ============ -->
+    <section class="tracklist" id="tracklist" aria-labelledby="tracklist-h">
+      <div class="tracklist__cd" aria-hidden="true"><div class="cd" id="cd-tracklist"><span class="cd__miolo"></span></div></div>
+      <div class="tracklist__conteudo">
+        <h2 id="tracklist-h" class="tracklist__titulo">tracklist</h2>
+        <p class="tracklist__meta">LOLÔ &amp; MOR · ano um · ver. natal</p>
+        <ol class="faixas" id="faixas"></ol>
+        <div class="tracklist__rodape">
+          <svg class="codigo-barras" id="codigo-barras" viewBox="0 0 200 50" aria-hidden="true"></svg>
+          <p>LM-2211 · made with love in são paulo<br>13 faixas · 12 photocards · 1 lucky draw</p>
         </div>
       </div>
     </section>
 
-    <!-- ADVENTO -->
-    <section class="capitulo" id="advento">
-      <header class="capitulo__cabeca">
-        <p class="capitulo__num">Capítulo seis</p>
-        <h2>Calendário do advento</h2>
-        <p class="capitulo__intro">24 portinhas: memórias, figurinhas, piadas internas e umas verdades.</p>
-      </header>
-      <div class="calendario" id="calendario"></div>
+    <!-- ============ 01 ============ -->
+    <section class="faixa faixa--noite" id="t01" aria-labelledby="t01-h">
+      <h2 class="faixa__titulo" id="t01-h"><span class="faixa__n">01</span><span class="faixa__nome">oii, tudo bem??</span><span class="faixa__feat">feat. as amigas dela</span></h2>
+      <div class="historia" id="historia-1"></div>
     </section>
 
-    <!-- QUIZ -->
-    <section class="capitulo" id="quiz">
-      <header class="capitulo__cabeca">
-        <p class="capitulo__num">Capítulo sete</p>
-        <h2>O quanto você lembra da gente?</h2>
-      </header>
-      <div class="quiz" id="quiz-caixa"></div>
+    <!-- ============ 02 ============ -->
+    <section class="faixa faixa--gelo" id="t02" aria-labelledby="t02-h">
+      <h2 class="faixa__titulo" id="t02-h"><span class="faixa__n">02</span><span class="faixa__nome">nada ver a gente...</span></h2>
+      <div class="t02" id="t02-corpo"></div>
     </section>
 
-    <!-- GLOBO -->
-    <section class="capitulo" id="globo">
-      <header class="capitulo__cabeca">
-        <p class="capitulo__num">Capítulo oito</p>
-        <h2>Pra guardar num globo de neve</h2>
-        <p class="capitulo__intro">Chacoalha. No celular, pode balançar ele mesmo.</p>
-      </header>
+    <!-- ============ 03 · 22.11 ============ -->
+    <section class="faixa faixa--cereja faixa--ano" id="t03" aria-labelledby="t03-h">
+      <h2 class="faixa__titulo" id="t03-h"><span class="faixa__n">03</span><span class="faixa__nome">22.11</span><span class="selo-title">title</span></h2>
+      <p class="faixa__intro">o photobook do ano. desce que as páginas passam.</p>
+      <div class="photobook" id="photobook">
+        <div class="photobook__trilho" id="photobook-trilho"></div>
+      </div>
+    </section>
+
+    <!-- ============ 04 · photocards ============ -->
+    <section class="faixa faixa--cobalto" id="t04" aria-labelledby="t04-h">
+      <h2 class="faixa__titulo" id="t04-h"><span class="faixa__n">04</span><span class="faixa__nome">photocards</span></h2>
+      <p class="faixa__intro">12 photocards aleatórios. puxa um, vira ele, coleciona todos. tem um raro.</p>
+      <div class="gacha">
+        <div class="gacha__mesa" id="gacha-mesa">
+          <button type="button" class="baralho" id="baralho" aria-label="Puxar um photocard">
+            <span></span><span></span><span></span>
+            <b>puxar</b>
+          </button>
+          <div class="pc-ativo" id="pc-ativo"></div>
+        </div>
+        <p class="gacha__dica" id="gacha-dica">toca no monte pra puxar</p>
+        <div class="binder" id="binder" aria-label="Sua coleção de photocards"></div>
+        <p class="binder__conta" id="binder-conta"></p>
+      </div>
+    </section>
+
+    <!-- ============ 05 · 17.357 ============ -->
+    <section class="faixa faixa--preto" id="t05" aria-labelledby="t05-h">
+      <h2 class="faixa__titulo" id="t05-h"><span class="faixa__n">05</span><span class="faixa__nome">17.357</span><span class="faixa__feat">feat. o whatsapp</span></h2>
+      <div class="stories" id="stories">
+        <div class="stories__barras" id="stories-barras"></div>
+        <div class="stories__palco" id="stories-palco" aria-live="polite"></div>
+        <button type="button" class="stories__voltar" id="stories-voltar" aria-label="Anterior"></button>
+        <button type="button" class="stories__avancar" id="stories-avancar" aria-label="Próximo"></button>
+      </div>
+    </section>
+
+    <!-- ============ 06 · letra ============ -->
+    <section class="faixa faixa--cereja" id="t06" aria-labelledby="t06-h">
+      <h2 class="faixa__titulo" id="t06-h"><span class="faixa__n">06</span><span class="faixa__nome">coisas que eu amo em você</span></h2>
+      <p class="faixa__intro">modo karaokê. vai descendo e canta junto.</p>
+      <div class="letra" id="letra"></div>
+    </section>
+
+    <!-- ============ 07 · deco stickers ============ -->
+    <section class="faixa faixa--gelo" id="t07" aria-labelledby="t07-h">
+      <h2 class="faixa__titulo" id="t07-h"><span class="faixa__n">07</span><span class="faixa__nome">deco stickers</span></h2>
+      <p class="faixa__intro">calendário do advento versão cartela. 24 adesivos, cada um esconde uma coisa. descola.</p>
+      <div class="cartela" id="cartela"></div>
+      <p class="cartela__conta" id="cartela-conta"></p>
+    </section>
+
+    <!-- ============ 08 · quiz ============ -->
+    <section class="faixa faixa--cobalto" id="t08" aria-labelledby="t08-h">
+      <h2 class="faixa__titulo" id="t08-h"><span class="faixa__n">08</span><span class="faixa__nome">teste de fã (nível hard)</span></h2>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <!-- ============ 09 · awards ============ -->
+    <section class="faixa faixa--palco" id="t09" aria-labelledby="t09-h">
+      <h2 class="faixa__titulo" id="t09-h"><span class="faixa__n">09</span><span class="faixa__nome">lolô awards 2026</span></h2>
+      <p class="faixa__intro">a premiação mais importante do ano. abre os envelopes.</p>
+      <div class="awards" id="awards"></div>
+    </section>
+
+    <!-- ============ 10 · lucky draw ============ -->
+    <section class="faixa faixa--gelo" id="t10" aria-labelledby="t10-h">
+      <h2 class="faixa__titulo" id="t10-h"><span class="faixa__n">10</span><span class="faixa__nome">lucky draw</span></h2>
+      <p class="faixa__intro">raspa o cartão pra descobrir seu vale. todo cartão é premiado (óbvio).</p>
+      <div class="sorteio">
+        <div class="raspadinha" id="raspadinha">
+          <div class="raspadinha__premio" id="raspadinha-premio"></div>
+          <canvas class="raspadinha__tinta" id="raspadinha-tinta" aria-label="Cartão de raspar. Arrasta o dedo pra raspar."></canvas>
+        </div>
+        <button type="button" class="botao" id="raspar-outro" hidden>raspar outro</button>
+        <div class="carteira" id="carteira"></div>
+      </div>
+    </section>
+
+    <!-- ============ 11 · globo ============ -->
+    <section class="faixa faixa--noite" id="t11" aria-labelledby="t11-h">
+      <h2 class="faixa__titulo" id="t11-h"><span class="faixa__n">11</span><span class="faixa__nome">globo de neve</span></h2>
+      <p class="faixa__intro">md oficial do álbum. chacoalha (no celular dá pra balançar ele mesmo).</p>
       <div class="globo">
         <div class="globo__bola" id="globo-bola">
-          <img src="assets/img/favorita.webp" alt="Nossa foto favorita" loading="lazy">
+          <img src="assets/img/bolinhas-2.webp" alt="Nós dois no quarto, ela de blusinha de bolinha" loading="lazy">
           <canvas id="globo-neve" aria-hidden="true"></canvas>
-          <span class="globo__brilho" aria-hidden="true"></span>
+          <span class="globo__vidro" aria-hidden="true"></span>
         </div>
-        <div class="globo__base" aria-hidden="true"><span>Lolô &amp; Mor · 2026</span></div>
-        <button type="button" class="botao" id="chacoalhar">Chacoalhar</button>
+        <div class="globo__base" aria-hidden="true"><span>LOLÔ &amp; MOR</span></div>
+        <button type="button" class="botao botao--branco" id="chacoalhar">chacoalhar</button>
       </div>
     </section>
 
-    <!-- MÚSICAS -->
-    <section class="capitulo" id="trilha">
-      <header class="capitulo__cabeca">
-        <p class="capitulo__num">Capítulo nove</p>
-        <h2>Trilha sonora</h2>
-        <p class="capitulo__intro">Músicas que são a sua cara. Toca numa pra abrir no Spotify.</p>
-      </header>
-      <ol class="disco" id="disco"></ol>
+    <!-- ============ 12 · playlist ============ -->
+    <section class="faixa faixa--prata" id="t12" aria-labelledby="t12-h">
+      <h2 class="faixa__titulo" id="t12-h"><span class="faixa__n">12</span><span class="faixa__nome">no repeat</span><span class="faixa__feat">feat. sua playlist</span></h2>
+      <div class="vitrola">
+        <div class="vitrola__cd"><div class="cd cd--grande" id="cd-playlist"><span class="cd__miolo"></span></div></div>
+        <ol class="playlist" id="playlist"></ol>
+      </div>
       <p class="artistas" id="artistas"></p>
     </section>
 
-    <!-- VALES -->
-    <section class="capitulo" id="vales">
-      <header class="capitulo__cabeca">
-        <p class="capitulo__num">Capítulo dez</p>
-        <h2>Vales</h2>
-        <p class="capitulo__intro">Sem prazo de validade. Pra usar um, toca em "Usar este vale" e me manda print.</p>
-      </header>
-      <div class="vales" id="lista-vales"></div>
+    <!-- ============ 13 · thanks to ============ -->
+    <section class="faixa faixa--papel" id="t13" aria-labelledby="t13-h">
+      <h2 class="faixa__titulo" id="t13-h"><span class="faixa__n">13</span><span class="faixa__nome">thanks to</span></h2>
+      <article class="carta" id="carta"></article>
     </section>
 
-    <!-- CARTA -->
-    <section class="capitulo" id="carta">
-      <header class="capitulo__cabeca">
-        <p class="capitulo__num">Capítulo onze</p>
-        <h2>Uma carta</h2>
-      </header>
-      <div class="envelope" id="envelope">
-        <button type="button" class="envelope__selo" id="abrir-carta" aria-label="Abrir a carta">
-          <span>M</span>
-        </button>
-        <p class="envelope__dica">toca no selo</p>
-      </div>
-      <article class="papel" id="papel" hidden>
-        <div class="papel__texto" id="papel-texto"></div>
-        <button type="button" class="link papel__pular" id="pular-carta">Mostrar tudo de uma vez</button>
-      </article>
-    </section>
-
-    <!-- FINAL -->
-    <section class="final" id="final">
+    <!-- ============ OUTRO ============ -->
+    <footer class="outro" id="outro">
       <canvas id="fogos" aria-hidden="true"></canvas>
-      <div class="final__conteudo">
-        <svg class="ramo ramo--grande" viewBox="0 0 120 60" aria-hidden="true"><use href="#azevinho"/></svg>
-        <h2 class="final__titulo">Feliz Natal, Lolô</h2>
-        <p class="final__sub">O próximo capítulo começa em 2027. Eu já guardei lugar do seu lado.</p>
-        <button type="button" class="botao botao--claro" id="de-novo">Ver tudo de novo</button>
+      <div class="outro__fim">
+        <svg class="outro__laco" viewBox="0 0 120 90" aria-hidden="true"><use href="#laco"/></svg>
+        <h2 class="outro__titulo">feliz natal, lolô</h2>
+        <p class="outro__sub">fim do lado A. o lado B sai em 2027.</p>
       </div>
-      <footer class="rodape">
-        <button type="button" class="link" id="miope">Feito à mão por um míope de 4 graus</button>
-      </footer>
-    </section>
+      <dl class="creditos" id="creditos"></dl>
+      <div class="outro__rodape">
+        <svg class="codigo-barras codigo-barras--claro" id="codigo-barras-2" viewBox="0 0 200 50" aria-hidden="true"></svg>
+        <p id="copyright"></p>
+        <div class="outro__botoes">
+          <button type="button" class="botao botao--branco" id="replay">ouvir de novo</button>
+          <button type="button" class="link" id="miope">créditos de revisão</button>
+        </div>
+      </div>
+    </footer>
   </main>
 
-  <!-- CONTROLES FIXOS -->
-  <div class="controles" id="controles" hidden>
-    <button type="button" class="controle" id="som" aria-pressed="false" aria-label="Ligar música">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="som-on" d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm10-2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="som-off" d="M4 4l16 16" stroke="currentColor" stroke-width="1.6"/></svg>
+  <!-- ============ PLAYER FIXO ============ -->
+  <nav class="player" id="player" aria-label="Player e faixas" hidden>
+    <button type="button" class="player__info" id="player-faixas" aria-expanded="false" aria-controls="gaveta">
+      <span class="player__disco" id="player-disco" aria-hidden="true"></span>
+      <span class="player__texto">
+        <span class="player__rotulo">tocando agora</span>
+        <span class="player__faixa" id="player-faixa">LOLÔ &amp; MOR</span>
+      </span>
     </button>
-    <button type="button" class="controle" id="abrir-indice" aria-expanded="false" aria-controls="indice" aria-label="Capítulos">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+    <button type="button" class="player__botao" id="player-som" aria-pressed="false" aria-label="Tocar música">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pausa" d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
     </button>
-  </div>
-  <nav class="indice" id="indice" hidden aria-label="Capítulos">
-    <ol>
-      <li><a href="#inicio">Início</a></li>
-      <li><a href="#comeco">Como tudo começou</a></li>
-      <li><a href="#ano">O nosso ano</a></li>
-      <li><a href="#galeria">Sem data, mas com a gente</a></li>
-      <li><a href="#numeros">Em números</a></li>
-      <li><a href="#arvore">Coisas que eu amo em você</a></li>
-      <li><a href="#advento">Calendário do advento</a></li>
-      <li><a href="#quiz">Quiz</a></li>
-      <li><a href="#globo">Globo de neve</a></li>
-      <li><a href="#trilha">Trilha sonora</a></li>
-      <li><a href="#vales">Vales</a></li>
-      <li><a href="#carta">A carta</a></li>
-    </ol>
+    <span class="player__progresso" aria-hidden="true"><i id="player-barra"></i></span>
   </nav>
 
-  <!-- VISUALIZADOR DE FOTOS -->
-  <div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-label="Foto">
-    <button type="button" class="visor__fechar" id="visor-fechar" aria-label="Fechar">×</button>
-    <button type="button" class="visor__seta visor__seta--esq" id="visor-ant" aria-label="Anterior">‹</button>
-    <figure class="visor__fig">
-      <div class="visor__midia" id="visor-midia"></div>
-      <figcaption id="visor-legenda"></figcaption>
-    </figure>
-    <button type="button" class="visor__seta visor__seta--dir" id="visor-prox" aria-label="Próxima">›</button>
-  </div>
-
-  <!-- MODAL DO ADVENTO -->
-  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-num">
-    <div class="modal__cartao">
-      <button type="button" class="modal__fechar" id="modal-fechar" aria-label="Fechar">×</button>
-      <p class="modal__num" id="modal-num"></p>
-      <div id="modal-corpo"></div>
+  <div class="gaveta" id="gaveta" hidden>
+    <div class="gaveta__fundo" data-fechar></div>
+    <div class="gaveta__painel" role="dialog" aria-modal="true" aria-label="Faixas">
+      <span class="gaveta__alca" aria-hidden="true"></span>
+      <ol class="faixas faixas--gaveta" id="faixas-gaveta"></ol>
     </div>
   </div>
 
-  <!-- FIGURINHA SURPRESA -->
-  <div class="figurinha-pop" id="figurinha-pop" aria-live="polite" hidden>
-    <img alt="" id="figurinha-img">
-    <p id="figurinha-txt"></p>
+  <!-- folha (conteúdo dos adesivos / meses) -->
+  <div class="folha" id="folha" hidden>
+    <div class="folha__fundo" data-fechar></div>
+    <div class="folha__painel" role="dialog" aria-modal="true" aria-labelledby="folha-titulo">
+      <button type="button" class="folha__fechar" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <p class="folha__num" id="folha-num"></p>
+      <div id="folha-corpo"></div>
+    </div>
   </div>
 
-  <!-- SVG reutilizável: ramo de azevinho -->
+  <!-- visor de foto/vídeo -->
+  <div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-label="Foto">
+    <button type="button" class="visor__fechar" id="visor-fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button type="button" class="visor__seta visor__seta--esq" id="visor-ant" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="visor__midia" id="visor-midia"></div>
+    <button type="button" class="visor__seta visor__seta--dir" id="visor-prox" aria-label="Próxima"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+
+  <!-- figurinha surpresa -->
+  <div class="fig-pop" id="fig-pop" hidden aria-live="polite">
+    <img id="fig-pop-img" src="assets/stickers/crianca.webp" alt="">
+    <p id="fig-pop-txt"></p>
+  </div>
+
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="azevinho" viewBox="0 0 120 60">
-      <path d="M60 34c-8-14-26-18-40-12 6 2 8 6 7 10 5-1 8 1 9 5 4-3 9-3 12 1 2-4 7-5 12-4Z" fill="#2f6b4a"/>
-      <path d="M60 34c8-14 26-18 40-12-6 2-8 6-7 10-5-1-8 1-9 5-4-3-9-3-12 1-2-4-7-5-12-4Z" fill="#245a3d"/>
-      <path d="M60 34c-6-6-6-15 0-22 6 7 6 16 0 22Z" fill="#3d7d57"/>
-      <circle cx="54" cy="38" r="5.5" fill="#9b1b30"/><circle cx="66" cy="38" r="5.5" fill="#7a1428"/><circle cx="60" cy="45" r="5.5" fill="#b02039"/>
-      <circle cx="52.5" cy="36.5" r="1.4" fill="#fff" opacity=".5"/><circle cx="58.5" cy="43.5" r="1.4" fill="#fff" opacity=".5"/>
+    <defs>
+      <linearGradient id="g-cetim" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff4d63"/><stop offset=".45" stop-color="#c3001f"/><stop offset="1" stop-color="#6d0012"/>
+      </linearGradient>
+    </defs>
+    <symbol id="laco" viewBox="0 0 120 90">
+      <path d="M60 40C46 20 18 6 10 18c-8 12 8 34 50 26Z" fill="url(#g-cetim)"/>
+      <path d="M60 40c14-20 42-34 50-22 8 12-8 34-50 26Z" fill="url(#g-cetim)"/>
+      <path d="M22 20c8 2 22 10 30 18M98 20c-8 2-22 10-30 18" stroke="#ff8b98" stroke-width="2" fill="none" opacity=".6"/>
+      <path d="M56 46 40 86l10-4 6 8 6-40Z" fill="#a50019"/>
+      <path d="M64 46l16 40-10-4-6 8-6-40Z" fill="#8a0015"/>
+      <rect x="51" y="33" width="18" height="16" rx="6" fill="#d4001f"/>
+      <path d="M54 36h8" stroke="#ff8b98" stroke-width="2" stroke-linecap="round" opacity=".7"/>
     </symbol>
   </svg>
 
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/Draggable.min.js"></script>
+  <script src="vendor/SplitText.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
   <script src="js/content.js"></script>
-  <script src="js/musica.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
