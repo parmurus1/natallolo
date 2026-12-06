@@ -9,12 +9,11 @@ Retrospectiva de Natal em formato de álbum de K-pop. Site estático (HTML, CSS 
 3. Framework Preset: **Other**. Não precisa de build command nem de output directory.
 4. **Deploy**. A Vercel te dá um link tipo `natallolo.vercel.app`.
 
-Todo push no GitHub atualiza o site sozinho.
+Todo push na `main` atualiza o site sozinho (em Settings → Git, a Production Branch tem que ser `main`).
 
-> Depois de publicar, troca no `index.html` a linha
-> `<meta property="og:image" content="assets/og.jpg">`
-> pelo link completo (ex.: `https://natallolo.vercel.app/assets/og.jpg`).
-> Assim a capa do álbum aparece na prévia quando você mandar o link no WhatsApp.
+> O `og:image` no `index.html` já aponta pra `https://natallolo.vercel.app/assets/og.jpg`,
+> então a capa do álbum aparece na prévia quando você mandar o link no WhatsApp.
+> Se o endereço do site mudar, troca esse link também.
 
 ## Onde mexer
 
