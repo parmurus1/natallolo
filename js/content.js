@@ -253,11 +253,13 @@ window.ALBUM = {
       "em todas as versões"
     ] }
   ],
-  // figurinhas que pulam em certas linhas: número da linha (contando do 0) → [figurinha, legenda]
+  // figurinhas do lado da letra: número da linha (contando do 0) → [figurinha, legenda]
   letraFigurinhas: {
     4: ["princesas", "a gente dançando, aparentemente"],
     6: ["crianca", "eu rindo das suas piadas"],
-    12: ["cachorro-touca", "você indo babar no travesseiro"]
+    7: ["melody", "eu indo buscar meu abraço"],
+    12: ["cachorro-touca", "você indo babar no travesseiro"],
+    13: ["dedos-nos-olhos", "eu depois que você reprova a foto"]
   },
 
   /* ---------------- 07 · deco stickers (advento) ---------------- */

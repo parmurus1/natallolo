@@ -212,6 +212,7 @@
       midia.innerHTML = m.video
         ? `<video src="${VID + m.video}.mp4" poster="${VID + m.video}.webp" controls playsinline autoplay></video>`
         : `<img src="${IMG + m.foto}" alt="${esc(m.leg || "Foto nossa")}">`;
+      if (m.leg || lista.length > 1) midia.insertAdjacentHTML("beforeend", `<p class="visor__leg">${esc(m.leg || "")}${lista.length > 1 ? `<span>${i + 1}/${lista.length}</span>` : ""}</p>`);
       $("#visor-ant").hidden = $("#visor-prox").hidden = lista.length < 2;
       if (m.video && !segurou) { musica.segurar(); segurou = true; }
       if (!m.video && segurou) { musica.soltar(); segurou = false; }
@@ -840,10 +841,18 @@
 
   /* 06 · letra */
   function letra() {
-    let k = 0;
+    let k = 0, lado = 0;
+    const F = A.letraFigurinhas || {};
+    const linha = l => {
+      const n = k++, fig = F[n];
+      if (!fig) return `<p class="linha" data-k="${n}">${esc(l)}</p>`;
+      const ld = lado++ % 2 ? "esq" : "dir";
+      return `<div class="linha-com-fig"><p class="linha" data-k="${n}">${esc(l)}</p>` +
+        `<figure class="letra__fig letra__fig--${ld}" aria-hidden="true"><img src="assets/stickers/${esc(fig[0])}.webp" alt="" loading="lazy"><figcaption>${esc(fig[1])}</figcaption></figure></div>`;
+    };
     $("#letra").innerHTML = A.letra.map(p =>
       `<div class="letra__parte${p.refrao ? " letra__parte--refrao" : ""}"><span class="letra__rotulo">[${esc(p.parte)}]</span>` +
-      p.linhas.map(l => `<p class="linha" data-k="${k++}">${esc(l)}</p>`).join("") + `</div>`
+      p.linhas.map(linha).join("") + `</div>`
     ).join("");
     if (reduz) $$(".linha").forEach(l => { l.style.color = "#fff"; });
   }
@@ -1348,14 +1357,6 @@
     gsap.to("#palco", { yPercent: 28, scale: .82, autoAlpha: .2, ease: "none", scrollTrigger: { trigger: "#capa", start: "top top", end: "bottom top", scrub: true } });
     gsap.to(".capa__fundo", { yPercent: -18, ease: "none", scrollTrigger: { trigger: "#capa", start: "top top", end: "bottom top", scrub: true } });
 
-    /* stories, globo: só rodam visíveis */
-    ScrollTrigger.create({ trigger: "#stories", start: "top 75%", end: "bottom 25%", onToggle: s => storiesVisivel && storiesVisivel(s.isActive) });
-    ScrollTrigger.create({ trigger: "#globo-bola", start: "top 90%", end: "bottom 10%", onToggle: s => globoVisivel && globoVisivel(s.isActive) });
-    ScrollTrigger.create({ trigger: ".outro__fim", start: "top 60%", onEnter: () => fogos.comecar() });
-    if (!reduz && $("#cd-ladob")) {
-      const giroB = gsap.to("#cd-ladob", { rotation: "+=360", duration: 7, repeat: -1, ease: "none", paused: true });
-      ScrollTrigger.create({ trigger: "#ladob", start: "top bottom", end: "bottom top", onToggle: s => s.isActive ? giroB.play() : giroB.pause() });
-    }
 
     if (reduz) {
       $$(".carta .w").forEach(w => { w.style.opacity = 1; });
@@ -1397,7 +1398,7 @@
       const bolhas = $$(".bolha", palco), lista = $(".tel__lista", palco), caixaMsgs = $(".tel__msgs", palco);
       bolhas.forEach(b => gsap.set(b, { transformOrigin: b.classList.contains("bolha--eu") ? "100% 100%" : "0% 100%" }));
       gsap.set(bolhas, { autoAlpha: 0, y: 18, scale: .85 });
-      const tl = gsap.timeline({ scrollTrigger: { trigger: palco, start: "center center", end: () => "+=" + bolhas.length * innerHeight * .14, pin: true, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true } });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: palco, start: "center center", end: () => "+=" + bolhas.length * innerHeight * .14, pin: true, refreshPriority: 1, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true } });
       bolhas.forEach((b, i) => {
         tl.to(lista, { y: () => -Math.max(0, b.offsetTop + b.offsetHeight - caixaMsgs.clientHeight + 10), duration: .5, ease: "power2.out" }, i)
           .to(b, { autoAlpha: 1, y: 0, scale: 1, duration: .5, ease: "back.out(2)" }, i);
@@ -1429,7 +1430,7 @@
     const dist = () => Math.max(0, trilho.scrollWidth - innerWidth);
     const mover = gsap.to(trilho, {
       x: () => -dist(), ease: "none",
-      scrollTrigger: { trigger: "#photobook", start: "top top", end: () => "+=" + dist(), pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true }
+      scrollTrigger: { trigger: "#photobook", start: "top top", end: () => "+=" + dist(), pin: true, refreshPriority: 1, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true }
     });
     $$(".pagina", trilho).forEach(pg => {
       const fotos = $$(".pagina__foto", pg);
@@ -1461,8 +1462,11 @@
           return tl;
         }
       });
-      const fig = (A.letraFigurinhas || {})[p.dataset.k];
-      if (fig) ScrollTrigger.create({ trigger: p, start: "bottom 50%", once: true, onEnter: () => figPop(fig[0], fig[1]) });
+      const fig = p.nextElementSibling;
+      if (fig && fig.classList.contains("letra__fig")) {
+        const esq = fig.classList.contains("letra__fig--esq");
+        gsap.from(fig, { scale: .3, rotation: esq ? -30 : 30, y: 30, autoAlpha: 0, duration: .8, ease: "back.out(2)", scrollTrigger: { trigger: p, start: "top 70%", once: true } });
+      }
     });
 
     /* 07 · cartela */
@@ -1493,6 +1497,15 @@
 
   /* criado por último: os pins acima mudam a posição de tudo */
   function player() {
+    /* stories, globo: só rodam visíveis */
+    ScrollTrigger.create({ trigger: "#stories", start: "top 75%", end: "bottom 25%", onToggle: s => storiesVisivel && storiesVisivel(s.isActive) });
+    ScrollTrigger.create({ trigger: "#globo-bola", start: "top 90%", end: "bottom 10%", onToggle: s => globoVisivel && globoVisivel(s.isActive) });
+    ScrollTrigger.create({ trigger: ".outro__fim", start: "top 60%", onEnter: () => fogos.comecar() });
+    if (!reduz && $("#cd-ladob")) {
+      const giroB = gsap.to("#cd-ladob", { rotation: "+=360", duration: 7, repeat: -1, ease: "none", paused: true });
+      ScrollTrigger.create({ trigger: "#ladob", start: "top bottom", end: "bottom top", onToggle: s => s.isActive ? giroB.play() : giroB.pause() });
+    }
+
     /* player: faixa atual + progresso */
     const faixaEl = $("#player-faixa"), barra = $("#player-barra");
     let rotuloAtual = "";

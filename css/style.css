@@ -81,10 +81,9 @@ body::after {
 
 ::selection { background: var(--cereja); color: var(--branco); }
 .faixa--cereja ::selection, .capa ::selection, .outro ::selection { background: var(--branco); color: var(--cereja); }
-html { scrollbar-width: thin; scrollbar-color: var(--cereja-claro) var(--cereja-escuro); }
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: var(--cereja-escuro); }
-::-webkit-scrollbar-thumb { background: var(--cereja-claro); border-radius: 8px; }
+/* sem barra de rolagem: o player de baixo já mostra o progresso */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
 
 :focus-visible { outline: 3px solid var(--cobalto); outline-offset: 3px; border-radius: 6px; }
 .faixa--cobalto :focus-visible, .faixa--cereja :focus-visible, .faixa--noite :focus-visible, .faixa--preto :focus-visible, .faixa--palco :focus-visible, .capa :focus-visible, .outro :focus-visible, .player :focus-visible { outline-color: var(--branco); }
@@ -645,6 +644,9 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
    ========================================================================== */
 .faixa--ano { padding-bottom: 0; }
 .faixa--ano .faixa__titulo, .faixa--ano .faixa__intro { position: relative; z-index: 2; }
+/* o pin embrulha o photobook numa .pin-spacer, que herdaria o max-width de .faixa > * e cortava as páginas no pc */
+.faixa > .pin-spacer:has(> .photobook) { max-width: none !important; margin-left: calc(var(--pad) * -1) !important; margin-right: calc(var(--pad) * -1) !important; }
+.pin-spacer > .photobook { margin: 0 !important; }
 .photobook { max-width: none !important; margin: 0 calc(var(--pad) * -1) !important; height: 100svh; display: flex; align-items: center; overflow: hidden; }
 .photobook__trilho { display: flex; gap: clamp(1rem, 3vw, 2.2rem); padding: 0 var(--pad); will-change: transform; }
 .pagina {
@@ -1023,6 +1025,20 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   color: rgba(255,255,255,.28);
 }
 .linha__l { position: relative; }
+/* figurinhas do lado da letra */
+.linha-com-fig { position: relative; }
+.letra__fig { display: flex; align-items: center; gap: .7rem; margin: .2rem 0 1.1rem; width: fit-content; }
+.letra__fig--dir { margin-left: auto; flex-direction: row-reverse; text-align: right; }
+.letra__fig img { width: clamp(4.4rem, 20vw, 6rem); aspect-ratio: 1; object-fit: cover; border-radius: 14px; border: 4px solid #fff; box-shadow: 0 10px 22px -10px rgba(0,0,0,.6); rotate: -5deg; }
+.letra__fig--dir img { rotate: 6deg; }
+.letra__fig figcaption { max-width: 11rem; font-family: var(--mao); font-size: 1.35rem; line-height: 1; color: rgba(255,255,255,.85); }
+@media (min-width: 1180px) {
+  .letra__fig { position: absolute; top: -.4rem; margin: 0; flex-direction: column; align-items: center; text-align: center; width: 10rem; }
+  .letra__fig--dir { left: calc(100% + 3rem); }
+  .letra__fig--esq { right: calc(100% + 3rem); }
+  .letra__fig img { width: 8.5rem; }
+  .letra__fig figcaption { max-width: none; }
+}
 .linha__cheia { position: absolute; inset: 0; color: var(--branco); white-space: nowrap; clip-path: inset(0 100% 0 0); }
 .letra__parte--refrao .linha { font-weight: 900; font-stretch: 118%; }
 .letra__parte--refrao .linha__cheia { color: var(--ouro); text-shadow: 0 0 28px rgba(240, 199, 94, .35); }
@@ -1451,7 +1467,10 @@ a.playlist__linha { text-decoration: none; color: inherit; }
 .visor { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: rgba(4, 0, 2, .96); color: #fff; }
 .visor[hidden] { display: none; }
 .visor__midia { width: 100%; height: 100svh; display: grid; place-items: center; padding: 4rem 1rem 5rem; }
-.visor__midia img, .visor__midia video { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+.visor__midia img, .visor__midia video { display: block; max-width: 100%; max-height: calc(100svh - 9rem); width: auto; height: auto; object-fit: contain; border-radius: 6px; }
+.visor__midia { align-content: center; gap: .8rem; }
+.visor__leg { display: flex; gap: .8rem; align-items: baseline; justify-content: center; font-family: var(--mao); font-size: 1.5rem; line-height: 1; text-align: center; }
+.visor__leg span { font-family: var(--fonte, inherit); font-size: .8rem; font-weight: 700; opacity: .55; font-variant-numeric: tabular-nums; }
 .visor__fechar { position: absolute; right: 1rem; top: 1rem; z-index: 2; width: 3rem; height: 3rem; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; display: grid; place-items: center; cursor: pointer; }
 .visor__seta { position: absolute; z-index: 2; bottom: 1.2rem; width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; display: grid; place-items: center; cursor: pointer; }
 .visor__seta--esq { left: calc(50% - 4rem); } .visor__seta--dir { right: calc(50% - 4rem); }
