@@ -19,7 +19,7 @@ Todo push na `main` atualiza o site sozinho (em Settings → Git, a Production B
 
 | O quê | Onde |
 |---|---|
-| Todos os textos (história, meses, photocards, números, letra, adesivos, quiz, vales, playlist, carta, créditos) | `js/content.js` |
+| Todos os textos (história, meses, photocards, números, letra, adesivos, quiz, cabine, vales, playlist, carta, créditos) | `js/content.js` |
 | Senha, data de início, trava até o Natal, música | `CONFIG`, no topo de `js/content.js` |
 | Fotos | `assets/img/` (WebP, até 1080px) |
 | Vídeos | `assets/video/` (MP4 + uma capa `.webp` com o mesmo nome) |
@@ -51,6 +51,16 @@ Pra converter um áudio do zap (`.opus`) com ffmpeg:
 ffmpeg -i audio.opus -af loudnorm=I=-16 -c:a libmp3lame -b:a 128k assets/audio/carta.mp3
 ```
 
+### Cabine de fotos (faixa 09)
+`cabine` em `js/content.js`. Cada tira tem 4 fotos de `assets/img/` e uma legenda, e elas saem na ordem da lista. Pra tirar uma foto do ar, é só trocar o nome do arquivo.
+
+### Cápsula do tempo
+`capsula.texto` em `js/content.js`, um parágrafo por item:
+```js
+texto: ["Oi mor, se vc tá lendo isso já faz 2 anos", "Te amo"]
+```
+Enquanto tiver vazio (`[]`), ela não aparece. Com texto, vira um envelope lacrado embaixo da contagem, que só abre na data de `contagem.alvo`. O recado fica escrito no código, então quem abrir o arquivo consegue ler antes.
+
 ### Mapa (linha 22 · lolô)
 `mapa` em `js/content.js`, dentro da faixa 03, depois do photobook. Cada estação tem `nome`, `quando`, `texto` e, se quiser, `foto`. `baldeacao: true` desenha o anel dourado (lugar que a gnt foi mais de uma vez). A linha vai se desenhando e o trem anda conforme ela desce a página.
 
@@ -69,6 +79,7 @@ Cada mês do photobook (`meses`) tem uma lista `midias`. Pra colocar foto, salva
 midias: [{ foto: "natal-1.webp", leg: "nosso primeiro natal" }]
 ```
 Vídeo: `{ video: "nome-sem-extensao" }` (precisa do `.mp4` e do `.webp` em `assets/video/`).
+`perdidas: [["icone", "legenda"]]` faz polaroids vazias (a página de nov a jan usa).
 Mês sem foto mostra o ícone desenhado e um recadinho. Pra trocar o recado, adiciona `vazio: "seu texto"` no mês.
 Cada página mostra até 6 fotos/vídeos e o layout se ajusta sozinho à quantidade.
 
@@ -85,7 +96,7 @@ Extras opcionais em `js/content.js`:
 Em `js/content.js`, muda `travarAteONatal: false` para `true`. Aí aparece uma contagem regressiva até 24/12 à meia-noite.
 
 ### Testar de novo do zero
-O site lembra a senha, os photocards, os adesivos, os vales e os pre-saves (no navegador dela). Pra zerar, abre numa aba anônima.
+O site lembra a senha, os photocards, os adesivos, as tiras da cabine, os vales e os pre-saves (no navegador dela). Pra zerar, abre numa aba anônima.
 
 ## Aviso
 A senha só impede que alguém abra o site sem querer. Quem souber o endereço exato de uma foto consegue abrir ela.

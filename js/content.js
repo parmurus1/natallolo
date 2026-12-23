@@ -35,7 +35,7 @@ window.ALBUM = {
   titulo: "ano um",
   versao: "ver. natal",
   catalogo: "LM-2211",
-  contem: "12 faixas · 18 photocards aleatórios · 1 lucky draw · 1 carta escrita à mão (tentei)",
+  contem: "13 faixas · 18 photocards aleatórios · 1 lucky draw · 1 carta escrita à mão (tentei)",
 
   /* ---------------- LACRE (senha) ---------------- */
   lacre: {
@@ -59,6 +59,7 @@ window.ALBUM = {
     { id: "t06", titulo: "coisas que eu amo em você", feat: "", dur: "∞" },
     { id: "t07", titulo: "deco stickers", feat: "", dur: "2:24" },
     { id: "t08", titulo: "teste de fã (nível hard)", feat: "", dur: "1:10" },
+    { id: "t09", titulo: "cabine de fotos", feat: "", dur: "0:04" },
     { id: "t10", titulo: "lucky draw", feat: "", dur: "0:08" },
     { id: "t11", titulo: "globo de neve", feat: "", dur: "0:25" },
     { id: "t12", titulo: "no repeat", feat: "feat. sua playlist", dur: "5:05" },
@@ -136,14 +137,10 @@ window.ALBUM = {
   /* ---------------- 03 · 22.11 (o ano) ---------------- */
   // midias: { foto: "arquivo.webp" } ou { video: "nome-sem-extensao" }
   meses: [
-    { mes: "nov", ano: "2025", titulo: "o começo", icone: "coracao",
-      texto: "22/11, o dia q a gnt conta. As fotos dessa época morreram junto com meu celular antigo, mas tá tudo guardado aqui na cabeça",
-      midias: [] },
-    { mes: "dez", ano: "2025", titulo: "natal separado", icone: "carta",
-      texto: "Primeiro natal e primeiro ano novo, cada um na sua casa. Teve troca de carta e a minha tinha 2 páginas, vc sabe q eu escrevo muito",
-      midias: [] },
-    { mes: "jan", ano: "2026", titulo: "rip celular", icone: "celular",
-      texto: "Troquei de celular e perdi TODAS as fotos. Primeira mensagem no zap novo: \"se puder mandar uma foto nossa aí pra eu botar de papel de parede\". E às 22:56 desse dia ficou salvo o primeiro te amo",
+    { mes: "nov–jan", ano: "25/26", titulo: "as fotos q morreram", icone: "celular",
+      texto: "22/11 é o dia q a gnt conta. Depois teve o primeiro natal e o primeiro ano novo, cada um na sua casa, e a carta q eu te dei tinha 2 páginas. Aí em janeiro eu troquei de celular e perdi TODAS as fotos. Mas às 22:56 desse dia ficou salvo o primeiro te amo",
+      // polaroids vazias: [ícone, legenda]
+      perdidas: [["celular", "rip celular"], ["coracao", "22/11"], ["carta", "natal separado"]],
       midias: [] },
     { mes: "fev", ano: "2026", titulo: "casa do seu vô, parte 1", icone: "casa",
       texto: "Primeira viagem juntos. Resultado: a gnt imitando bicho e dançando na frente do espelho KKKKK",
@@ -184,15 +181,15 @@ window.ALBUM = {
     nome: "lolô",
     sentido: "sentido: 2027",
     estacoes: [
-      { nome: "senac", quando: "out/2025", foto: "senac-1.webp", texto: "Onde tudo começou. Fila da cantina, vc virando pra trás e rindo da minha cara" },
-      { nome: "casa dela", quando: "nov/2025", foto: "camera-espelho.webp", texto: "Primeiro date. Depois ainda teve a trend, o corte de cabelo e mil fotos no espelho" },
+      { nome: "senac", quando: "out/2025", foto: "dormindo-2.webp", texto: "Onde tudo começou. Fila da cantina, vc virando pra trás e rindo da minha cara. E eu dormindo na biblioteca" },
+      { nome: "casa dela", quando: "nov/2025", foto: "banheiro-2.webp", texto: "Primeiro date. Depois ainda teve a trend, o corte de cabelo e mil fotos no espelho" },
       { nome: "cinema", quando: "primeiro cinema", foto: "espelho-oculos.webp", texto: "O Drama, com a galera toda. Romântico n foi, mas foi o primeiro" },
-      { nome: "casa do seu vô", quando: "fev e out/2026", foto: "piscina-1.webp", texto: "A gente imitando bicho, piscina e o karaokê de milhões", baldeacao: true },
+      { nome: "casa do seu vô", quando: "fev e out/2026", foto: "piscina-4.webp", texto: "A gente imitando bicho, piscina e o karaokê de milhões", baldeacao: true },
       { nome: "museu da imigração japonesa", quando: "abr/2026", foto: "museu-japones.webp", texto: "Primeiro date arrumadinho. Virei samurai e fiz amizade com uma capivara" },
       { nome: "chácara", quando: "jun/2026", foto: "junina-beijo.webp", texto: "Festa junina, os dois de jaqueta de couro" },
       { nome: "pinacoteca e jardim da luz", quando: "jun/2026", foto: "pinacoteca-quadro.webp", texto: "Eu fingindo q entendo de arte e vc tirando foto de tudo" },
       { nome: "terminal santo amaro", quando: "todo dia", texto: "Nosso ponto de encontro. A palavra terminal apareceu 44 vezes no zap", baldeacao: true },
-      { nome: "shopping morumbi", quando: "out e nov/2026", foto: "outback-1.webp", texto: "Blusinha de bolinha, outback de um ano e o papai noel q vc reprovou" }
+      { nome: "shopping morumbi", quando: "out e nov/2026", foto: "noel-1.webp", texto: "A blusinha de bolinha e o papai noel q vc reprovou. O outback de um ano foi no market place" }
     ]
   },
 
@@ -324,6 +321,22 @@ window.ALBUM = {
     { p: "onde a gente comemorou um ano?", o: ["outback", "bk", "japonês", "pizzaria"], c: 0, r: "Outback" }
   ],
 
+  /* ---------------- 09 · cabine de fotos ---------------- */
+  // cada tira tem 4 fotos (assets/img) e uma legenda. elas saem nessa ordem
+  cabine: [
+    { fotos: ["onibus-8.webp", "onibus-3.webp", "onibus-6.webp", "onibus-7.webp"], leg: "Esperando seu ônibus, sexta antes da eleição" },
+    { fotos: ["bolinhas-7.webp", "bolinhas-8.webp", "bolinhas-6.webp", "bolinhas-5.webp"], leg: "22/11, indo pro outback" },
+    { fotos: ["senac-1.webp", "senac-2.webp", "senac-3.webp", "senac-4.webp"], leg: "Senac, num dia mt frio" },
+    { fotos: ["quarto-5.webp", "quarto-4.webp", "quarto-3.webp", "quarto-6.webp"], leg: "Na sua casa. Eu ataquei KKKK" },
+    { fotos: ["stones-3.webp", "stones-1.webp", "stones-4.webp", "stones-2.webp"], leg: "Começou bonitinho e foi piorando KKKKK" },
+    { fotos: ["piscina-1.webp", "piscina-3.webp", "piscina-2.webp", "piscina-5.webp"], leg: "Casa do seu vô, out/26" },
+    { fotos: ["oculos-2.webp", "oculos-3.webp", "oculos-1.webp", "oculos-4.webp"], leg: "Os dois de óculos fazendo pose" },
+    { fotos: ["manhattan-1.webp", "manhattan-2.webp", "manhattan-3.webp", "manhattan-4.webp"], leg: "Na sua casa, um grudado no outro" },
+    { fotos: ["chuva-2.webp", "chuva-3.webp", "festa-3.webp", "festa-2.webp"], leg: "Niver do seu vô, com a minha mãe" },
+    { fotos: ["renda-2.webp", "renda-1.webp", "banheiro-1.webp", "quarto-2.webp"], leg: "Mais umas na sua casa" },
+    { fotos: ["extra-1.webp", "extra-3.webp", "deitados-1.webp", "extra-2.webp"], leg: "As q n cabiam em nenhuma tira" }
+  ],
+
   /* ---------------- 10 · lucky draw (vales) ---------------- */
   vales: [
     { t: "um abraço de 10 minutos", d: "Sem soltar, nem pra pegar o celular" },
@@ -395,6 +408,16 @@ window.ALBUM = {
     antes: "faltam",
     depois: "pros nossos 2 anos",
     chegou: "hoje faz 2 anos"
+  },
+
+  /* ---------------- cápsula do tempo (embaixo da contagem) ---------------- */
+  // escreve o recado em "texto", um parágrafo por linha. enquanto tiver vazio, a cápsula não aparece
+  // ela fica fechada até a data de contagem.alvo
+  capsula: {
+    texto: [],
+    titulo: "cápsula do tempo",
+    fechada: "Tem um recado meu aqui dentro, só abre qnd a contagem zerar",
+    aberta: "Já pode abrir"
   },
 
   /* ---------------- créditos ---------------- */

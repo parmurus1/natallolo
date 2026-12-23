@@ -434,7 +434,15 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 }
 .faixa__intro { max-width: 36rem; margin: 0 0 2.5rem; font-size: 1.1rem; font-weight: 500; }
 .faixa > .faixa__intro { margin-left: auto; margin-right: auto; }
-@media (min-width: 900px) { .faixa > .faixa__intro { margin-left: auto; } }
+/* a máscara dos títulos precisa de espaço pro g e pro y */
+.faixa__nome .tl-mask { padding-bottom: .2em; margin-bottom: -.2em; }
+/* no pc o texto começa na mesma linha do nome da faixa, não do número */
+@media (min-width: 900px) {
+  .faixa > .faixa__intro, .faixa > .t02, .faixa > .historia { --recuo: 3.5rem; margin-left: calc(max(0px, (100% - var(--largura)) / 2) + var(--recuo)); }
+  .faixa > .historia { max-width: calc(var(--largura) - 3.5rem); }
+  .historia > .frase { max-width: 46rem; }
+  .historia > .chat-palco, .historia > .pin-spacer { left: -1.75rem; }
+}
 
 .faixa--gelo { background: var(--gelo); color: var(--tinta); }
 .faixa--cereja { background: var(--cereja); color: var(--branco); }
@@ -691,6 +699,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 .pagina::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 18px; background: linear-gradient(90deg, rgba(0,0,0,.12), transparent); pointer-events: none; }
 .pagina__mes { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .pagina__mes b { font-weight: 900; font-stretch: 125%; font-size: clamp(2.8rem, 13vw, 5.2rem); line-height: .8; letter-spacing: -.05em; color: var(--cereja); }
+.pagina__mes b.longo { font-size: clamp(2.2rem, 10.5vw, 3.1rem); white-space: nowrap; }
 .pagina__mes span { white-space: nowrap; font-weight: 800; font-stretch: 112%; font-variant-numeric: tabular-nums; color: var(--tinta-2); }
 .pagina__titulo { margin: .8rem 0 .4rem; font-weight: 800; font-stretch: 110%; font-size: clamp(1.2rem, 4.4vw, 1.65rem); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
 .pagina__texto { font-size: clamp(.86rem, 3.5vw, .98rem); line-height: 1.42; color: #23263a; }
@@ -746,6 +755,11 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 }
 .pagina__icone { width: clamp(4.5rem, 30%, 7.5rem); stroke: var(--cereja); fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .pagina__vazio { font-family: var(--mao); font-size: 1.35rem; line-height: 1.05; color: var(--tinta-2); max-width: 18ch; }
+/* fotos perdidas: polaroid sem foto */
+.pagina__perdida { min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: .3rem .3rem 0; border-radius: 3px; background: var(--branco); box-shadow: 0 1px 2px rgba(10,0,4,.16), 0 10px 22px -12px rgba(10,0,4,.5); rotate: var(--r, 0deg); scale: .965; }
+.pagina__perdida .pagina__img { display: grid; place-items: center; background: linear-gradient(160deg, #cfd4de, #e6e9ef 45%, #c4cad6); }
+.pagina__perdida .pagina__icone { width: min(46%, 5.5rem); stroke-width: 1.8; }
+.pagina__perdida .leg { padding: .2rem .1rem .3rem; font-family: var(--mao); font-size: 1.2rem; line-height: 1; color: var(--tinta-2); }
 .pagina__rodape { display: flex; justify-content: space-between; align-items: end; font-size: .78rem; font-weight: 600; color: var(--tinta-2); font-variant-numeric: tabular-nums; padding-top: .7rem; }
 .pagina--capa { background: var(--branco); }
 .pagina--fim { background: var(--cobalto); color: var(--branco); }
@@ -1147,6 +1161,65 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 .quiz__fim p { font-family: var(--mao); font-size: 1.7rem; line-height: 1.05; margin-bottom: 1.4rem; }
 
 /* ==========================================================================
+   09 · CABINE DE FOTOS
+   ========================================================================== */
+.cabine { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0 clamp(2rem, 6vw, 6rem); }
+.cabine__maquina { position: relative; z-index: 2; width: min(100%, 27rem); padding: .8rem .8rem 1.1rem; border-radius: 20px 20px 10px 10px; background: linear-gradient(180deg, var(--cereja-claro), var(--cereja) 55%, var(--cereja-escuro)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 40px 60px -40px rgba(163,0,26,.9); }
+.cabine__letreiro { margin-bottom: .8rem; padding: .35rem 0 .5rem; border-radius: 12px; background: #fff8ea; color: var(--cereja); text-align: center; font-weight: 900; font-stretch: 125%; font-size: clamp(2.2rem, 11vw, 3.2rem); line-height: .95; letter-spacing: -.045em; box-shadow: 0 0 40px rgba(255, 236, 200, .28), inset 0 0 18px rgba(240, 199, 94, .35); }
+.cabine__corpo { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: .8rem; }
+.cabine__vao { position: relative; aspect-ratio: .6; overflow: hidden; border-radius: 10px; background: linear-gradient(180deg, #2b2f45 0%, #191c2d 78%, #0b0c14 78%); box-shadow: inset 0 10px 24px rgba(0,0,0,.6); }
+.cabine__varao { position: absolute; left: 0; right: 0; top: 0; height: 7px; background: var(--cromo); }
+.cabine__cortina {
+  position: absolute; left: 0; top: 3px; width: 100%; height: 72%;
+  transform: scaleX(.34); transform-origin: left;
+  background: repeating-linear-gradient(90deg, #14268f 0, #2b48f2 6%, #1f3ae0 9%, #101f7e 12.5%);
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 8px 14px -6px rgba(0,0,0,.6);
+}
+.cabine__luz { position: absolute; inset: 0; opacity: 0; background: radial-gradient(90% 60% at 50% 74%, #fff 0%, rgba(255,250,235,.85) 40%, transparent 85%); }
+.cabine__banco { position: absolute; left: 30%; bottom: 5%; width: 56%; fill: none; stroke: #8d94a8; stroke-width: 6; stroke-linecap: round; }
+.cabine__banco path:first-child { stroke: var(--cereja-claro); stroke-width: 15; }
+.cabine__pernas { position: absolute; left: 8%; bottom: 2%; width: 84%; visibility: hidden; fill: none; stroke-linecap: round; stroke-width: 20; }
+.cabine__pernas .ela { stroke: #7f9cc9; }
+.cabine__pernas .ele { stroke: #34373f; }
+.cabine__pernas .tenis { stroke: #fff; stroke-width: 14; }
+.cabine__painel { min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: .7rem; }
+.cabine__amostra { width: 62%; flex: 1 1 0; height: 0; min-height: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; background: #fff; border-radius: 3px; rotate: 2deg; box-shadow: 0 6px 12px -6px rgba(0,0,0,.6); }
+.cabine__amostra span { min-height: 0; overflow: hidden; }
+.cabine__visor { display: flex; gap: .45rem; padding: .5rem .6rem; border-radius: 999px; background: rgba(0,0,0,.35); }
+.cabine__visor i { width: .6rem; height: .6rem; border-radius: 50%; background: rgba(255,255,255,.2); }
+.cabine__visor i.acesa { background: var(--ouro); box-shadow: 0 0 10px var(--ouro); }
+.cabine__botao { width: 100%; min-height: 3.4rem; padding: .5rem .4rem; border: 0; border-radius: 14px; background: #fff; color: var(--cereja); font: inherit; font-weight: 800; font-stretch: 110%; line-height: 1.05; cursor: pointer; box-shadow: 0 5px 0 #c9ced8, 0 12px 18px -8px rgba(0,0,0,.6); transition: transform .12s, box-shadow .12s; }
+.cabine__botao:active, .ligada .cabine__botao { transform: translateY(4px); box-shadow: 0 1px 0 #c9ced8, 0 6px 10px -6px rgba(0,0,0,.6); }
+.ligada .cabine__botao { opacity: .65; cursor: default; }
+.cabine__saida { width: min(100%, 24rem); padding-left: 1rem; display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 1.2rem; align-items: center; }
+.cabine__boca { grid-column: 1; position: relative; z-index: 1; height: 14px; margin: 0 -.5rem; border-radius: 4px; background: linear-gradient(180deg, #dfe3ea 0 45%, #08090f 45% 75%, #aab1bf 75%); }
+.cabine__tira { grid-column: 1; height: 34.4rem; padding: 0 .4rem; overflow: hidden; }
+.cabine__vazia { height: calc(100% - 1rem); margin-top: 1rem; display: grid; place-items: center; padding: 1rem; border: 2px dashed rgba(255,255,255,.25); border-radius: 4px; text-align: center; font-family: var(--mao); font-size: 1.45rem; line-height: 1.05; color: rgba(255,255,255,.75); }
+.cabine__lado { grid-column: 2; display: grid; justify-items: start; gap: .8rem; }
+.cabine__leg { font-family: var(--mao); font-size: clamp(1.6rem, 6.5vw, 2.1rem); line-height: 1.02; }
+.tira { display: grid; gap: .4rem; padding: .5rem .5rem .3rem; background: #fdfdfb; border-radius: 3px; }
+.tira > button, .tira > span { display: block; width: 100%; aspect-ratio: 1 / .82; padding: 0; border: 0; overflow: hidden; background: var(--gelo-2); cursor: zoom-in; }
+.tira img, .cabine__amostra img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
+.tira small { text-align: center; font-size: .72rem; font-weight: 800; font-stretch: 116%; line-height: 1.5; color: var(--cereja); }
+.cabine__varal { width: 100%; min-width: 0; margin-top: 1.6rem; }
+.cabine__conta { text-align: center; font-weight: 650; }
+.cabine__fio { position: relative; list-style: none; margin: .8rem calc(var(--pad) * -1) 0; padding: .9rem var(--pad) 1.2rem; min-height: 15.5rem; display: flex; gap: 1rem; overflow-x: auto; scrollbar-width: none; background: linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,.5)) 0 .9rem / 100% 2px no-repeat; }
+.cabine__fio::-webkit-scrollbar { display: none; }
+.cabine__fio li { flex: none; position: relative; rotate: var(--r); transform-origin: 50% 0; }
+.cabine__fio li:first-child { margin-left: auto; }
+.cabine__fio li:last-child { margin-right: auto; }
+.cabine__fio li::before { content: ""; position: absolute; z-index: 1; left: 50%; top: -8px; width: 8px; height: 22px; margin-left: -4px; border-radius: 2px; background: var(--ouro); }
+.tira--mini { width: 4.4rem; gap: 3px; padding: 4px 4px 10px; border: 0; cursor: pointer; }
+.tira--mini > span { cursor: pointer; }
+@media (min-width: 900px) {
+  .cabine { grid-template-columns: 27rem 24rem; justify-content: center; align-items: center; }
+  .cabine__saida { align-self: start; }
+  .cabine__maquina { align-self: center; }
+  .cabine__varal { grid-column: 1 / -1; }
+}
+
+/* ==========================================================================
    10 · LUCKY DRAW
    ========================================================================== */
 .sorteio { display: grid; justify-items: center; gap: 1.4rem; }
@@ -1313,6 +1386,16 @@ a.playlist__linha { text-decoration: none; color: inherit; }
 .contagem__nums div { display: grid; gap: .3rem; padding: clamp(.7rem, 3vw, 1.1rem) .3rem; border-radius: 16px; background: rgba(0,0,0,.22); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
 .contagem__nums b { font-weight: 900; font-stretch: 118%; font-size: clamp(1.9rem, 9vw, 3.4rem); line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .contagem__nums span { font-size: .78rem; font-weight: 700; opacity: .7; }
+
+/* cápsula do tempo */
+.capsula { position: relative; margin: -2rem auto 6rem; display: grid; justify-items: center; gap: 1.2rem; }
+.capsula p { max-width: 24ch; text-align: center; font-family: var(--mao); font-size: clamp(1.6rem, 5.5vw, 2rem); line-height: 1.05; }
+.envelope { position: relative; width: min(74vw, 17rem); aspect-ratio: 1.5; padding: 0; border: 0; border-radius: 8px; cursor: pointer; background: linear-gradient(180deg, #fbf4e4, #eadfc6); box-shadow: 0 30px 40px -28px rgba(0,0,0,.8); overflow: hidden; }
+.envelope__aba { position: absolute; inset: 0; filter: drop-shadow(0 3px 3px rgba(80,50,10,.35)); }
+.envelope__aba::before { content: ""; position: absolute; inset: 0 0 38%; background: linear-gradient(180deg, #fffaf0, #f1e6cf); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.envelope__selo { position: absolute; left: 50%; top: 58%; width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; display: grid; place-items: center; border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%; background: radial-gradient(circle at 35% 30%, var(--cereja-claro), var(--cereja) 60%, var(--cereja-escuro)); color: #ffd9de; font-weight: 850; font-stretch: 110%; font-size: .95rem; font-variant-numeric: tabular-nums; box-shadow: 0 3px 6px rgba(60,0,8,.5); }
+.envelope__selo svg { width: 1.7rem; }
+.folha .capsula__carta p { font-family: var(--mao); font-size: 1.6rem; line-height: 1.15; }
 
 /* áudio do zap no fim da carta */
 .audiozap { width: min(100%, 26rem); margin: 2.5rem auto 0; }

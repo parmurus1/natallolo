@@ -42,6 +42,7 @@
     arvore: '<path d="M32 6 18 26h7L14 42h9L10 54h44L41 42h9L39 26h7Z"/><path d="M32 54v6"/>'
   };
   const icone = (nome, cls) => `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${ICONES[nome] || ICONES.estrela}</svg>`;
+  const SVG_CORACAO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 14.5 3 8.4a4.6 4.6 0 0 1 9-1.5 4.6 4.6 0 0 1 9 1.5C21 14.5 12 20 12 20Z" fill="currentColor"/></svg>';
   const SVG_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
   const SVG_SETA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -473,7 +474,7 @@
     $("#faixas").innerHTML = A.faixas.map(faixaLi).join("");
     $("#faixas-gaveta").innerHTML = A.faixas.map(faixaLi).join("");
     $("#tracklist-ficha").innerHTML = `${esc(A.catalogo)} · made with love in são paulo<br>${A.faixas.length} faixas · ${A.photocards.length} photocards · 1 lucky draw`;
-    $("#pc-intro").textContent = `${A.photocards.length} photocards aleatórios. puxa um, vira ele, coleciona todos. tem um raro.`;
+    $("#pc-intro").textContent = `${A.photocards.length} photocards aleatórios. Puxa um, vira e tenta pegar todos, tem um raro`;
     barras($("#codigo-barras"), A.catalogo);
     barras($("#codigo-barras-2"), A.catalogo + "fim");
   }
@@ -516,21 +517,22 @@
       (m.leg ? `<span class="leg">${esc(m.leg)}</span>` : "") + `</button>`;
   }
   const vaga = (ic, txt) => `<div class="pagina__vaga">${icone(ic, "pagina__icone")}<p class="pagina__vazio">${esc(txt)}</p></div>`;
+  const perdida = ([ic, leg], j) => `<div class="pagina__perdida" style="--r:${GIROS[(j + 1) % 6]}deg"><span class="pagina__img">${icone(ic, "pagina__icone")}</span><span class="leg">${esc(leg)}</span></div>`;
   function photobook() {
     const M = A.meses;
-    const vazio = (m, i) => m.vazio || (i < 3 ? "As fotos morreram junto com meu celular antigo" : m.mes === "dez" ? "A foto de natal entra aqui" : "Essa foto tá no seu celular, me manda q eu coloco aqui");
+    const vazio = m => m.vazio || (m.mes === "dez" ? "A foto de natal entra aqui" : "Essa foto tá no seu celular, me manda q eu coloco aqui");
     const total = M.length + 2;
     const rod = n => `<div class="pagina__rodape"><span>p. ${pad(n)}/${pad(total)}</span><span>${esc(A.catalogo)}</span></div>`;
     const capa = A.capaPhotobook || "jaquetas.webp";
     let html =
       `<article class="pagina pagina--capa"><div class="pagina__mes"><b>ano<br>um</b><span>25 → 26</span></div>` +
-      `<h3 class="pagina__titulo">photobook oficial</h3><p class="pagina__texto">14 meses, 1 celular perdido no caminho e muita foto boba esperando ônibus. vai descendo que as páginas passam sozinhas.</p>` +
+      `<h3 class="pagina__titulo">photobook oficial</h3><p class="pagina__texto">14 meses, 1 celular perdido no caminho e mt foto boba esperando ônibus. Vai descendo q as páginas passam sozinhas</p>` +
       `<div class="pagina__fotos" data-n="1">${polaroid({ foto: capa }, 0, -1)}</div>${rod(1)}</article>`;
     html += M.map((m, i) => {
       const md = (m.midias || []).slice(0, 6);
-      return `<article class="pagina"><div class="pagina__mes"><b>${esc(m.mes)}</b><span>${esc(m.ano)}</span></div>` +
+      return `<article class="pagina"><div class="pagina__mes"><b${m.mes.length > 4 ? ' class="longo"' : ""}>${esc(m.mes)}</b><span>${esc(m.ano)}</span></div>` +
         `<h3 class="pagina__titulo">${esc(m.titulo)}</h3><p class="pagina__texto">${esc(m.texto)}</p>` +
-        `<div class="pagina__fotos" data-n="${md.length || 1}">${md.length ? md.map((x, j) => polaroid(x, j, i)).join("") : vaga(m.icone, vazio(m, i))}</div>` +
+        `<div class="pagina__fotos" data-n="${md.length || (m.perdidas || []).length || 1}">${md.length ? md.map((x, j) => polaroid(x, j, i)).join("") : m.perdidas ? m.perdidas.map(perdida).join("") : vaga(m.icone, vazio(m))}</div>` +
         rod(i + 2) + `</article>`;
     }).join("");
     html += `<article class="pagina pagina--fim"><div class="pagina__mes"><b>2027</b><span>lado B</span></div>` +
@@ -686,7 +688,7 @@
     const bolha = (quem, txt, extra = "") => `<p class="zb zb--${quem}"><span>${esc(txt)}</span>${extra}</p>`;
     switch (s.vis) {
       case "zap":
-        return `<div class="st__deco st__deco--chat">${s.bolhas.map(([q, t]) => bolha(q, t, `<small>${q === "eu" ? "18:4" + (t.length % 10) + SVG_CHECK : "18:41"}</small>`)).join("")}</div>`;
+        return `<div class="st__deco st__deco--chat">${s.bolhas.map(([q, t]) => bolha(q, t, q === "eu" ? `<small>${SVG_CHECK}</small>` : "")).join("")}</div>`;
       case "pontos": {
         const n = Math.round(s.conta / 100);
         return `<div class="st__deco st__deco--pontos"><div class="pontos">${"<i></i>".repeat(n)}</div><p class="st__legenda">${esc(s.legenda || "")}</p></div>`;
@@ -976,6 +978,102 @@
     pergunta();
   }
 
+  /* 09 · cabine de fotos */
+  function cabine() {
+    const T = A.cabine || [], n = T.length;
+    if (!n) { $("#t09").hidden = true; return; }
+    const maq = $("#cabine-maquina"), botao = $("#cabine-botao"), saida = $("#cabine-tira"), leg = $("#cabine-leg"), fio = $("#cabine-fio"), conta = $("#cabine-conta"), todas = $("#cabine-todas"), luzes = $$("#cabine-visor i");
+    let tenho = guarda.get("cabine", []).filter(i => i < n), ocupada = false;
+    const quadros = (t, tag) => t.fotos.map((f, j) => tag === "button"
+      ? `<button type="button" data-j="${j}" aria-label="Ver foto ${j + 1} de ${t.fotos.length}"><img src="${IMG + f}" alt=""></button>`
+      : `<span><img src="${IMG + f}" alt="" loading="lazy"></span>`).join("");
+    const pinta = () => {
+      fio.innerHTML = tenho.map((i, k) => `<li style="--r:${GIROS[k % 6]}deg"><button type="button" class="tira tira--mini" data-i="${i}" aria-label="Ver tira: ${esc(T[i].leg)}">${quadros(T[i])}</button></li>`).join("");
+      conta.textContent = !tenho.length ? "As tiras ficam penduradas aqui" : tenho.length === n ? `Todas as ${n} tiras, acabou o papel` : `${tenho.length} de ${n} tiras`;
+      $("span", botao).textContent = tenho.length === n ? "tirar de novo" : tenho.length ? "tirar outra" : "tirar fotos";
+      todas.hidden = tenho.length < 2 || tenho.length === n;
+    };
+    const guardaTira = i => {
+      if (tenho.includes(i)) return;
+      tenho.push(i); guarda.set("cabine", tenho); pinta();
+      const li = fio.lastElementChild;
+      fio.scrollTo({ left: fio.scrollWidth, behavior: reduz ? "auto" : "smooth" });
+      if (!reduz) gsap.from(li, { y: -40, rotation: 25, autoAlpha: 0, duration: 1, ease: "elastic.out(1, .5)" });
+    };
+    function monta(i) {
+      saida.innerHTML = `<div class="tira" data-i="${i}">${quadros(T[i], "button")}<small>${esc(A.nome)}</small></div>`;
+      leg.textContent = "";
+      return $(".tira", saida);
+    }
+    function mostra(i) {
+      const t = monta(i);
+      leg.textContent = T[i].leg;
+      if (!reduz) gsap.from(t, { y: -30, autoAlpha: 0, duration: .5, ease: "power3.out" });
+    }
+    /* a tira sai aos trancos, uma pose de cada vez, e a cor aparece depois */
+    function imprime(i) {
+      const t = monta(i), imgs = $$("img", t);
+      const tl = gsap.timeline();
+      gsap.set(t, { yPercent: -102 });
+      gsap.set(imgs, { filter: "grayscale(1) brightness(1.9) contrast(.55)" });
+      [-76, -51, -26, 0].forEach(y => tl.to(t, { yPercent: y, duration: .34, ease: "power2.out" }, "+=.05"));
+      tl.to(imgs, { filter: "grayscale(0) brightness(1) contrast(1)", duration: 1.1, stagger: .12, ease: "power1.inOut" }, "-=.35")
+        .call(() => { leg.textContent = T[i].leg; if (!reduz) gsap.from(leg, { y: 12, autoAlpha: 0, duration: .5 }); }, null, "-=.7");
+      return tl;
+    }
+    const carrega = i => Promise.race([
+      Promise.all(T[i].fotos.map(f => { const im = new Image(); im.src = IMG + f; return im.decode().catch(() => {}); })),
+      new Promise(ok => setTimeout(ok, 6000))
+    ]);
+    async function tira() {
+      if (ocupada) return;
+      ocupada = true; botao.setAttribute("aria-disabled", "true"); maq.classList.add("ligada");
+      const falta = T.findIndex((_, k) => !tenho.includes(k)), ultima = $(".tira", saida);
+      const i = falta >= 0 ? falta : ultima ? (+ultima.dataset.i + 1) % n : 0;
+      const fotos = carrega(i);
+      if (reduz) { await fotos; mostra(i); }
+      else {
+        const velha = $(".tira, .cabine__vazia", saida);
+        if (velha) gsap.to(velha, { y: 60, autoAlpha: 0, duration: .35, ease: "power2.in" });
+        gsap.to(leg, { autoAlpha: 0, duration: .25, onComplete: () => { leg.textContent = ""; gsap.set(leg, { clearProps: "all" }); } });
+        const tl = gsap.timeline()
+          .fromTo(".cabine__pernas", { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: .4, ease: "power3.out" })
+          .to(".cabine__cortina", { scaleX: 1, duration: .55, ease: "power3.inOut" }, .1);
+        luzes.forEach((l, k) => tl
+          .call(() => l.classList.add("acesa"), null, .85 + k * .5)
+          .fromTo(".cabine__luz", { opacity: 1 }, { opacity: 0, duration: .4, ease: "power2.out" }, .85 + k * .5)
+          .to(".cabine__pernas", { x: k % 2 ? 4 : -4, duration: .18, ease: "power1.inOut" }, .95 + k * .5));
+        await tl; await fotos;
+        gsap.to(".cabine__cortina", { scaleX: .34, duration: .7, ease: "power3.inOut" });
+        gsap.to(".cabine__pernas", { yPercent: 40, autoAlpha: 0, duration: .4, ease: "power2.in" });
+        const alvo = saida.getBoundingClientRect();
+        if (alvo.top + alvo.height * .7 > innerHeight) rolarPara(scrollY + alvo.top + alvo.height / 2 - innerHeight / 2);
+        await imprime(i);
+      }
+      guardaTira(i);
+      if (tenho.length === n && falta >= 0) confete(...centro(saida), 80);
+      luzes.forEach(l => l.classList.remove("acesa"));
+      maq.classList.remove("ligada"); botao.removeAttribute("aria-disabled"); ocupada = false;
+    }
+    $("#cabine-amostra").innerHTML = quadros({ fotos: ["onibus-1.webp", "bolinhas-3.webp", "onibus-4.webp"] });
+    pinta();
+    botao.addEventListener("click", tira);
+    todas.addEventListener("click", () => { if (ocupada) return; T.forEach((_, i) => guardaTira(i)); confete(...centro(todas), 60); });
+    saida.addEventListener("click", e => {
+      const b = e.target.closest("button[data-j]");
+      if (!b) return;
+      const t = T[+b.closest(".tira").dataset.i];
+      visor.abrir(t.fotos.map(f => ({ foto: f, leg: t.leg })), +b.dataset.j, b);
+    });
+    fio.addEventListener("click", e => {
+      const b = e.target.closest(".tira");
+      if (!b || ocupada) return;
+      mostra(+b.dataset.i);
+      const r = saida.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > innerHeight) rolarPara(scrollY + r.top + r.height / 2 - innerHeight / 2);
+    });
+  }
+
   /* 10 · lucky draw */
   function sorteio() {
     const V = A.vales, box = $("#raspadinha"), premio = $("#raspadinha-premio"), cv = $("#raspadinha-tinta"), ctx = cv.getContext("2d"), outro = $("#raspar-outro"), cart = $("#carteira");
@@ -1217,7 +1315,7 @@
       }
     });
     const ar = A.artistas.map(a => a.toLowerCase());
-    $("#artistas").textContent = `e o resto do seu fone: ${ar.slice(0, -1).join(", ")} e ${ar[ar.length - 1]}. eclética igual você.`;
+    $("#artistas").textContent = `E o resto do seu fone: ${ar.slice(0, -1).join(", ")} e ${ar[ar.length - 1]}`;
   }
 
   /* 13 · carta */
@@ -1279,9 +1377,10 @@
     const UN = [["dias", 86400], ["horas", 3600], ["min", 60], ["seg", 1]];
     el.innerHTML = `<p class="contagem__antes">${esc(c.antes)}</p><div class="contagem__nums">${UN.map(([u]) => `<div><b data-u="${u}">00</b><span>${u}</span></div>`).join("")}</div><p class="contagem__depois">${esc(c.depois)}</p>`;
     const bs = $$("b", el);
+    let relogio = 0;
     const tick = () => {
       let falta = Math.max(0, Math.floor((alvo - Date.now()) / 1000));
-      if (!falta) { el.innerHTML = `<p class="contagem__depois">${esc(c.chegou)}</p>`; return false; }
+      if (!falta) { el.innerHTML = `<p class="contagem__depois">${esc(c.chegou)}</p>`; clearInterval(relogio); capsula(); return false; }
       UN.forEach(([, seg], k) => {
         const v = Math.floor(falta / seg); falta -= v * seg;
         const txt = k ? pad(v) : String(v);
@@ -1289,7 +1388,28 @@
       });
       return true;
     };
-    if (tick()) setInterval(tick, 1000);
+    if (tick()) relogio = setInterval(tick, 1000);
+  }
+
+  /* cápsula do tempo: fica lacrada até a contagem zerar */
+  function capsula() {
+    const c = A.capsula, el = $("#capsula"), txt = c ? [].concat(c.texto || []).filter(Boolean) : [];
+    if (!txt.length) return;
+    const alvo = new Date(A.contagem.alvo).getTime(), abre = Date.now() >= alvo;
+    el.hidden = false;
+    el.classList.toggle("capsula--aberta", abre);
+    el.innerHTML = `<button type="button" class="envelope" aria-describedby="capsula-txt" aria-label="${abre ? "Abrir a cápsula do tempo" : "Cápsula do tempo, ainda lacrada"}"><span class="envelope__aba"></span><span class="envelope__selo">${abre ? SVG_CORACAO : "22.11"}</span></button><p id="capsula-txt" aria-live="polite">${esc(abre ? c.aberta : c.fechada)}</p>`;
+    const env = $(".envelope", el), p = $("#capsula-txt");
+    env.addEventListener("click", () => {
+      if (Date.now() < alvo) {
+        const d = Math.floor((alvo - Date.now()) / 864e5);
+        p.textContent = d > 1 ? `Ainda n, faltam ${d} dias KKKK` : d === 1 ? "Ainda n, falta 1 dia" : "Ainda n, falta menos de 1 dia";
+        if (!reduz) gsap.fromTo(env, { rotation: -5 }, { rotation: 0, duration: .8, ease: "elastic.out(1, .25)" });
+        return;
+      }
+      confete(...centro(env), 70);
+      folha.abrir(c.titulo || "", `<div class="capsula__carta">${txt.map(t => `<p>${esc(t)}</p>`).join("")}</div>`, env);
+    });
   }
 
   /* lado B · planos de 2027 */
@@ -1437,8 +1557,8 @@
     $$(".faixa__titulo").forEach(t => {
       const nome = $(".faixa__nome", t);
       SplitText.create(nome, {
-        type: "lines,words,chars", mask: "lines", autoSplit: true,
-        onSplit: s => gsap.from(s.chars, { yPercent: 115, stagger: .016, duration: .9, ease: "expo.out", scrollTrigger: { trigger: t, start: "top 85%", once: true } })
+        type: "lines,words,chars", mask: "lines", linesClass: "tl", autoSplit: true,
+        onSplit: s => gsap.from(s.chars, { yPercent: 145, stagger: .016, duration: .9, ease: "expo.out", scrollTrigger: { trigger: t, start: "top 85%", once: true } })
       });
       gsap.from($(".faixa__n", t), { scale: 0, rotation: -120, duration: .8, ease: "back.out(2)", scrollTrigger: { trigger: t, start: "top 85%", once: true } });
       const extra = $$(".faixa__feat, .selo-title", t);
@@ -1498,12 +1618,11 @@
     $$(".pagina", trilho).forEach(pg => {
       const fotos = $$(".pagina__foto", pg);
       if (fotos.length) gsap.from(fotos, { y: -50, autoAlpha: 0, rotation: () => rand(-14, 14), stagger: .08, duration: .8, ease: "back.out(1.5)", scrollTrigger: { trigger: pg, containerAnimation: mover, start: "left 82%", toggleActions: "play none none reverse" } });
-      const ic = $(".pagina__icone", pg);
-      if (ic) {
+      $$(".pagina__icone", pg).forEach(ic => {
         const tracos = $$("path, circle, rect", ic);
         tracos.forEach(el => { const L = el.getTotalLength ? el.getTotalLength() : 200; gsap.set(el, { strokeDasharray: L, strokeDashoffset: L }); });
         gsap.to(tracos, { strokeDashoffset: 0, duration: 1, stagger: .1, ease: "power2.inOut", scrollTrigger: { trigger: pg, containerAnimation: mover, start: "left 80%", toggleActions: "play none none reverse" } });
-      }
+      });
       gsap.from($(".pagina__mes b", pg), { yPercent: 60, autoAlpha: 0, duration: .7, ease: "expo.out", scrollTrigger: { trigger: pg, containerAnimation: mover, start: "left 85%", toggleActions: "play none none reverse" } });
     });
 
@@ -1537,6 +1656,8 @@
 
     /* 08, 10, 11 */
     gsap.from("#quiz", { y: 60, rotation: -2, autoAlpha: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: "#quiz", start: "top 88%", once: true } });
+    gsap.from("#cabine-maquina", { y: 70, rotation: -2, autoAlpha: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: "#cabine", start: "top 82%", once: true } });
+    gsap.from(".cabine__cortina", { scaleX: 1, duration: 1.2, delay: .5, ease: "power3.inOut", scrollTrigger: { trigger: "#cabine", start: "top 70%", once: true } });
     gsap.from("#raspadinha", { rotation: -6, y: 50, autoAlpha: 0, duration: 1, ease: "back.out(1.5)", scrollTrigger: { trigger: "#raspadinha", start: "top 88%", once: true } });
     gsap.from("#globo-bola, .globo__base", { y: 60, autoAlpha: 0, stagger: .12, duration: 1, ease: "expo.out", scrollTrigger: { trigger: "#globo-bola", start: "top 90%", once: true } });
 
@@ -1593,7 +1714,7 @@
       onToggle: s => { if (s.isActive) setFaixa(`${pad(i + 1)} · ${f.titulo}`); }
     }));
     ScrollTrigger.create({ trigger: "#tracklist", start: "top bottom", end: "bottom 55%", onToggle: s => { if (s.isActive) setFaixa(padrao); } });
-    ScrollTrigger.create({ trigger: "#outro", start: "top 55%", end: "max", onEnter: () => setFaixa("fim do lado A"), onLeaveBack: () => setFaixa(`13 · ${A.faixas[12].titulo}`) });
+    ScrollTrigger.create({ trigger: "#outro", start: "top 55%", end: "max", onEnter: () => setFaixa("fim do lado A"), onLeaveBack: () => setFaixa(`${pad(A.faixas.length)} · ${A.faixas[A.faixas.length - 1].titulo}`) });
     ScrollTrigger.create({ start: 0, end: "max", onUpdate: s => { barra.style.width = s.progress * 100 + "%"; } });
     gsap.to("#player-disco", { rotation: 1800, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: .6 } });
     /* chegou na carta com o som ligado: entra a música da carta */
@@ -1626,12 +1747,14 @@
   letra();
   cartela();
   quiz();
+  cabine();
   sorteio();
   globo();
   playlist();
   carta();
   audioCarta();
   contagem();
+  capsula();
   ladoB();
   outro();
   neve();

@@ -203,9 +203,46 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       <div class="quiz" id="quiz"></div>
     </section>
 
+    <!-- ============ 09 · cabine de fotos ============ -->
+    <section class="faixa faixa--preto" id="t09" aria-labelledby="t09-h">
+      <h2 class="faixa__titulo" id="t09-h"><span class="faixa__n">09</span><span class="faixa__nome">cabine de fotos</span></h2>
+      <p class="faixa__intro">Aperta o botão q sai uma tirinha nossa. São 4 poses em cada uma</p>
+      <div class="cabine" id="cabine">
+        <div class="cabine__maquina" id="cabine-maquina">
+          <p class="cabine__letreiro">fotos</p>
+          <div class="cabine__corpo">
+            <div class="cabine__vao" aria-hidden="true">
+              <span class="cabine__luz"></span>
+              <svg class="cabine__banco" viewBox="0 0 120 90"><path d="M22 14h76"/><path d="M60 14v62M38 82h44"/></svg>
+              <svg class="cabine__pernas" viewBox="0 0 200 110"><g class="ela"><path d="M44 0v78M72 0v78"/><path class="tenis" d="M30 92h22M62 92h22"/></g><g class="ele"><path d="M128 0v78M158 0v78"/><path class="tenis" d="M116 92h22M148 92h22"/></g></svg>
+              <span class="cabine__cortina"></span>
+              <span class="cabine__varao"></span>
+            </div>
+            <div class="cabine__painel">
+              <div class="cabine__amostra" id="cabine-amostra" aria-hidden="true"></div>
+              <p class="cabine__visor" id="cabine-visor" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
+              <button type="button" class="cabine__botao" id="cabine-botao"><span>tirar fotos</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="cabine__saida">
+          <span class="cabine__boca" aria-hidden="true"></span>
+          <div class="cabine__tira" id="cabine-tira"><p class="cabine__vazia">A tira sai aqui</p></div>
+          <div class="cabine__lado">
+            <p class="cabine__leg" id="cabine-leg" aria-live="polite"></p>
+            <button type="button" class="link" id="cabine-todas" hidden>revelar todas</button>
+          </div>
+        </div>
+        <div class="cabine__varal">
+          <p class="cabine__conta" id="cabine-conta"></p>
+          <ul class="cabine__fio" id="cabine-fio" data-lenis-prevent-touch></ul>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ 10 · lucky draw ============ -->
     <section class="faixa faixa--gelo" id="t10" aria-labelledby="t10-h">
-      <h2 class="faixa__titulo" id="t10-h"><span class="faixa__n">09</span><span class="faixa__nome">lucky draw</span></h2>
+      <h2 class="faixa__titulo" id="t10-h"><span class="faixa__n">10</span><span class="faixa__nome">lucky draw</span></h2>
       <p class="faixa__intro">Raspa o cartão pra descobrir seu vale. Todo cartão ganha</p>
       <div class="sorteio">
         <div class="raspadinha" id="raspadinha">
@@ -219,7 +256,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
     <!-- ============ 11 · globo ============ -->
     <section class="faixa faixa--noite" id="t11" aria-labelledby="t11-h">
-      <h2 class="faixa__titulo" id="t11-h"><span class="faixa__n">10</span><span class="faixa__nome">globo de neve</span></h2>
+      <h2 class="faixa__titulo" id="t11-h"><span class="faixa__n">11</span><span class="faixa__nome">globo de neve</span></h2>
       <p class="faixa__intro">Md oficial do álbum. Chacoalha, no celular dá pra balançar ele de verdade</p>
       <div class="globo">
         <div class="globo__bola" id="globo-bola">
@@ -234,7 +271,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
     <!-- ============ 12 · playlist ============ -->
     <section class="faixa faixa--prata" id="t12" aria-labelledby="t12-h">
-      <h2 class="faixa__titulo" id="t12-h"><span class="faixa__n">11</span><span class="faixa__nome">no repeat</span><span class="faixa__feat">feat. sua playlist</span></h2>
+      <h2 class="faixa__titulo" id="t12-h"><span class="faixa__n">12</span><span class="faixa__nome">no repeat</span><span class="faixa__feat">feat. sua playlist</span></h2>
       <div class="vitrola">
         <div class="vitrola__cd"><div class="cd cd--grande" id="cd-playlist"><span class="cd__miolo"></span></div></div>
         <ol class="playlist" id="playlist"></ol>
@@ -244,7 +281,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
     <!-- ============ 13 · thanks to ============ -->
     <section class="faixa faixa--papel" id="t13" aria-labelledby="t13-h">
-      <h2 class="faixa__titulo" id="t13-h"><span class="faixa__n">12</span><span class="faixa__nome">thanks to</span></h2>
+      <h2 class="faixa__titulo" id="t13-h"><span class="faixa__n">13</span><span class="faixa__nome">thanks to</span></h2>
       <article class="carta" id="carta"></article>
     </section>
 
@@ -258,6 +295,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       </div>
       <section class="ladob" id="ladob" aria-labelledby="ladob-h"></section>
       <section class="contagem" id="contagem" aria-label="Contagem regressiva"></section>
+      <section class="capsula" id="capsula" aria-label="Cápsula do tempo" hidden></section>
       <dl class="creditos" id="creditos"></dl>
       <div class="outro__rodape">
         <svg class="codigo-barras codigo-barras--claro" id="codigo-barras-2" viewBox="0 0 200 50" aria-hidden="true"></svg>
