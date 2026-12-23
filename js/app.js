@@ -976,98 +976,6 @@
     pergunta();
   }
 
-  /* 09 · awards */
-  function awards() {
-    const W = A.awards, el = $("#awards"), n = W.length;
-    const SVG_TROFEU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3h3v2a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V6h3V3zm-1 5c0 1 .8 2 2 2V8H6zm12 0h-2v2c1.2 0 2-1 2-2z"/></svg>';
-    let vistos = guarda.get("awards", []).filter(k => k < n), i = 0, girando = false;
-    el.innerHTML =
-      `<ol class="trofeus" id="trofeus">${W.map((a, k) => `<li><button type="button" data-i="${k}" aria-label="${esc(a.cat)}">${SVG_TROFEU}</button></li>`).join("")}</ol>` +
-      `<div class="cerimonia" id="cerimonia" aria-live="polite"></div>`;
-    const palco = $("#cerimonia"), trofeus = $$("#trofeus button", el);
-    const midia = m => m.video ? `<img src="${VID + m.video}.webp" alt="" loading="lazy"><span class="play"><span>${SVG_PLAY}</span></span>`
-      : m.foto ? `<img src="${IMG + m.foto}" alt="" loading="lazy">`
-      : m.img ? `<img src="${FIG + m.img}.webp" alt="" loading="lazy">`
-      : `<span class="ind__grande">${esc(m.nome)}</span>${m.nota ? `<span class="ind__texto">${esc(m.nota)}</span>` : ""}`;
-    function pintaTrofeus() {
-      trofeus.forEach((b, k) => { b.classList.toggle("ganho", vistos.includes(k)); b.classList.toggle("atual", k === i); });
-    }
-    function mostra(k, animar = true) {
-      i = k; girando = false;
-      const a = W[i], ja = vistos.includes(i);
-      palco.className = "cerimonia" + (a.final ? " cerimonia--final" : "");
-      palco.innerHTML =
-        `<p class="cerimonia__n">categoria ${i + 1} de ${n}</p>` +
-        `<h3 class="cerimonia__cat">${esc(a.cat)}</h3>` +
-        `<p class="cerimonia__sub">os indicados são</p>` +
-        `<div class="indicados"><span class="holofote" aria-hidden="true"></span>${a.indicados.map((m, j) =>
-          `<button type="button" class="ind${j === a.vence ? " ind--vence" : ""}${m.foto || m.video || m.img ? "" : " ind--so-texto"}" data-j="${j}"${m.foto || m.video ? "" : ' tabindex="-1"'}>` +
-          `<span class="ind__img">${midia(m)}</span><span class="ind__nome">${esc(m.nome)}</span></button>`).join("")}</div>` +
-        `<div class="cerimonia__fim">` +
-        `<button type="button" class="envelope" id="aw-abrir"><span class="envelope__selo" aria-hidden="true">L&amp;M</span><span>abrir o envelope</span></button>` +
-        `<div class="resultado"><p class="resultado__vai">e o prêmio vai para</p><p class="resultado__nome" tabindex="-1">${esc(a.indicados[a.vence].nome)}</p>` +
-        (a.discurso ? `<blockquote class="resultado__discurso"><p>"${esc(a.discurso)}"</p><cite>discurso de agradecimento</cite></blockquote>` : "") +
-        `<button type="button" class="botao" id="aw-prox">${i < n - 1 ? "próxima categoria" : "ver de novo"}</button></div></div>`;
-      pintaTrofeus();
-      if (animar && !reduz) gsap.from($$(".cerimonia__n, .cerimonia__cat, .cerimonia__sub, .ind, .envelope", palco), { y: 24, autoAlpha: 0, stagger: .07, duration: .6, ease: "power3.out" });
-      if (ja) revelado(false);
-    }
-    function revelado(festa) {
-      const a = W[i], ind = $$(".ind", palco), ganha = ind[a.vence];
-      palco.classList.add("revelado");
-      ind.forEach(c => c.classList.toggle("ind--perde", c !== ganha));
-      if (!vistos.includes(i)) { vistos.push(i); guarda.set("awards", vistos); }
-      pintaTrofeus();
-      if (!festa || reduz) return;
-      gsap.from(ganha, { scale: .7, duration: .7, ease: "back.out(2.4)" });
-      gsap.from($$(".resultado > *", palco), { y: 22, autoAlpha: 0, stagger: .12, duration: .6, delay: .25, ease: "back.out(1.6)" });
-      confete(...centro(ganha), a.final ? 130 : 55);
-      gsap.fromTo(trofeus[i], { scale: 1.8, rotation: -20 }, { scale: 1, rotation: 0, duration: .8, ease: "back.out(2.5)" });
-      $(".resultado__nome", palco).focus({ preventScroll: true });
-    }
-    /* holofote passeia pelos indicados e para no vencedor */
-    function abre() {
-      if (girando) return;
-      const a = W[i], ind = $$(".ind", palco), luz = $(".holofote", palco), caixa = $(".indicados", palco);
-      if (reduz) { revelado(false); return; }
-      girando = true;
-      gsap.to("#aw-abrir", { scale: .8, autoAlpha: 0, duration: .3, ease: "power2.in" });
-      const tempos = [.11, .11, .12, .13, .15, .18, .22, .28, .36, .48, .62];
-      const pulos = [];
-      let k = Math.floor(rand(0, 3));
-      for (let p = 0; p < 8; p++) { pulos.push(k); k = (k + 1) % 3; }
-      while ((pulos[pulos.length - 1] + 1) % 3 !== a.vence) pulos.push((pulos[pulos.length - 1] + 1) % 3);
-      pulos.push(a.vence);
-      const cx = c => c.offsetLeft + c.offsetWidth / 2;
-      const tl = gsap.timeline({ onComplete: () => { girando = false; ind.forEach(c => c.classList.remove("aceso")); revelado(true); } });
-      tl.set(luz, { autoAlpha: 1, xPercent: -50, yPercent: -50, x: cx(ind[pulos[0]]), width: ind[0].offsetWidth * 1.7, height: caixa.offsetHeight * 1.5 });
-      pulos.forEach((q, p) => {
-        tl.to(luz, { x: cx(ind[q]), duration: tempos[Math.min(p, tempos.length - 1)], ease: "power1.inOut" })
-          .add(() => ind.forEach((c, z) => c.classList.toggle("aceso", z === q)));
-      });
-      tl.to(luz, { autoAlpha: 0, duration: .5 }, "+=.3");
-    }
-    el.addEventListener("click", e => {
-      const t = e.target.closest("#trofeus button");
-      if (t) { if (!girando) mostra(+t.dataset.i); return; }
-      if (e.target.closest("#aw-abrir")) { abre(); return; }
-      if (e.target.closest("#aw-prox")) {
-        const prox = i < n - 1 ? i + 1 : 0;
-        if (prox === 0) { vistos = []; guarda.set("awards", vistos); }
-        mostra(prox);
-        /* a categoria nova pode ter outra altura: volta pro topo da cerimônia se ele saiu da tela */
-        if (el.getBoundingClientRect().top < 0) rolarPara(el.getBoundingClientRect().top + scrollY - 24);
-        return;
-      }
-      const c = e.target.closest(".ind");
-      if (c && !girando && palco.classList.contains("revelado")) {
-        const m = W[i].indicados[+c.dataset.j];
-        if (m.foto || m.video) visor.abrir([{ ...m, leg: m.nome }], 0, c);
-      }
-    });
-    mostra(vistos.length && vistos.length < n ? Math.min(Math.max(...vistos) + 1, n - 1) : 0, false);
-  }
-
   /* 10 · lucky draw */
   function sorteio() {
     const V = A.vales, box = $("#raspadinha"), premio = $("#raspadinha-premio"), cv = $("#raspadinha-tinta"), ctx = cv.getContext("2d"), outro = $("#raspar-outro"), cart = $("#carteira");
@@ -1627,10 +1535,8 @@
     /* 07 · cartela */
     gsap.from(".adesivo", { scale: 0, rotation: () => rand(-40, 40), stagger: { each: .025, from: "random" }, duration: .6, ease: "back.out(2.2)", scrollTrigger: { trigger: "#cartela", start: "top 82%", once: true } });
 
-    /* 08, 09, 10, 11 */
+    /* 08, 10, 11 */
     gsap.from("#quiz", { y: 60, rotation: -2, autoAlpha: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: "#quiz", start: "top 88%", once: true } });
-    gsap.from("#trofeus li", { y: -30, autoAlpha: 0, stagger: .06, duration: .7, ease: "back.out(2)", scrollTrigger: { trigger: "#awards", start: "top 85%", once: true } });
-    gsap.from("#cerimonia", { y: 50, autoAlpha: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: "#awards", start: "top 85%", once: true } });
     gsap.from("#raspadinha", { rotation: -6, y: 50, autoAlpha: 0, duration: 1, ease: "back.out(1.5)", scrollTrigger: { trigger: "#raspadinha", start: "top 88%", once: true } });
     gsap.from("#globo-bola, .globo__base", { y: 60, autoAlpha: 0, stagger: .12, duration: 1, ease: "expo.out", scrollTrigger: { trigger: "#globo-bola", start: "top 90%", once: true } });
 
@@ -1720,7 +1626,6 @@
   letra();
   cartela();
   quiz();
-  awards();
   sorteio();
   globo();
   playlist();

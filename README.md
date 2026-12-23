@@ -19,7 +19,7 @@ Todo push na `main` atualiza o site sozinho (em Settings → Git, a Production B
 
 | O quê | Onde |
 |---|---|
-| Todos os textos (história, meses, photocards, números, letra, adesivos, quiz, awards, vales, playlist, carta, créditos) | `js/content.js` |
+| Todos os textos (história, meses, photocards, números, letra, adesivos, quiz, vales, playlist, carta, créditos) | `js/content.js` |
 | Senha, data de início, trava até o Natal, música | `CONFIG`, no topo de `js/content.js` |
 | Fotos | `assets/img/` (WebP, até 1080px) |
 | Vídeos | `assets/video/` (MP4 + uma capa `.webp` com o mesmo nome) |
@@ -76,17 +76,16 @@ Extras opcionais em `js/content.js`:
 - `capaPhotobook: "arquivo.webp"`: foto da capa do photobook (padrão: `jaquetas.webp`).
 - `fimPhotobook: "texto"`: recado da última página (a do lado B de 2027).
 
-### Photocards, adesivos e awards
+### Photocards e adesivos
 - `photocards`: 18 cartas (o fichário tem duas páginas de 9). Cada uma tem `foto`, a frase da frente e o verso escrito à mão.
 - `stickers`: cada adesivo abre uma foto (`foto`) ou um vídeo (`video`) com um texto.
-- `awards`: cada categoria é uma cerimônia com 3 indicados. `vence` diz qual ganha (0, 1 ou 2), `discurso` é o discurso de quem ganhou e `final: true` deixa a categoria com cara de prêmio principal. Indicado: `{ nome, foto: "arquivo.webp" }`, `{ nome, video: "nome" }`, `{ nome, img: "figurinha" }` ou `{ nome, nota: "texto" }`.
 - O botão "ver o making of", no final, toca o vídeo `momentos`.
 
 ### Trancar até o Natal
 Em `js/content.js`, muda `travarAteONatal: false` para `true`. Aí aparece uma contagem regressiva até 24/12 à meia-noite.
 
 ### Testar de novo do zero
-O site lembra a senha, os photocards, os adesivos, os vales, os prêmios abertos e os pre-saves (no navegador dela). Pra zerar, abre numa aba anônima.
+O site lembra a senha, os photocards, os adesivos, os vales e os pre-saves (no navegador dela). Pra zerar, abre numa aba anônima.
 
 ## Aviso
 A senha só impede que alguém abra o site sem querer. Quem souber o endereço exato de uma foto consegue abrir ela.

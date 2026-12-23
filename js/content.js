@@ -35,7 +35,7 @@ window.ALBUM = {
   titulo: "ano um",
   versao: "ver. natal",
   catalogo: "LM-2211",
-  contem: "13 faixas · 18 photocards aleatórios · 1 lucky draw · 1 carta escrita à mão (tentei)",
+  contem: "12 faixas · 18 photocards aleatórios · 1 lucky draw · 1 carta escrita à mão (tentei)",
 
   /* ---------------- LACRE (senha) ---------------- */
   lacre: {
@@ -59,7 +59,6 @@ window.ALBUM = {
     { id: "t06", titulo: "coisas que eu amo em você", feat: "", dur: "∞" },
     { id: "t07", titulo: "deco stickers", feat: "", dur: "2:24" },
     { id: "t08", titulo: "teste de fã (nível hard)", feat: "", dur: "1:10" },
-    { id: "t09", titulo: "lolô awards 2026", feat: "", dur: "2:08" },
     { id: "t10", titulo: "lucky draw", feat: "", dur: "0:08" },
     { id: "t11", titulo: "globo de neve", feat: "", dur: "0:25" },
     { id: "t12", titulo: "no repeat", feat: "feat. sua playlist", dur: "5:05" },
@@ -323,39 +322,6 @@ window.ALBUM = {
     { p: "qual lego você me deu?", o: ["fórmula 1", "star wars", "lírios", "harry potter"], c: 0, r: "Fórmula 1" },
     { p: "complete: \"co-me-ço é...\"", o: ["to-do dia", "a-ma-nhã", "de-pois", "na se-gun-da"], c: 0, r: "CO-ME-ÇO É TO-DO DIA" },
     { p: "onde a gente comemorou um ano?", o: ["outback", "bk", "japonês", "pizzaria"], c: 0, r: "Outback" }
-  ],
-
-  /* ---------------- 09 · lolô awards 2026 ---------------- */
-  // cada categoria tem 3 indicados. vence: qual ganha (0, 1 ou 2)
-  // indicado: { nome, foto: "arquivo.webp" } ou { nome, video: "nome" } ou { nome, img: "figurinha" } ou só { nome }
-  awards: [
-    { cat: "figurinha do ano", vence: 0,
-      indicados: [{ nome: "a criança banguela", img: "crianca" }, { nome: "a my melody com cestinha", img: "melody" }, { nome: "o cachorro de touca", img: "cachorro-touca" }],
-      discurso: "Queria agradecer o Murilo q me mandou em literalmente toda conversa" },
-    { cat: "palavra do ano", vence: 0,
-      indicados: [{ nome: "mano", nota: "394 vezes" }, { nome: "oxi", nota: "65 vezes" }, { nome: "kkkk", nota: "381 mensagens" }],
-      discurso: "Mano" },
-    { cat: "bordão do ano", vence: 0,
-      indicados: [{ nome: "no é no, no é no" }, { nome: "co-me-ço é to-do dia" }, { nome: "ai meu deus, acerola, goiaba..." }],
-      discurso: "No é no" },
-    { cat: "foto mais reprovada", vence: 0,
-      indicados: [{ nome: "papai noel do morumbi", foto: "noel-1.webp" }, { nome: "óculos no espelho", foto: "espelho-oculos.webp" }, { nome: "selfie no elevador", foto: "elevador.webp" }],
-      discurso: "Eu achei ótima, a fotógrafa q n gostou" },
-    { cat: "show do ano", vence: 0,
-      indicados: [{ nome: "o karaokê de milhões", video: "karaoke" }, { nome: "a trend na sua casa", video: "trend" }, { nome: "a gente imitando bicho", video: "imitando-bichos" }],
-      discurso: "Skyfall, slipknot, in the end, numb, bring me to life e join me in death. Obrigado casa do vô" },
-    { cat: "date do ano", vence: 0,
-      indicados: [{ nome: "outback de um ano", foto: "outback-1.webp" }, { nome: "museu japonês", foto: "museu-japones.webp" }, { nome: "pinacoteca", foto: "pinacoteca-quadro.webp" }],
-      discurso: "22/11, hambúrguer do outback e um ano com vc" },
-    { cat: "jogo do ano", vence: 0,
-      indicados: [{ nome: "ordem paranormal", nota: "a sessão de rpg" }, { nome: "resident evil 3", video: "resident-evil" }, { nome: "overcooked 2", video: "jogando" }],
-      discurso: "Se n fosse a dica de rpg vcs nem tinham conversado de novo" },
-    { cat: "presente do ano", vence: 0,
-      indicados: [{ nome: "o lego de f1", video: "lego-f1" }, { nome: "os lírios de lego", foto: "lego-flor.webp" }, { nome: "a rainha do nada", nota: "o livro" }],
-      discurso: "Montado peça por peça" },
-    { cat: "melhor pessoa do mundo", vence: 0, final: true,
-      indicados: [{ nome: "você", foto: "favorita.webp" }, { nome: "você", foto: "bolinhas-1.webp" }, { nome: "você", foto: "quarto-1.webp" }],
-      discurso: "Te amo linda maravilhosa mulher perfeita incrível" }
   ],
 
   /* ---------------- 10 · lucky draw (vales) ---------------- */
