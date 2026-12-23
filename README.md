@@ -54,6 +54,9 @@ ffmpeg -i audio.opus -af loudnorm=I=-16 -c:a libmp3lame -b:a 128k assets/audio/c
 ### Cabine de fotos (faixa 09)
 `cabine` em `js/content.js`. Cada tira tem 4 fotos de `assets/img/` e uma legenda, e elas saem na ordem da lista. Pra tirar uma foto do ar, é só trocar o nome do arquivo.
 
+### Árvore do final
+`arvore.fotos` em `js/content.js`: 15 fotos, da estrela pra base (1, 2, 3, 4 e 5 por fileira). `arvore.estrela` é o q aparece qnd ela toca na estrela.
+
 ### Cápsula do tempo
 `capsula.texto` em `js/content.js`, um parágrafo por item:
 ```js

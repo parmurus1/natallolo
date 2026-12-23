@@ -11,8 +11,9 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Nanum Pen";
-  src: url("../fonts/nanum-pen-script-latin-400-normal.woff2") format("woff2");
+  /* Nanum Pen Script com os acentos do português desenhados (OFL, ver fonts/lolo-mao-LICENSE.txt) */
+  font-family: "Lolo Mao";
+  src: url("../fonts/lolo-mao.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
@@ -38,7 +39,7 @@
   --cromo: linear-gradient(160deg, #f8f9fb 0%, #c3c9d4 28%, #f3f5f8 46%, #9aa3b2 70%, #e7eaf0 100%);
 
   --f: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --mao: "Nanum Pen", "Comic Sans MS", cursive;
+  --mao: "Lolo Mao", "Comic Sans MS", cursive;
 
   --sai: cubic-bezier(.16, 1, .3, 1);
   --mola: cubic-bezier(.22, 1, .36, 1);
@@ -742,6 +743,8 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 .pagina__img img { width: 100%; height: 100%; object-fit: cover; }
 .pagina__foto .leg { flex: none; padding: .15rem .1rem .2rem; font-family: var(--mao); font-size: 1.05rem; line-height: 1.05; text-align: left; color: var(--tinta-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pagina__foto:not(:has(.leg)) { padding-bottom: .9rem; }
+.sem-leg .pagina__foto .leg { display: none; }
+.sem-leg .pagina__foto { padding-bottom: .9rem; }
 .pagina__foto .play { position: absolute; inset: 0; display: grid; place-items: center; }
 .pagina__foto .play span { width: 2.8rem; height: 2.8rem; border-radius: 50%; background: rgba(0,0,0,.55); display: grid; place-items: center; }
 .pagina__foto .play svg { width: 1.05rem; fill: #fff; margin-left: 3px; }
@@ -1375,9 +1378,32 @@ a.playlist__linha { text-decoration: none; color: inherit; }
   overflow: hidden;
 }
 #fogos { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.outro__fim { position: relative; min-height: 100svh; display: grid; place-content: center; justify-items: center; text-align: center; }
-.outro__laco { width: clamp(7rem, 30vw, 11rem); margin-bottom: 1rem; filter: drop-shadow(0 10px 14px rgba(40,0,6,.5)); }
+.outro__fim { position: relative; min-height: 100svh; padding-bottom: 5.5rem; display: grid; place-content: center; justify-items: center; text-align: center; }
+/* árvore com as fotos */
+.arvore { position: relative; width: min(86vw, 46svh, 34rem); aspect-ratio: .82; margin: 1.4rem auto .4rem; }
+.arvore::before { content: ""; position: absolute; inset: -12% -22%; background: radial-gradient(closest-side, rgba(255, 214, 130, .34), transparent); opacity: 0; transition: opacity 1.6s; pointer-events: none; }
+.arvore.acesa::before { opacity: 1; }
+.arvore > svg, .arvore__fotos, .arvore__luzes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.arvore__pinheiro { overflow: visible; filter: drop-shadow(0 22px 22px rgba(40,0,6,.5)); }
+.arvore__pinheiro .copa { fill: var(--pinho); stroke: var(--pinho); stroke-width: 2.4; stroke-linejoin: round; }
+.arvore__pinheiro .tronco { fill: #4a2413; }
+.arvore__foto { position: absolute; width: 18.6%; aspect-ratio: .84; margin: 0; padding: 1.1% 1.1% 3.4%; translate: -50% -50%; rotate: var(--r); border: 0; border-radius: 2px; background: #fff; cursor: zoom-in; box-shadow: 0 5px 10px -3px rgba(0, 25, 14, .7); transition: scale .3s var(--sai); }
+.arvore__foto:hover, .arvore__foto:focus-visible { scale: 1.18; z-index: 2; }
+.arvore__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.arvore__fios { pointer-events: none; overflow: visible; }
+.arvore__fios path { fill: none; stroke: #07301f; stroke-width: 2; }
+.arvore__luzes { pointer-events: none; }
+.arvore__luzes i { position: absolute; width: clamp(8px, 2.7%, 13px); aspect-ratio: 1; margin: -1% 0 0 -1.3%; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(0,0,0,.18), 0 0 10px 1px var(--c); }
+.arvore.acesa .arvore__luzes i { animation: pisca 2.4s var(--d) infinite ease-in-out; }
+@keyframes pisca { 50% { opacity: .35; } }
+.arvore__estrela { position: absolute; left: 50%; top: 1.5%; width: 19%; aspect-ratio: 1; padding: 0; border: 0; translate: -50% -50%; background: none; cursor: pointer; }
+.arvore__estrela svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 14px rgba(255, 215, 110, .9)); }
+.arvore__estrela path { fill: #ffd866; stroke: #ffd866; stroke-width: 5; stroke-linejoin: round; }
+.arvore__fala { position: absolute; left: 63%; top: -3%; width: max-content; max-width: 38%; padding: .5rem .8rem; border-radius: 16px 16px 16px 4px; background: #fff; color: var(--cereja); font-family: var(--mao); font-size: 1.35rem; line-height: 1; text-align: left; }
+.arvore__fala:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .arvore.acesa .arvore__luzes i { animation: none; } }
 .outro__titulo { font-weight: 900; font-stretch: 125%; font-size: clamp(2.6rem, 12.5vw, 6rem); line-height: .9; letter-spacing: -.05em; max-width: min(100%, 10ch); text-wrap: balance; }
+@media (min-width: 900px) { .outro__titulo { max-width: none; font-size: clamp(3.6rem, 6vw, 5.4rem); } }
 .outro__sub { margin-top: 1.2rem; font-family: var(--mao); font-size: clamp(1.6rem, 6vw, 2.2rem); line-height: 1; }
 /* contagem pros 2 anos */
 .contagem { position: relative; width: min(100%, 40rem); margin: 0 auto 6rem; text-align: center; }

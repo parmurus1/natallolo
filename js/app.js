@@ -548,6 +548,16 @@
     });
   }
 
+  /* legenda cortada: tira da miniatura, ela continua na foto aberta */
+  function legendas() {
+    $$(".pagina__fotos").forEach(g => {
+      g.classList.remove("sem-leg");
+      const corta = $$(".pagina__foto .leg", g).some(l => l.scrollWidth > l.clientWidth + 1);
+      g.classList.toggle("sem-leg", corta);
+    });
+  }
+  ScrollTrigger.addEventListener("refreshInit", legendas);
+
   /* 03 · mapa (linha de metrô) */
   function mapa() {
     const M = A.mapa, el = $("#mapa");
@@ -1114,7 +1124,7 @@
       ctx.fillStyle = "rgba(30,34,52,.62)";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.font = `${Math.round(w * .13)}px "Nanum Pen", cursive`;
+      ctx.font = `${Math.round(w * .13)}px "Lolo Mao", cursive`;
       ctx.fillText("raspa aqui", w / 2, h / 2);
       ctx.font = `800 ${Math.round(w * .035)}px "Archivo", sans-serif`;
       ctx.fillText(`LUCKY DRAW · ${A.catalogo}`, w / 2, h * .82);
@@ -1391,6 +1401,65 @@
     if (tick()) relogio = setInterval(tick, 1000);
   }
 
+  /* árvore de natal com as fotos (final) */
+  const ARVORE = { n: [1, 2, 3, 4, 5], y: [17.5, 31.5, 46, 60.5, 75.5], luz: [[26, 15], [40, 25], [54.5, 34], [69, 43], [84.5, 49]] };
+  function arvore() {
+    const c = A.arvore, el = $("#arvore");
+    if (!c || !c.fotos || c.fotos.length < 15) { el.hidden = true; return; }
+    const F = c.fotos.slice(0, 15), r = semente(12);
+    const legenda = f => (A.photocards.find(p => p.foto === f) || {}).verso || "";
+    /* silhueta: cinco camadas de pinheiro */
+    const L = ARVORE.luz, dir = L.map(([y, w], k) => `L${50 + w} ${y}Q${50 + w * .8} ${y + 3.5} ${50 + (k < 4 ? w * .62 : 0)} ${y + 1.5}`).join("");
+    const esq = L.map(([y, w], k) => `${k < 4 ? `L${50 - w * .62} ${y + 1.5}` : ""}Q${50 - w * .8} ${y + 3.5} ${50 - w} ${y}`).reverse().join("L" + 0 + " 0").replace(/L0 0L/g, "L").replace(/L0 0/g, "");
+    let k = 0, fotos = "", luzes = "";
+    const CORES = ["#f0c75e", "#ff8fc8", "#ffffff", "#8ff0c8"];
+    ARVORE.n.forEach((n, linha) => {
+      for (let j = 0; j < n; j++, k++) {
+        const x = 50 + (j - (n - 1) / 2) * 17.6 + (r() - .5) * 1.4, y = ARVORE.y[linha] + (r() - .5) * 1.6;
+        fotos += `<button type="button" class="arvore__foto" data-k="${k}" data-linha="${linha}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--r:${((r() - .5) * 15).toFixed(1)}deg" aria-label="Ver foto${legenda(F[k]) ? ": " + esc(legenda(F[k])) : ""}"><img src="${IMG + F[k]}" alt="" loading="lazy"></button>`;
+      }
+      const [y, w] = L[linha], q = 3 + linha * 2;
+      for (let j = 0; j < q; j++) {
+        const t = (j + .5) / q;
+        luzes += `<i style="left:${(50 - w * .94 + w * 1.88 * t).toFixed(1)}%;top:${(y - 1 + 4 * 4 * t * (1 - t) * .55).toFixed(1)}%;--c:${CORES[(j + linha) % 4]};--d:${(r() * 2.4).toFixed(2)}s"></i>`;
+      }
+    });
+    const fios = L.map(([y, w]) => `<path d="M${50 - w * .97} ${y - 1.4}Q50 ${y + 3.4} ${50 + w * .97} ${y - 1.4}" vector-effect="non-scaling-stroke"/>`).join("");
+    el.innerHTML =
+      `<svg class="arvore__pinheiro" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="tronco" d="M43.5 84h13l1.5 14h-16z"/><path class="copa" d="M50 3${dir}${esq}Z"/></svg>` +
+      `<div class="arvore__fotos">${fotos}</div>` +
+      `<svg class="arvore__fios" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${fios}</svg><div class="arvore__luzes" aria-hidden="true">${luzes}</div>` +
+      `<button type="button" class="arvore__estrela" aria-label="Estrela"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="m32 5 8 17.2 18.6 2.5-13.7 13 3.5 18.8L32 47.300l-16.400 9.200 3.500-18.800-13.700-13L24 22.200Z"/></svg></button><p class="arvore__fala" aria-live="polite"></p>`;
+    el.addEventListener("click", e => {
+      const f = e.target.closest(".arvore__foto");
+      if (f) { visor.abrir(F.map(x => ({ foto: x, leg: legenda(x) })), +f.dataset.k, f); return; }
+      const s = e.target.closest(".arvore__estrela");
+      if (!s) return;
+      const fala = $(".arvore__fala", el);
+      fala.textContent = c.estrela || "";
+      confete(...centro(s), 50);
+      if (reduz) return;
+      gsap.fromTo($("svg", s), { rotation: -72, scale: 1.35 }, { rotation: 0, scale: 1, duration: 1.1, ease: "elastic.out(1, .4)" });
+      gsap.fromTo(fala, { scale: .4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .5, ease: "back.out(2)" });
+    });
+  }
+  /* a árvore se monta: pinheiro, fotos de baixo pra cima, fio, luzes e a estrela por último */
+  function montaArvore() {
+    const el = $("#arvore");
+    if (el.hidden) { ScrollTrigger.create({ trigger: ".outro__fim", start: "top 60%", onEnter: () => fogos.comecar() }); return; }
+    const linhas = [4, 3, 2, 1, 0].flatMap(l => $$(`.arvore__foto[data-linha="${l}"]`, el)), luzes = $$(".arvore__luzes i", el).reverse();
+    if (reduz) { el.classList.add("acesa"); return; }
+    gsap.timeline({ scrollTrigger: { trigger: el, start: "top 62%", once: true } })
+      .from(".arvore__pinheiro", { scaleY: 0, scaleX: .5, transformOrigin: "50% 98%", duration: .9, ease: "back.out(1.3)" })
+      .from(linhas, { y: () => -innerHeight * .7, rotation: () => rand(-70, 70), autoAlpha: 0, duration: .85, stagger: .11, ease: "bounce.out" }, .45)
+      .fromTo(".arvore__fios", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1, ease: "power1.inOut" }, "-=.35")
+      .from(luzes, { scale: 0, duration: .3, stagger: .03, ease: "back.out(3)" }, "<")
+      .from(".arvore__estrela", { y: () => -innerHeight * .5, rotation: -400, scale: 2.4, autoAlpha: 0, duration: 1.1, ease: "power3.in" }, "-=.45")
+      .call(() => { el.classList.add("acesa"); const s = $(".arvore__estrela", el); confete(...centro(s), 60); fogos.comecar(); })
+      .fromTo(".arvore__estrela svg", { scale: 1.6 }, { scale: 1, duration: .9, ease: "elastic.out(1, .4)" })
+      .fromTo(el, { y: 7 }, { y: 0, duration: .7, ease: "elastic.out(1.2, .3)", clearProps: "transform" }, "<");
+  }
+
   /* cápsula do tempo: fica lacrada até a contagem zerar */
   function capsula() {
     const c = A.capsula, el = $("#capsula"), txt = c ? [].concat(c.texto || []).filter(Boolean) : [];
@@ -1523,7 +1592,7 @@
     }
     const roda = () => { if (!raf) raf = requestAnimationFrame(loop); };
     $(".outro__fim").addEventListener("click", e => {
-      if (reduz) return;
+      if (reduz || e.target.closest("button")) return;
       tam();
       const r = cv.getBoundingClientRect();
       estoura(e.clientX - r.left, e.clientY - r.top);
@@ -1671,9 +1740,8 @@
     gsap.to(".carta .w", { opacity: 1, stagger: .02, ease: "none", scrollTrigger: { trigger: ".carta", start: "top 65%", end: "bottom 70%", scrub: .5 } });
 
     /* outro */
-    SplitText.create(".outro__titulo", { type: "words,chars", autoSplit: true, onSplit: s => gsap.from(s.chars, { yPercent: 110, rotation: () => rand(-20, 20), autoAlpha: 0, stagger: .035, duration: .9, ease: "back.out(2)", scrollTrigger: { trigger: ".outro__fim", start: "top 60%", once: true } }) });
-    gsap.from(".outro__laco", { scale: 0, rotation: -40, duration: 1.1, ease: "back.out(2)", scrollTrigger: { trigger: ".outro__fim", start: "top 60%", once: true } });
-    gsap.from(".outro__sub", { y: 20, autoAlpha: 0, duration: .8, delay: .7, scrollTrigger: { trigger: ".outro__fim", start: "top 60%", once: true } });
+    SplitText.create(".outro__titulo", { type: "words,chars", autoSplit: true, onSplit: s => gsap.from(s.chars, { yPercent: 110, rotation: () => rand(-20, 20), autoAlpha: 0, stagger: .035, duration: .9, ease: "back.out(2)", scrollTrigger: { trigger: ".outro__titulo", start: "top 88%", once: true } }) });
+    gsap.from(".outro__sub", { y: 20, autoAlpha: 0, duration: .8, delay: .7, scrollTrigger: { trigger: ".outro__titulo", start: "top 88%", once: true } });
 
     player();
   }
@@ -1692,7 +1760,7 @@
     /* stories, globo: só rodam visíveis */
     ScrollTrigger.create({ trigger: "#stories", start: "top 75%", end: "bottom 25%", onToggle: s => storiesVisivel && storiesVisivel(s.isActive) });
     ScrollTrigger.create({ trigger: "#globo-bola", start: "top 90%", end: "bottom 10%", onToggle: s => globoVisivel && globoVisivel(s.isActive) });
-    ScrollTrigger.create({ trigger: ".outro__fim", start: "top 60%", onEnter: () => fogos.comecar() });
+    montaArvore();
     if (!reduz && $("#cd-ladob")) {
       const giroB = gsap.to("#cd-ladob", { rotation: "+=360", duration: 7, repeat: -1, ease: "none", paused: true });
       ScrollTrigger.create({ trigger: "#ladob", start: "top bottom", end: "bottom top", onToggle: s => s.isActive ? giroB.play() : giroB.pause() });
@@ -1755,6 +1823,7 @@
   audioCarta();
   contagem();
   capsula();
+  arvore();
   ladoB();
   outro();
   neve();

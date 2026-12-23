@@ -427,6 +427,19 @@ window.ALBUM = {
     aberta: "Já pode abrir"
   },
 
+  /* ---------------- árvore do final ---------------- */
+  // 15 fotos, da estrela pra base: 1, 2, 3, 4 e 5 por fileira
+  arvore: {
+    fotos: [
+      "favorita.webp",
+      "noel-1.webp", "chuva-1.webp",
+      "onibus-1.webp", "piscina-1.webp", "bolinhas-3.webp",
+      "senac-1.webp", "bolinhas-1.webp", "dormindo-1.webp", "stones-1.webp",
+      "lego-flor.webp", "museu-japones.webp", "junina-beijo.webp", "pinacoteca-quadro.webp", "capivara.webp"
+    ],
+    estrela: "É melhor q o yoshi msm"
+  },
+
   /* ---------------- créditos ---------------- */
   creditos: [
     ["produção executiva", "murilo"],
