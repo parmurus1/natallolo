@@ -329,7 +329,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
   <div class="gaveta" id="gaveta" hidden>
     <div class="gaveta__fundo" data-fechar></div>
-    <div class="gaveta__painel" role="dialog" aria-modal="true" aria-label="Faixas">
+    <div class="gaveta__painel" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Faixas">
       <span class="gaveta__alca" aria-hidden="true"></span>
       <ol class="faixas faixas--gaveta" id="faixas-gaveta"></ol>
     </div>
@@ -338,7 +338,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   <!-- folha (conteúdo dos adesivos / meses) -->
   <div class="folha" id="folha" hidden>
     <div class="folha__fundo" data-fechar></div>
-    <div class="folha__painel" role="dialog" aria-modal="true" aria-labelledby="folha-titulo">
+    <div class="folha__painel" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="folha-titulo">
       <button type="button" class="folha__fechar" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <p class="folha__num" id="folha-num"></p>
       <div id="folha-corpo"></div>
