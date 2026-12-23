@@ -1395,7 +1395,8 @@ a.playlist__linha { text-decoration: none; color: inherit; }
 .envelope__aba::before { content: ""; position: absolute; inset: 0 0 38%; background: linear-gradient(180deg, #fffaf0, #f1e6cf); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .envelope__selo { position: absolute; left: 50%; top: 58%; width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; display: grid; place-items: center; border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%; background: radial-gradient(circle at 35% 30%, var(--cereja-claro), var(--cereja) 60%, var(--cereja-escuro)); color: #ffd9de; font-weight: 850; font-stretch: 110%; font-size: .95rem; font-variant-numeric: tabular-nums; box-shadow: 0 3px 6px rgba(60,0,8,.5); }
 .envelope__selo svg { width: 1.7rem; }
-.folha .capsula__carta p { font-family: var(--mao); font-size: 1.6rem; line-height: 1.15; }
+.folha .capsula__carta p { font-family: var(--mao); font-size: 1.6rem; line-height: 1.15; text-align: left; }
+.folha .capsula__carta p:last-child { text-align: right; color: var(--cereja); }
 
 /* áudio do zap no fim da carta */
 .audiozap { width: min(100%, 26rem); margin: 2.5rem auto 0; }

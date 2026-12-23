@@ -414,7 +414,14 @@ window.ALBUM = {
   // escreve o recado em "texto", um parágrafo por linha. enquanto tiver vazio, a cápsula não aparece
   // ela fica fechada até a data de contagem.alvo
   capsula: {
-    texto: [],
+    texto: [
+      "Oi mor, se vc tá lendo isso é pq já faz 2 anos",
+      "Eu escrevi isso em dezembro de 2026, antes do nosso primeiro natal juntos. Eu n faço ideia de como a gnt tá agora, mas aposto q eu ainda tô sem enxergar nada sem óculos KKKKK",
+      "Vamo ver se eu cumpri tudo: a gnt abriu a caixa de pokémon? Meu brownie deu certo? Cadê a aliança nova? E o vestibular, como foi?",
+      "Se faltou alguma coisa, a gnt faz hoje. Os 10.000 beijos e os 50.000 abraços eu sei q eu tô devendo",
+      "Obrigado por mais um ano meu bem. Eu te amava mt qnd escrevi isso e aposto q agora eu te amo mais ainda",
+      "Do seu mor de 2026"
+    ],
     titulo: "cápsula do tempo",
     fechada: "Tem um recado meu aqui dentro, só abre qnd a contagem zerar",
     aberta: "Já pode abrir"
