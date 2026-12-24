@@ -43,14 +43,6 @@ musicaDaCarta: "Heaven"
 
 Pra colocar uma música nova: converte pra MP3 de 128 kbps (fica uns 4 MB) e adiciona na lista.
 
-### Áudio no fim da carta
-Grava um áudio (pode ser no próprio zap), converte pra MP3 e salva como `assets/audio/carta.mp3`. Ele aparece embaixo da carta como um áudio do zap, com a sua foto, a onda e o botão de 1x/1.5x/2x. A música do site pausa enquanto ele toca. Sem o arquivo, o áudio não aparece. O texto em cima fica em `audioCarta.rotulo`.
-
-Pra converter um áudio do zap (`.opus`) com ffmpeg:
-```bash
-ffmpeg -i audio.opus -af loudnorm=I=-16 -c:a libmp3lame -b:a 128k assets/audio/carta.mp3
-```
-
 ### Cabine de fotos (faixa 09)
 `cabine` em `js/content.js`. Cada tira tem 4 fotos de `assets/img/` e uma legenda, e elas saem na ordem da lista. Pra tirar uma foto do ar, é só trocar o nome do arquivo.
 

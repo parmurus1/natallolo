@@ -366,15 +366,18 @@ window.ALBUM = {
   /* ---------------- 13 · thanks to (carta) ---------------- */
   carta: [
     "Lolô,",
-    "Mano, faz um ano e pouco q uma menina virou pra trás no corredor do senac, riu da minha cara e virou pra frente de novo. Eu n fazia ideia, mas ali começou a melhor coisa q já me aconteceu",
-    "E sim, depois eu passei por vc mil vezes sem te ver. 4 graus em cada olho. Já fui perdoado, mas fica registrado: eu n tava te ignorando, eu tava cego KKKKK",
-    "Esse ano teve de tudo. Dica de rpg q virou 3 horas de call, um selinho antes da aula q me deixou bobo o dia inteiro e um primeiro beijo q vc jura q foi ruim (pra mim foi ótimo). Teve aliança, livro da holly black, lírio de lego e de limpador de cachimbo. Museu, pinacoteca, resident evil, overcooked, duas viagens pra casa do seu vô com direito a karaokê, outback de um ano e uma foto com o papai noel q vc reprovou",
-    "Nem tudo foi fácil e a gnt nem sempre acertou de primeira, mas a gnt sempre escolheu ficar e eu tenho muito orgulho da gnt por isso",
-    "Eu amo seu sorriso, seu cabelo em todas as versões, seu humor, o jeito q vc dança, vc mexendo a língua pra me provocar e até vc babando no travesseiro. Amo o jeito q vc me ama",
-    "Ano passado cada um passou o natal na sua casa. Esse é o primeiro q a gnt passa junto e eu quero q seja o primeiro de muitos. N sei oq 2027 vai trazer mas quero descobrir do seu lado, de mão dada igual naquele dia da feirinha indo até a sua sala",
-    "Feliz natal meu bem, te amo muito. 85 vezes no zap e infinitas fora dele"
+    "Oi amor, já faz um ano e um pouquinho que uma menina olhou pra trás no corredor do SENAC, riu da minha cara e virou pra frente de novo. Eu não tinha ideia, mas foi ali que começou a melhor coisa que já me aconteceu na vida, você.",
+    "Como resumir o nosso primeiro ano né? Acho que mesmo se eu escrevesse mil cartas não conseguiria contar tudo de novo que você me fez sentir e continua fazendo. Acredito que 2026 foi o melhor ano da minha vida, tipo, O MELHOR MESMO. Cara olha tudo isso que você acabou de ver ai, a gente comemorou o nosso primeiro dia dos namorados, fomos juntos na nossa primeira viagem, te dei as nossas alianças, visitamos dois museus, montamos legos juntos, nos beijamos muitas vezes e nos encontramos DIVERSAS vezes. Além de todos os nossos momentos na escola que acho que é bem ali que nosso amor se prova, nos encontrando todos os dias, mesmos nos momentos difíceis, de cansaço, de tristeza, sempre estamos ali um para o outro, tanto pra fazer companhia, rir, ou até mesmo confortar.",
+    "Agora chega a parte que você já sabe de toda carta que eu escrevo, sei que você odeia que eu peça desculpas, mas sempre preciso fazer isso. Desculpas por tudo Lolô, esse ano foi incrível, mas sei sim que errei contigo em diversos momentos, porém o mais importante é o que ficou, o nosso aprendizado. Se posso levar algo de bom em meio a isso, é o tanto que aprendi sobre você e seu jeito. E, com isso, sinto que hoje consigo lidar muito mais tanto com o que sinto, quanto com o que você sente.",
+    "Sei que temos muito o que aprender sobre um ao outro. E sei que ainda estamos crescendo e que vamos, inevitavelmente, mudar. Mas sinceramente meu bem, eu quero passar isso junto com você, ao seu lado. Quero ver toda a sua evolução como pessoa, como estudante, como adulta...",
+    "Ano passado nós passamos o natal separados, cada um com a sua família. Hoje fico feliz em poder passar o natal com você meu amor. E mano, deve estar um calor dos infernos ai agora KKKKKKK, mas espero que você tenha curtido a surpresa que fiz com tanto amor (e espero que não tenha ficado brava pq eu comprei um monte de presentes).",
+    "Você me faz feliz, me faz sentir amado e sempre está comigo independente da coisa. Você é leal, responsável e me ajuda a me guiar nessa fase da vida de tantas dúvidas e incertezas que é a adolescência. Muito obrigado por absolutamente tudo Eloiza, você faz parte da minha vida e sempre será parte dela. Em apenas um ano você mudou e transformou meu jeito de ver o mundo, jamais vou me esquecer disso.",
+    "Agora a parte bem mais emocionada da carta:",
+    "TE AMO MUITO ELOIZA PELO AMOR DE DEUS VAMO FICAR JUNTO, SE CASAR, TER FILHOS MUITO FOFOS E SE AMAR MUITO",
+    "Te amo muito meu amor, muito mesmo. Tipo, muito.",
+    "Você tá entendendo que eu te amo MUITO né?"
   ],
-  assinatura: "Seu mor (e nerd, e às vezes viado kkkkk)\nMurilo",
+  assinatura: "Com amor,\nMurilo, o SEU nerd (e as vezes viado).",
 
   /* ---------------- lado B (planos de 2027) ---------------- */
   // dur é opcional. title: true marca a faixa-título
@@ -397,11 +400,6 @@ window.ALBUM = {
     completo: "Pre-save em tudo, agora é só esperar 2027"
   },
 
-  /* ---------------- áudio no fim da carta ---------------- */
-  // grava um áudio (pode ser no próprio zap), salva como mp3 em assets/audio/carta.mp3
-  // sem o arquivo, o áudio não aparece
-  audioCarta: { arquivo: "assets/audio/carta.mp3", rotulo: "p.s. ouve esse áudio" },
-
   /* ---------------- contagem (no final) ---------------- */
   contagem: {
     alvo: "2027-11-22T00:00:00-03:00",
@@ -415,12 +413,15 @@ window.ALBUM = {
   // ela fica fechada até a data de contagem.alvo
   capsula: {
     texto: [
-      "Oi mor, se vc tá lendo isso é pq já faz 2 anos",
-      "Eu escrevi isso em dezembro de 2026, antes do nosso primeiro natal juntos. Eu n faço ideia de como a gnt tá agora, mas aposto q eu ainda tô sem enxergar nada sem óculos KKKKK",
-      "Vamo ver se eu cumpri tudo: a gnt abriu a caixa de pokémon? Meu brownie deu certo? Cadê a aliança nova? E o vestibular, como foi?",
-      "Se faltou alguma coisa, a gnt faz hoje. Os 10.000 beijos e os 50.000 abraços eu sei q eu tô devendo",
-      "Obrigado por mais um ano meu bem. Eu te amava mt qnd escrevi isso e aposto q agora eu te amo mais ainda",
-      "Do seu mor de 2026"
+      "Oi amor, se você tá lendo isso aqui, é por que eu morri...",
+      "KKKKKKK brincadeira. Tô escrevendo isso aqui no dia 24/12/2026, as 02:37 da manhã. Sim, eu já devia estar dormindo, amanhã vai ser o nosso primeiro natal juntos, tô bem ansioso, sério.",
+      "Eu não faço a menor IDEIA de como a gente está agora, mas eu imagino que seu brownie AINDA é melhor que o meu (palhaçada hein)",
+      "Vamos lá pra minha checklist ai do futuro, será que eu cumpri tudo que eu falei?",
+      "A gente abriu várias cartas pokemon?\nMeu brownie deu certo? (pf diz q sim)\nComprei uma aliança nova pra gente?\nE o vestibular, como você foi? Conseguiu passar na facul de arquitetura?\nEu ainda tô sendo muito chato com você?\nTô te ligando mais frequentemente?\nEu parei de ficar te incomodando enquanto você dorme?\nA gnt viajou muito esse ano?\nComo ta sendo o namoro?",
+      "Enfim, se faltou alguma pergunta, eu faço ai na hora que a gnt estiver lendo.",
+      "Obrigado por mais um ano, amor da minha vida, provável que eu também tenha te dado um outro presentão nesse natal, aproveita viu.",
+      "Eu te amava muito qnd escrevi esse bilhete aqui, aposto que agora eu te amo ainda mias.",
+      "Do seu querido amor e viajante do tempo de 2026,\nMurilo"
     ],
     titulo: "cápsula do tempo",
     fechada: "Tem um recado meu aqui dentro, só abre qnd a contagem zerar",

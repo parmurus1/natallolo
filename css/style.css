@@ -1422,26 +1422,9 @@ a.playlist__linha { text-decoration: none; color: inherit; }
 .envelope__selo { position: absolute; left: 50%; top: 58%; width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; display: grid; place-items: center; border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%; background: radial-gradient(circle at 35% 30%, var(--cereja-claro), var(--cereja) 60%, var(--cereja-escuro)); color: #ffd9de; font-weight: 850; font-stretch: 110%; font-size: .95rem; font-variant-numeric: tabular-nums; box-shadow: 0 3px 6px rgba(60,0,8,.5); }
 .envelope__selo svg { width: 1.7rem; }
 .folha .capsula__carta p { font-family: var(--mao); font-size: 1.6rem; line-height: 1.15; text-align: left; }
+.capsula__carta span { display: block; }
+.capsula__carta span + span { margin-top: .4rem; }
 .folha .capsula__carta p:last-child { text-align: right; color: var(--cereja); }
-
-/* áudio do zap no fim da carta */
-.audiozap { width: min(100%, 26rem); margin: 2.5rem auto 0; }
-.audiozap__rotulo { margin-bottom: .6rem; font-family: var(--mao); font-size: 1.6rem; line-height: 1; color: var(--cereja); }
-.audiozap__bolha { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: .6rem; padding: .55rem .7rem .45rem .55rem; border-radius: 14px 14px 4px 14px; background: #d9fdd3; color: #111; box-shadow: 0 10px 24px -14px rgba(0,0,0,.45); }
-.audiozap__foto { width: 2.9rem; height: 2.9rem; border-radius: 50%; overflow: hidden; }
-.audiozap__foto img { width: 100%; height: 100%; object-fit: cover; }
-.audiozap__play { width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; padding: 0; display: grid; place-items: center; background: none; color: #54656f; cursor: pointer; }
-.audiozap__play svg { width: 1.6rem; fill: currentColor; }
-.audiozap__play .i-pausa { display: none; }
-.tocando .audiozap__play .i-pausa { display: block; }
-.tocando .audiozap__play .i-play { display: none; }
-.audiozap__meio { min-width: 0; }
-.audiozap__onda { height: 1.9rem; display: flex; align-items: center; gap: 2px; cursor: pointer; }
-.audiozap__onda i { flex: 1; min-width: 2px; border-radius: 2px; background: #9fb5a2; }
-.audiozap__onda i.ouvida { background: #2c9b6a; }
-.audiozap__info { display: flex; justify-content: space-between; font-size: .7rem; color: #667781; font-variant-numeric: tabular-nums; }
-.audiozap__hora { display: inline-flex; align-items: center; gap: .2rem; }
-.audiozap__vel { min-width: 2.75rem; height: 2.75rem; border: 0; border-radius: 999px; padding: 0 .5rem; background: rgba(0,0,0,.07); color: #54656f; font: inherit; font-weight: 700; font-size: .85rem; cursor: pointer; }
 
 /* lado B · planos de 2027 */
 .ladob {

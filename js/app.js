@@ -1337,48 +1337,6 @@
       `<p class="assina">${A.assinatura.split("\n").map(palavras).join("<br>")}</p>`;
   }
 
-  /* áudio do zap no fim da carta */
-  function audioCarta() {
-    const cfg = A.audioCarta;
-    if (!cfg || !cfg.arquivo) return;
-    const N = 42, r = semente(7);
-    const barras = Array.from({ length: N }, (_, k) => 22 + Math.round(Math.abs(Math.sin(k * .7)) * 40 + r() * 38));
-    const box = document.createElement("div");
-    box.className = "audiozap";
-    box.hidden = true;
-    box.innerHTML =
-      `<p class="audiozap__rotulo">${esc(cfg.rotulo || "")}</p>` +
-      `<div class="audiozap__bolha"><span class="audiozap__foto"><img src="${IMG}stones-1.webp" alt=""></span>` +
-      `<button type="button" class="audiozap__play" aria-label="Tocar áudio"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pausa" d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>` +
-      `<div class="audiozap__meio"><div class="audiozap__onda" role="slider" tabindex="0" aria-label="Posição do áudio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">${barras.map(h => `<i style="height:${h}%"></i>`).join("")}</div>` +
-      `<div class="audiozap__info"><span class="audiozap__tempo">0:00</span><span class="audiozap__hora">22:11 ${SVG_CHECK}</span></div></div>` +
-      `<button type="button" class="audiozap__vel" aria-label="Velocidade">1x</button></div>`;
-    $("#t13").appendChild(box);
-    const au = new Audio(), play = $(".audiozap__play", box), onda = $(".audiozap__onda", box), bs = $$("i", onda), tempo = $(".audiozap__tempo", box), vel = $(".audiozap__vel", box);
-    au.preload = "metadata";
-    const mmss = t => `${Math.floor(t / 60)}:${pad(Math.floor(t % 60))}`;
-    au.addEventListener("loadedmetadata", () => { box.hidden = false; tempo.textContent = mmss(au.duration); ScrollTrigger.refresh(); });
-    au.addEventListener("error", () => box.remove());
-    au.src = cfg.arquivo;
-    let segurando = false;
-    const pinta = () => {
-      const f = au.duration ? au.currentTime / au.duration : 0, ate = Math.round(f * N);
-      bs.forEach((b, k) => b.classList.toggle("ouvida", k < ate));
-      onda.setAttribute("aria-valuenow", String(Math.round(f * 100)));
-      tempo.textContent = mmss(au.currentTime > 0 && !au.ended ? au.currentTime : au.duration || 0);
-    };
-    au.addEventListener("timeupdate", pinta);
-    au.addEventListener("play", () => { box.classList.add("tocando"); if (!segurando) { musica.segurar(); segurando = true; } });
-    au.addEventListener("pause", () => { box.classList.remove("tocando"); if (segurando) { musica.soltar(); segurando = false; } });
-    au.addEventListener("ended", () => { $$(".checks", box).forEach(c => c.style.color = "#53bdeb"); pinta(); });
-    play.addEventListener("click", () => { if (au.paused) au.play().catch(() => {}); else au.pause(); });
-    const pular = x => { const rr = onda.getBoundingClientRect(); if (au.duration) { au.currentTime = clamp((x - rr.left) / rr.width, 0, 1) * au.duration; pinta(); } };
-    onda.addEventListener("click", e => pular(e.clientX));
-    onda.addEventListener("keydown", e => { if (!au.duration) return; if (e.key === "ArrowRight") au.currentTime = Math.min(au.duration, au.currentTime + 5); if (e.key === "ArrowLeft") au.currentTime = Math.max(0, au.currentTime - 5); pinta(); });
-    const VELS = [1, 1.5, 2];
-    vel.addEventListener("click", () => { const v = VELS[(VELS.indexOf(au.playbackRate) + 1) % VELS.length]; au.playbackRate = v; vel.textContent = v + "x"; });
-  }
-
   /* contagem pros 2 anos */
   function contagem() {
     const c = A.contagem, el = $("#contagem");
@@ -1477,7 +1435,7 @@
         return;
       }
       confete(...centro(env), 70);
-      folha.abrir(c.titulo || "", `<div class="capsula__carta">${txt.map(t => `<p>${esc(t)}</p>`).join("")}</div>`, env);
+      folha.abrir(c.titulo || "", `<div class="capsula__carta">${txt.map(t => `<p>${t.split("\n").map(l => `<span>${esc(l)}</span>`).join("")}</p>`).join("")}</div>`, env);
     });
   }
 
@@ -1737,7 +1695,7 @@
     /* 13 · carta acende palavra por palavra */
     gsap.from(".carta", { y: 80, rotation: -2, autoAlpha: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".carta", start: "top 90%", once: true } });
     gsap.from(".carta__foto", { y: -60, rotation: 30, autoAlpha: 0, duration: 1, ease: "back.out(1.6)", scrollTrigger: { trigger: ".carta", start: "top 70%", once: true } });
-    gsap.to(".carta .w", { opacity: 1, stagger: .02, ease: "none", scrollTrigger: { trigger: ".carta", start: "top 65%", end: "bottom 70%", scrub: .5 } });
+    gsap.to(".carta .w", { opacity: 1, stagger: .02, ease: "none", scrollTrigger: { trigger: ".carta", start: "top 72%", end: "bottom 82%", scrub: .5 } });
 
     /* outro */
     SplitText.create(".outro__titulo", { type: "words,chars", autoSplit: true, onSplit: s => gsap.from(s.chars, { yPercent: 110, rotation: () => rand(-20, 20), autoAlpha: 0, stagger: .035, duration: .9, ease: "back.out(2)", scrollTrigger: { trigger: ".outro__titulo", start: "top 88%", once: true } }) });
@@ -1820,7 +1778,6 @@
   globo();
   playlist();
   carta();
-  audioCarta();
   contagem();
   capsula();
   arvore();
